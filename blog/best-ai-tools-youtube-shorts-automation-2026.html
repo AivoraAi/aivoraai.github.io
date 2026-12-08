@@ -194,6 +194,37 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       .popup-box{padding:28px 20px}
     }
   </style>
+<style id="aivora-footer-premium-css">
+.footer-premium { background: #020508; border-top: 1px solid rgba(167,139,250,0.2); padding: 50px 16px 32px; position: relative; overflow: hidden; color: #e2f0ff; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; width: 100%; z-index: 1; box-sizing: border-box; text-align: left; }
+.footer-premium *, .footer-premium *::before, .footer-premium *::after { box-sizing: border-box; }
+.footer-premium::before { content: ''; position: absolute; inset: 0; background: linear-gradient(45deg, rgba(6,182,212,0.08), rgba(167,139,250,0.05), rgba(244,63,94,0.05), rgba(240,180,41,0.08)); background-size: 400% 400%; animation: aivoraFooterShift 12s ease infinite; z-index: 0; pointer-events: none; }
+@keyframes aivoraFooterShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+.footer-premium > * { position: relative; z-index: 1; }
+.footer-premium .footer-grid { max-width: 1100px; margin: 0 auto 30px; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 30px; }
+.footer-premium .footer-col h4 { font-family: var(--fh, 'Space Grotesk', sans-serif); font-size: 1rem; color: #f8fafc; margin: 0 0 16px; font-weight: 700; position: relative; display: inline-block; }
+.footer-premium .footer-col h4::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 26px; height: 2px; background: linear-gradient(135deg, #06b6d4, #a78bfa); border-radius: 2px; }
+.footer-premium .footer-about p { color: #94a3b8; font-size: 0.88rem; line-height: 1.65; margin: 0 0 16px; }
+.footer-premium .footer-col ul { list-style: none; margin: 0; padding: 0; }
+.footer-premium .footer-col ul li { margin-bottom: 10px; }
+.footer-premium .footer-col ul li a { color: #94a3b8; font-size: 0.88rem; text-decoration: none; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 5px; }
+.footer-premium .footer-col ul li a:hover { color: #06b6d4; transform: translateX(3px); }
+.footer-premium .footer-socials { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+.footer-premium .footer-socials a { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; background: rgba(6,182,212,0.06); border: 1px solid rgba(148,163,184,0.2); border-radius: 50%; color: #94a3b8; text-decoration: none; transition: all 0.3s ease; }
+.footer-premium .footer-socials a:hover { background: linear-gradient(135deg, #06b6d4, #a78bfa); color: #000; border-color: transparent; transform: translateY(-3px); box-shadow: 0 4px 12px rgba(167,139,250,0.3); }
+.footer-premium .footer-socials svg { width: 15px; height: 15px; display: block; }
+.footer-premium .footer-bottom { max-width: 1100px; margin: 0 auto; padding-top: 20px; border-top: 1px solid rgba(148,163,184,0.16); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.footer-premium .footer-bottom p { font-size: 0.8rem; color: #64748b; margin: 0; }
+@media (max-width: 768px) {
+  .footer-premium .footer-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .footer-premium .footer-bottom { flex-direction: column; text-align: center; }
+}
+@media (max-width: 680px) {
+  .footer-premium { padding-bottom: 72px; }
+  .footer-premium .footer-grid { grid-template-columns: 1fr; text-align: center; }
+  .footer-premium .footer-col h4::after { left: 50%; transform: translateX(-50%); }
+  .footer-premium .footer-socials { justify-content: center; }
+}
+</style>
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -585,9 +616,68 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div>
 
 <!-- FOOTER -->
-<footer class="footer">
-  <p>© 2026 <strong>Aivora AI</strong> · Director: Varun Lalwani · <a href="mailto:Aivoraai@outlook.com">Aivoraai@outlook.com</a> · India 🇮</p>
-  <p><a href="../privacy.html">Privacy Policy</a> · <a href="../terms.html">Terms of Service</a> · <a href="../disclosure.html">Affiliate Disclosure</a></p>
+<!-- PREMIUM ANIMATED FOOTER -->
+<footer class="footer-premium">
+  <div class="footer-grid">
+    <div class="footer-col footer-about">
+      <h4>Aivora AI</h4>
+      <p>Empowering freelancers with honest AI tool reviews, workflow strategies, and actionable resources to scale their businesses and increase their income in 2026.</p>
+      <div class="footer-socials">
+        <a href="https://www.facebook.com/profile.php?id=61569221487849" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/aivoraai.co/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="https://www.youtube.com/@AivoraAITools" target="_blank" rel="noopener" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        </a>
+        <a href="https://x.com/aivoraai_co" target="_blank" rel="noopener" aria-label="X (Twitter)">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/@varunaivoraai" target="_blank" rel="noopener" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/blog.html">Blog</a></li>
+        <li><a href="/product.html">AI Tools &amp; Freelance</a></li>
+        <li><a href="/about.html">About Us</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="/sitemap.html">Sitemap</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Top Guides</h4>
+      <ul>
+        <li><a href="https://aivoraai.github.io/blog/ai-tools-for-selling-digital-products-2026.html">Sell Digital Products</a></li>
+        <li><a href="https://aivoraai.github.io/blog/ai-tools-for-travel-bloggers-2026.html">AI for Travel Bloggers</a></li>
+        <li><a href="https://aivoraai.github.io/blog/ai-tools-for-video-shorts-2026.html">AI Video Shorts</a></li>
+        <li><a href="https://aivoraai.github.io/blog/ai-tools-going-viral-2026.html">AI Going Viral</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="/privacy.html">Privacy Policy</a></li>
+        <li><a href="/terms.html">Terms of Service</a></li>
+        <li><a href="/disclosure.html">Affiliate Disclosure</a></li>
+        <li><a href="mailto:Aivoraai@outlook.com">Aivoraai@outlook.com</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2026 Aivora AI | Director: Varun Lalwani | India 🇮🇳</p>
+    <p>Made with 💼 for freelancers worldwide</p>
+  </div>
 </footer>
 
 <!-- JAVASCRIPT -->
