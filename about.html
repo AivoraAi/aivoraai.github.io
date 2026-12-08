@@ -3,256 +3,375 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About Us — Aivora AI | Unbiased, Data-Driven AI Intelligence</title>
-  <meta name="description" content="Learn about Aivora AI's mission, team, and testing standards. We conduct independent, reproducible benchmarks on AI tools so you never waste money on hype.">
-  <link rel="icon" href="https://raw.githubusercontent.com/AivoraAi/aivoraai.github.io/main/images/aivora-logo.png">
+  <title>About Aivora AI — Unbiased AI Tool Reviews &amp; Testing Lab</title>
+  <meta name="description" content="Learn about Aivora AI's mission, editorial standards, and benchmarking methodology. Independent, repeatable AI tool tests with zero sponsored bias.">
+  <link rel="canonical" href="https://aivoraai.github.io/about.html">
+  <link rel="icon" type="image/webp" href="/images/aivora-logo.webp">
+  <link rel="apple-touch-icon" href="/images/aivora-logo.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="About Aivora AI — Unbiased AI Tool Reviews & Testing Lab">
+  <meta property="og:description" content="Independent, repeatable benchmarks on AI writing tools, LLMs, voice generators, and autonomous agents.">
+  <meta property="og:url" content="https://aivoraai.github.io/about.html">
+  <meta property="og:image" content="https://aivoraai.github.io/assets/images/best-ai-writing-tools-banner.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     :root{
-      --bg:#020c1b;--bg2:#041828;--card:rgba(14,165,233,0.05);
-      --border:rgba(14,165,233,0.18);--glow:rgba(14,165,233,0.25);
-      --primary:#0ea5e9;--secondary:#22c55e;--accent:#06b6d4;
-      --text:#e2f0ff;--muted:#7db0c4;
+      --bg:#020c1b;
+      --bg2:#041828;
+      --card:rgba(14,165,233,0.06);
+      --border:rgba(14,165,233,0.2);
+      --border-strong:rgba(14,165,233,0.45);
+      --primary:#0ea5e9;
+      --secondary:#22c55e;
+      --accent:#06b6d4;
+      --text:#e2f0ff;
+      --muted:#8bbad0;
       --font:'Space Grotesk',sans-serif;
       --font-body:'Inter',sans-serif;
     }
-    html{scroll-behavior:smooth}
-    body{background:var(--bg);color:var(--text);font-family:var(--font);overflow-x:hidden;min-height:100vh}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+    body{
+      background:var(--bg);color:var(--text);font-family:var(--font);
+      overflow-x:hidden;min-height:100vh;line-height:1.5;
+    }
+    body.nav-open{overflow:hidden}
     p,span,li,input,textarea,select{font-family:var(--font-body)}
+    img{max-width:100%;height:auto;display:block}
+    a{color:inherit}
 
-    /* ANIMATED MESH BACKGROUND */
     body::before{
-      content:'';position:fixed;inset:0;z-index:0;
+      content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
       background:
-        radial-gradient(ellipse 80% 60% at 20% 10%, rgba(14,165,233,0.12) 0%, transparent 60%),
-        radial-gradient(ellipse 60% 50% at 80% 80%, rgba(34,197,94,0.08) 0%, transparent 60%),
-        radial-gradient(ellipse 70% 40% at 50% 50%, rgba(6,182,212,0.06) 0%, transparent 70%);
-      animation:meshMove 12s ease-in-out infinite alternate;
-      pointer-events:none;
+        radial-gradient(ellipse 80% 55% at 15% 8%,rgba(14,165,233,0.14) 0%,transparent 60%),
+        radial-gradient(ellipse 65% 50% at 85% 82%,rgba(34,197,94,0.09) 0%,transparent 60%),
+        radial-gradient(ellipse 60% 45% at 50% 45%,rgba(6,182,212,0.06) 0%,transparent 70%);
     }
-    @keyframes meshMove{
-      0%{background-position:0% 0%,100% 100%,50% 50%}
-      100%{background-position:30% 20%,70% 30%,60% 70%}
-    }
-
-    /* GRID OVERLAY */
     body::after{
-      content:'';position:fixed;inset:0;z-index:0;
-      background-image:linear-gradient(rgba(14,165,233,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(14,165,233,0.04) 1px,transparent 1px);
-      background-size:60px 60px;
-      pointer-events:none;
+      content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+      background-image:
+        linear-gradient(rgba(14,165,233,0.04) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(14,165,233,0.04) 1px,transparent 1px);
+      background-size:56px 56px;
     }
 
     /* NAV */
-    .navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1rem 2rem;transition:all 0.3s;display:flex;align-items:center;justify-content:space-between}
-    .navbar.scrolled{background:rgba(2,12,27,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0.7rem 2rem}
-    .nav-container{max-width:1200px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between}
-    .logo{display:flex;align-items:center;gap:0.5rem;text-decoration:none}
-    .logo img{height:36px;filter:drop-shadow(0 0 8px rgba(14,165,233,0.5))}
-    .logo-text{font-size:1.3rem;font-weight:700;background:linear-gradient(135deg,#0ea5e9,#22c55e);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-    .nav-links{display:flex;align-items:center;gap:2rem;list-style:none}
-    .nav-links a{color:var(--text);text-decoration:none;font-weight:500;font-size:0.95rem;transition:color 0.3s;position:relative}
-    .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--primary);transition:width 0.3s}
-    .nav-links a:hover{color:var(--primary)}
-    .nav-links a:hover::after{width:100%}
-    .nav-links a.active{color:var(--primary)}
-    .nav-links a.active::after{width:100%}
-    .nav-cta{background:linear-gradient(135deg,#0ea5e9,#22c55e);color:#020c1b!important;padding:0.5rem 1.2rem;border-radius:25px;font-weight:700;transition:all 0.3s!important}
-    .nav-cta:hover{box-shadow:0 0 20px rgba(14,165,233,0.5);transform:translateY(-1px)}
-    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
-    .hamburger span{width:24px;height:2px;background:var(--text);transition:all 0.3s;display:block}
-    .hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
-    .hamburger.active span:nth-child(2){opacity:0}
-    .hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+    .navbar{
+      position:fixed;top:0;left:0;right:0;z-index:1000;
+      padding:0.95rem 1.25rem;transition:background 0.25s,border-color 0.25s,padding 0.25s;
+      background:rgba(2,12,27,0.72);backdrop-filter:blur(14px);
+      border-bottom:1px solid transparent;
+    }
+    .navbar.scrolled{
+      background:rgba(2,12,27,0.95);border-bottom-color:var(--border);padding:0.7rem 1.25rem;
+    }
+    .nav-container{
+      max-width:1200px;margin:0 auto;width:100%;
+      display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    }
+    .logo{display:inline-flex;align-items:center;gap:0.55rem;text-decoration:none;flex-shrink:0}
+    .logo img{width:36px;height:36px;border-radius:8px;filter:drop-shadow(0 0 8px rgba(14,165,233,0.45))}
+    .logo-text{
+      font-family:var(--font);font-size:1.25rem;font-weight:700;
+      background:linear-gradient(135deg,#0ea5e9,#22c55e);
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    }
+    .nav-links{display:flex;align-items:center;gap:1.8rem;list-style:none}
+    .nav-links a{
+      color:var(--text);text-decoration:none;font-weight:500;font-size:0.95rem;
+      transition:color 0.25s;position:relative;font-family:var(--font);
+    }
+    .nav-links a:not(.nav-cta)::after{
+      content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;
+      background:var(--primary);transition:width 0.25s;
+    }
+    .nav-links a:not(.nav-cta):hover,
+    .nav-links a:not(.nav-cta).active{color:var(--primary)}
+    .nav-links a:not(.nav-cta):hover::after,
+    .nav-links a:not(.nav-cta).active::after{width:100%}
+    .nav-cta{
+      background:linear-gradient(135deg,#0ea5e9,#22c55e);
+      color:#020c1b !important;padding:0.55rem 1.2rem;border-radius:999px;
+      font-weight:700;font-size:0.9rem;white-space:nowrap;
+    }
+    .nav-cta:hover{box-shadow:0 0 22px rgba(14,165,233,0.5);transform:translateY(-1px)}
 
-    /* MOBILE NAV */
+    .hamburger{
+      display:none;flex-direction:column;justify-content:center;gap:5px;
+      cursor:pointer;background:rgba(14,165,233,0.08);
+      border:1px solid var(--border);border-radius:10px;
+      width:42px;height:42px;padding:9px;z-index:1002;
+    }
+    .hamburger span{width:100%;height:2px;background:var(--text);transition:transform 0.25s,opacity 0.25s;display:block;border-radius:2px}
+    .hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .hamburger.active span:nth-child(2){opacity:0}
+    .hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+    .nav-backdrop{
+      display:none;position:fixed;inset:0;background:rgba(2,12,27,0.72);
+      backdrop-filter:blur(4px);z-index:998;
+    }
+    .nav-backdrop.open{display:block}
+
     @media(max-width:768px){
       .hamburger{display:flex}
       .nav-links{
-        position:fixed;top:0;right:-100%;width:75%;max-width:300px;height:100vh;
-        background:rgba(4,24,40,0.98);backdrop-filter:blur(20px);
-        flex-direction:column;justify-content:center;gap:2.5rem;
-        padding:2rem;border-left:1px solid var(--border);
-        transition:right 0.35s cubic-bezier(.4,0,.2,1);z-index:999;
-        list-style:none;
+        position:fixed;top:0;right:0;bottom:0;
+        width:min(300px,84vw);height:100dvh;background:#041828;
+        flex-direction:column;justify-content:center;align-items:flex-start;gap:1.5rem;
+        padding:5rem 2rem 2.5rem;border-left:1px solid var(--border);
+        transform:translateX(100%);visibility:hidden;pointer-events:none;
+        transition:transform 0.3s cubic-bezier(.4,0,.2,1),visibility 0.3s;
+        z-index:1001;box-shadow:-20px 0 50px rgba(0,0,0,0.65);
       }
-      .nav-links.open{right:0}
-      .nav-links a{font-size:1.2rem}
+      .nav-links.open{transform:translateX(0);visibility:visible;pointer-events:auto}
+      .nav-links li{width:100%}
+      .nav-links a{font-size:1.15rem;display:block;padding:0.4rem 0}
+      .nav-cta{text-align:center;margin-top:0.5rem;padding:0.75rem 1.25rem}
     }
 
-    /* SECTION LAYOUT */
-    section{position:relative;z-index:1;padding:5rem 0}
-    .container{max-width:1200px;margin:0 auto;padding:0 1.5rem}
+    /* SECTIONS */
+    main{position:relative;z-index:1}
+    section{position:relative;z-index:1;padding:4rem 0}
+    .container{max-width:1200px;margin:0 auto;padding:0 1.25rem}
 
     /* HERO */
-    .hero{min-height:75vh;display:flex;align-items:center;padding:8rem 0 3.5rem;text-align:center}
-    .hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(14,165,233,0.1);border:1px solid var(--border);padding:0.4rem 1.1rem;border-radius:50px;font-size:0.85rem;color:var(--primary);margin-bottom:1.5rem}
-    .hero h1{font-size:clamp(2.2rem,5vw,4.2rem);font-weight:800;line-height:1.2;margin-bottom:1.5rem}
-    .gradient-text{background:linear-gradient(135deg,#0ea5e9 0%,#06b6d4 40%,#22c55e 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-    .hero-sub{font-size:clamp(1rem,2vw,1.25rem);color:var(--muted);max-width:720px;margin:0 auto 2.5rem;line-height:1.6}
+    .hero{padding:7.25rem 0 2.75rem;text-align:center}
+    .hero-badge{
+      display:inline-flex;align-items:center;gap:0.5rem;
+      background:rgba(14,165,233,0.12);border:1px solid var(--border);
+      padding:0.42rem 1rem;border-radius:999px;font-size:0.84rem;
+      color:var(--primary);font-weight:600;margin-bottom:1.25rem;
+    }
+    .hero h1{
+      font-size:clamp(2.1rem,5vw,3.9rem);font-weight:800;line-height:1.15;
+      margin-bottom:1.15rem;letter-spacing:-0.02em;
+    }
+    .gradient-text{
+      background:linear-gradient(135deg,#0ea5e9 0%,#06b6d4 45%,#22c55e 100%);
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    }
+    .hero-sub{
+      font-size:clamp(0.98rem,2vw,1.18rem);color:var(--muted);
+      max-width:700px;margin:0 auto 2rem;line-height:1.65;
+    }
 
-    /* MISSION SECTION (2-COL) */
-    .mission-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:center}
-    @media(max-width:850px){.mission-grid{grid-template-columns:1fr}}
-    .mission-text h2{font-size:2.2rem;font-weight:800;margin-bottom:1.2rem;line-height:1.3}
-    .mission-text p{color:var(--muted);font-size:1.02rem;line-height:1.75;margin-bottom:1.2rem}
-    
-    /* GLOWING GRAPHIC WITH CSS/EMOJI */
+    /* BUTTONS */
+    .btn-primary{
+      background:linear-gradient(135deg,#0ea5e9,#22c55e);color:#020c1b;
+      padding:0.82rem 1.8rem;border-radius:999px;font-weight:700;font-size:0.96rem;
+      text-decoration:none;border:none;cursor:pointer;
+      transition:transform 0.25s,box-shadow 0.25s;
+      display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;
+      font-family:var(--font);
+    }
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(14,165,233,0.38)}
+    .btn-outline{
+      border:1px solid var(--border-strong);color:var(--text);
+      padding:0.82rem 1.7rem;border-radius:999px;font-weight:600;font-size:0.96rem;
+      text-decoration:none;cursor:pointer;background:rgba(4,24,40,0.65);
+      transition:border-color 0.25s,color 0.25s,transform 0.25s;
+      display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;
+      font-family:var(--font);
+    }
+    .btn-outline:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-2px)}
+
+    /* MISSION */
+    .mission-grid{display:grid;grid-template-columns:1.15fr 0.95fr;gap:2.5rem;align-items:center}
+    @media(max-width:880px){.mission-grid{grid-template-columns:1fr;gap:2rem}}
+    .section-label{
+      font-size:0.78rem;font-weight:700;text-transform:uppercase;
+      letter-spacing:2px;color:var(--primary);margin-bottom:0.45rem;display:inline-block;
+    }
+    .mission-text h2{font-size:clamp(1.6rem,3.4vw,2.2rem);font-weight:800;margin-bottom:1rem;line-height:1.25}
+    .mission-text p{color:var(--muted);font-size:0.98rem;line-height:1.72;margin-bottom:1rem}
+
     .glowing-graphic-wrap{
-      background:rgba(4,24,40,0.85);border:1.5px solid rgba(14,165,233,0.35);
-      border-radius:24px;padding:2.5rem 2rem;position:relative;
-      box-shadow:0 0 35px rgba(14,165,233,0.15);overflow:hidden;
-      backdrop-filter:blur(15px);
+      background:rgba(4,24,40,0.9);border:1.5px solid rgba(14,165,233,0.35);
+      border-radius:22px;padding:1.6rem;position:relative;
+      box-shadow:0 12px 35px rgba(14,165,233,0.16);overflow:hidden;
     }
-    .glowing-graphic-wrap::before{
-      content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;
-      background:radial-gradient(circle at 50% 50%, rgba(14,165,233,0.15) 0%, transparent 60%);
-      animation:rotateGlow 15s linear infinite;pointer-events:none;
-    }
-    @keyframes rotateGlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-    
-    .radar-center{position:relative;z-index:2;display:flex;flex-direction:column;gap:1.2rem}
+    .radar-center{display:flex;flex-direction:column;gap:0.95rem}
     .lab-node{
-      display:flex;align-items:center;gap:1.2rem;
+      display:flex;align-items:center;gap:0.95rem;flex-wrap:wrap;
       background:rgba(14,165,233,0.06);border:1px solid rgba(14,165,233,0.22);
-      border-radius:14px;padding:1rem 1.25rem;
-      transition:all 0.3s;
+      border-radius:14px;padding:0.9rem 1rem;transition:all 0.25s;
     }
-    .lab-node:hover{
-      background:rgba(14,165,233,0.12);
-      border-color:rgba(14,165,233,0.45);
-      transform:translateX(6px);
-    }
+    .lab-node:hover{background:rgba(14,165,233,0.12);border-color:var(--border-strong);transform:translateX(4px)}
     .lab-node-icon{
-      font-size:1.8rem;width:48px;height:48px;border-radius:12px;
-      background:linear-gradient(135deg,rgba(14,165,233,0.2),rgba(34,197,94,0.15));
+      font-size:1.5rem;width:44px;height:44px;border-radius:12px;flex-shrink:0;
+      background:linear-gradient(135deg,rgba(14,165,233,0.22),rgba(34,197,94,0.15));
       display:flex;align-items:center;justify-content:center;
     }
-    .lab-node-info h4{font-size:1rem;font-weight:700;color:var(--text)}
+    .lab-node-info{flex:1;min-width:170px}
+    .lab-node-info h3{font-size:0.96rem;font-weight:700;color:var(--text)}
     .lab-node-info p{font-size:0.82rem;color:var(--muted)}
-    .lab-node-status{margin-left:auto;font-size:0.75rem;font-weight:700;color:var(--secondary);padding:0.25rem 0.6rem;background:rgba(34,197,94,0.1);border-radius:20px;border:1px solid rgba(34,197,94,0.3)}
+    .lab-node-status{
+      font-size:0.72rem;font-weight:700;color:var(--secondary);
+      padding:0.22rem 0.6rem;background:rgba(34,197,94,0.1);
+      border-radius:999px;border:1px solid rgba(34,197,94,0.3);white-space:nowrap;
+    }
+
+    /* SECTION TITLE */
+    .section-title{text-align:center;margin-bottom:2.75rem}
+    .section-title h2{font-size:clamp(1.65rem,3.8vw,2.55rem);font-weight:800;line-height:1.2}
+    .section-title p{color:var(--muted);margin-top:0.65rem;font-size:0.98rem;max-width:600px;margin-left:auto;margin-right:auto}
 
     /* VALUES */
-    .section-title{text-align:center;margin-bottom:3.2rem}
-    .section-label{font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--primary);margin-bottom:0.5rem;display:inline-block}
-    .section-title h2{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800}
-    .section-title p{color:var(--muted);margin-top:0.75rem;font-size:1rem;max-width:600px;margin-left:auto;margin-right:auto}
-    
-    .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+    .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.35rem}
     @media(max-width:992px){.grid-4{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:550px){.grid-4{grid-template-columns:1fr}}
+    @media(max-width:560px){.grid-4{grid-template-columns:1fr}}
 
-    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.6rem;transition:all 0.3s;position:relative;overflow:hidden}
-    .card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(14,165,233,0.06),transparent);opacity:0;transition:opacity 0.3s}
-    .card:hover{transform:translateY(-5px);border-color:rgba(14,165,233,0.4);box-shadow:0 15px 40px rgba(14,165,233,0.15)}
-    .card:hover::before{opacity:1}
-    .card-icon{font-size:2.2rem;margin-bottom:1rem;display:inline-block}
-    .card h3{font-size:1.15rem;font-weight:700;margin-bottom:0.5rem;color:var(--text)}
-    .card p{font-size:0.9rem;color:var(--muted);line-height:1.6}
-
-    /* TEAM CARDS */
-    .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
-    @media(max-width:850px){.team-grid{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:580px){.team-grid{grid-template-columns:1fr}}
-    .team-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:2.2rem 1.6rem;text-align:center;transition:all 0.3s}
-    .team-card:hover{transform:translateY(-6px);border-color:rgba(14,165,233,0.45);box-shadow:0 16px 40px rgba(14,165,233,0.16)}
-    .avatar-circle{
-      width:96px;height:96px;margin:0 auto 1.3rem;border-radius:50%;
-      background:linear-gradient(135deg,rgba(14,165,233,0.25),rgba(34,197,94,0.2));
-      border:2.5px solid var(--primary);display:flex;align-items:center;justify-content:center;
-      font-size:2.4rem;box-shadow:0 0 25px rgba(14,165,233,0.3);transition:transform 0.3s ease;
+    .card{
+      background:var(--card);border:1px solid var(--border);border-radius:16px;
+      padding:1.5rem;transition:transform 0.25s,border-color 0.25s,box-shadow 0.25s;
     }
-    .team-card:hover .avatar-circle{transform:scale(1.08) rotate(4deg);border-color:var(--secondary)}
-    .team-card h3{font-size:1.25rem;font-weight:700;margin-bottom:0.3rem}
-    .team-role{color:var(--primary);font-size:0.85rem;font-weight:600;margin-bottom:0.9rem;text-transform:uppercase;letter-spacing:1px}
+    .card:hover{transform:translateY(-4px);border-color:var(--border-strong);box-shadow:0 14px 34px rgba(14,165,233,0.14)}
+    .card-icon{font-size:1.95rem;margin-bottom:0.85rem;display:inline-block}
+    .card h3{font-size:1.1rem;font-weight:700;margin-bottom:0.45rem;color:var(--text)}
+    .card p{font-size:0.89rem;color:var(--muted);line-height:1.6}
+
+    /* FOUNDER SPOTLIGHT */
+    .founder-card{
+      background:linear-gradient(135deg,rgba(14,165,233,0.09),rgba(34,197,94,0.05));
+      border:1px solid var(--border-strong);border-radius:20px;
+      padding:1.85rem;margin-bottom:1.85rem;
+      display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;
+    }
+    .founder-left{display:flex;align-items:center;gap:1.25rem;flex:1;min-width:260px}
+    @media(max-width:540px){
+      .founder-left{flex-direction:column;align-items:flex-start}
+    }
+    .founder-avatar{
+      width:74px;height:74px;border-radius:50%;flex-shrink:0;
+      background:linear-gradient(135deg,rgba(14,165,233,0.28),rgba(34,197,94,0.2));
+      border:2px solid var(--primary);display:flex;align-items:center;justify-content:center;
+      font-size:2rem;
+    }
+    .founder-info h3{font-size:1.25rem;font-weight:800;margin-bottom:0.2rem}
+    .founder-role{font-size:0.82rem;font-weight:700;color:var(--secondary);text-transform:uppercase;letter-spacing:1px;margin-bottom:0.45rem}
+    .founder-info p{font-size:0.9rem;color:var(--muted);line-height:1.6;max-width:640px}
+
+    /* TEAM GRID */
+    .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+    @media(max-width:860px){.team-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:580px){.team-grid{grid-template-columns:1fr}}
+    .team-card{
+      background:var(--card);border:1px solid var(--border);border-radius:18px;
+      padding:1.85rem 1.45rem;text-align:center;transition:all 0.25s;
+    }
+    .team-card:hover{transform:translateY(-4px);border-color:var(--border-strong);box-shadow:0 14px 34px rgba(14,165,233,0.14)}
+    .avatar-circle{
+      width:84px;height:84px;margin:0 auto 1.1rem;border-radius:50%;
+      background:linear-gradient(135deg,rgba(14,165,233,0.25),rgba(34,197,94,0.2));
+      border:2px solid var(--primary);display:flex;align-items:center;justify-content:center;
+      font-size:2.1rem;
+    }
+    .team-card h3{font-size:1.18rem;font-weight:700;margin-bottom:0.25rem}
+    .team-role{color:var(--primary);font-size:0.82rem;font-weight:600;margin-bottom:0.75rem;text-transform:uppercase;letter-spacing:1px}
     .team-bio{color:var(--muted);font-size:0.88rem;line-height:1.6}
 
     /* STATS BAR */
-    .stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.5rem;padding:2.2rem;background:var(--card);border:1px solid var(--border);border-radius:20px;backdrop-filter:blur(10px)}
+    .stats-row{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;
+      padding:1.8rem 1.5rem;background:var(--card);border:1px solid var(--border);border-radius:18px;
+    }
+    @media(max-width:768px){.stats-row{grid-template-columns:repeat(2,1fr)}}
     .stat-item{text-align:center}
-    .stat-num{font-size:2.3rem;font-weight:800;background:linear-gradient(135deg,#0ea5e9,#22c55e);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-    .stat-label{font-size:0.88rem;color:var(--muted);margin-top:0.2rem}
+    .stat-num{
+      font-family:var(--font);font-size:clamp(1.75rem,3.5vw,2.2rem);font-weight:800;
+      background:linear-gradient(135deg,#0ea5e9,#22c55e);
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    }
+    .stat-label{font-size:0.85rem;color:var(--muted);margin-top:0.2rem}
 
-    /* CTA SECTION */
+    /* CTA CARD */
     .cta-card{
       background:linear-gradient(135deg,rgba(14,165,233,0.1),rgba(34,197,94,0.06));
-      border:1px solid rgba(14,165,233,0.35);border-radius:24px;padding:4rem 2rem;
-      text-align:center;max-width:850px;margin:0 auto;position:relative;
+      border:1px solid rgba(14,165,233,0.35);border-radius:22px;padding:3.25rem 1.5rem;
+      text-align:center;max-width:850px;margin:0 auto;
     }
-    .cta-card h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;margin-bottom:1rem}
-    .cta-card p{color:var(--muted);font-size:1.05rem;max-width:580px;margin:0 auto 2rem}
-    .cta-btns{display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap}
-
-    .btn-primary{background:linear-gradient(135deg,#0ea5e9,#22c55e);color:#020c1b;padding:0.8rem 2rem;border-radius:50px;font-weight:700;font-size:1rem;text-decoration:none;border:none;cursor:pointer;transition:all 0.3s;display:inline-flex;align-items:center;gap:0.5rem}
-    .btn-primary:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(14,165,233,0.4)}
-    .btn-outline{border:1px solid var(--border);color:var(--text);padding:0.8rem 2rem;border-radius:50px;font-weight:600;font-size:1rem;text-decoration:none;cursor:pointer;transition:all 0.3s;display:inline-flex;align-items:center;gap:0.5rem;background:transparent}
-    .btn-outline:hover{border-color:var(--primary);color:var(--primary);box-shadow:0 0 20px rgba(14,165,233,0.2);transform:translateY(-3px)}
+    .cta-card h2{font-size:clamp(1.65rem,3.8vw,2.4rem);font-weight:800;margin-bottom:0.85rem}
+    .cta-card p{color:var(--muted);font-size:1rem;max-width:560px;margin:0 auto 1.75rem}
+    .cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+    @media(max-width:500px){
+      .cta-btns a{width:100%}
+    }
 
     /* FOOTER */
-    .footer{border-top:1px solid var(--border);padding:3.5rem 0 1.8rem;margin-top:5rem;position:relative;z-index:1}
-    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2.2rem}
-    @media(max-width:768px){.footer-grid{grid-template-columns:1fr 1fr}}
-    @media(max-width:480px){.footer-grid{grid-template-columns:1fr}}
-    .footer-brand p{color:var(--muted);font-size:0.9rem;margin-top:0.6rem;line-height:1.6;max-width:320px}
-    .footer h4{font-size:0.92rem;font-weight:700;margin-bottom:1rem;color:var(--text);letter-spacing:0.5px}
+    .footer{border-top:1px solid var(--border);padding:3.25rem 0 4.5rem;margin-top:3.5rem;position:relative;z-index:1}
+    .footer-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2rem}
+    @media(max-width:860px){.footer-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:500px){.footer-grid{grid-template-columns:1fr;gap:1.5rem}}
+    .footer-brand p{color:var(--muted);font-size:0.9rem;margin-top:0.7rem;line-height:1.6;max-width:340px}
+    .footer h4{font-size:0.92rem;font-weight:700;margin-bottom:0.9rem;color:var(--text)}
     .footer ul{list-style:none}
     .footer ul li{margin-bottom:0.55rem}
     .footer ul li a{color:var(--muted);text-decoration:none;font-size:0.88rem;transition:color 0.2s}
     .footer ul li a:hover{color:var(--primary)}
-    .footer-bottom{border-top:1px solid var(--border);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
-    .footer-bottom p{color:var(--muted);font-size:0.85rem}
+    .footer-bottom{
+      border-top:1px solid var(--border);padding-top:1.35rem;
+      display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;
+    }
+    .footer-bottom p{color:var(--muted);font-size:0.84rem}
 
-    /* CHATBOT */
-    .chat-btn{position:fixed;bottom:2rem;right:2rem;z-index:9999;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#0ea5e9,#22c55e);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 4px 20px rgba(14,165,233,0.4);transition:all 0.3s}
-    .chat-btn:hover{transform:scale(1.1);box-shadow:0 6px 30px rgba(14,165,233,0.6)}
-    .chat-btn::before{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(14,165,233,0.4);animation:pulse 2s infinite}
-    @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.15);opacity:0.5}}
-    .chat-window{position:fixed;bottom:5.5rem;right:2rem;z-index:9998;width:340px;max-width:calc(100vw - 2rem);background:rgba(4,24,40,0.97);border:1px solid rgba(14,165,233,0.3);border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.5);transform:translateY(20px) scale(0.95);opacity:0;pointer-events:none;transition:all 0.3s cubic-bezier(.4,0,.2,1)}
-    .chat-window.open{transform:translateY(0) scale(1);opacity:1;pointer-events:all}
-    .chat-header{padding:1rem 1.25rem;background:linear-gradient(135deg,rgba(14,165,233,0.2),rgba(34,197,94,0.1));border-bottom:1px solid rgba(14,165,233,0.2);display:flex;align-items:center;gap:0.75rem}
-    .chat-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#0ea5e9,#22c55e);display:flex;align-items:center;justify-content:center;font-size:1.1rem}
-    .chat-header-info h4{font-size:0.95rem;font-weight:700}
-    .chat-status{font-size:0.75rem;color:#22c55e;display:flex;align-items:center;gap:0.3rem}
+    /* CHATBOT (OPAQUE) */
+    .chat-btn{
+      position:fixed;bottom:1.25rem;right:1.25rem;z-index:9999;
+      width:52px;height:52px;border-radius:50%;
+      background:linear-gradient(135deg,#0ea5e9,#22c55e);border:none;cursor:pointer;
+      display:flex;align-items:center;justify-content:center;font-size:1.4rem;
+      box-shadow:0 6px 24px rgba(14,165,233,0.45);transition:transform 0.25s;
+    }
+    .chat-btn:hover{transform:scale(1.08)}
+    .chat-window{
+      position:fixed;bottom:5.25rem;right:1.25rem;z-index:9998;
+      width:340px;max-width:calc(100vw - 1.5rem);
+      background:#041828;border:1px solid rgba(14,165,233,0.38);
+      border-radius:18px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.75);
+      transform:translateY(16px) scale(0.96);opacity:0;visibility:hidden;pointer-events:none;
+      transition:transform 0.25s,opacity 0.25s,visibility 0.25s;
+    }
+    .chat-window.open{transform:translateY(0) scale(1);opacity:1;visibility:visible;pointer-events:auto}
+    @media(max-width:480px){
+      .chat-btn{bottom:1rem;right:1rem;width:48px;height:48px}
+      .chat-window{right:0.75rem;bottom:4.5rem;width:calc(100vw - 1.5rem)}
+    }
+    .chat-header{padding:0.9rem 1.1rem;background:#072238;border-bottom:1px solid rgba(14,165,233,0.22);display:flex;align-items:center;gap:0.7rem}
+    .chat-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#0ea5e9,#22c55e);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+    .chat-header-info h4{font-size:0.92rem;font-weight:700;color:var(--text)}
+    .chat-status{font-size:0.74rem;color:#22c55e;display:flex;align-items:center;gap:0.3rem}
     .chat-status::before{content:'';width:6px;height:6px;border-radius:50%;background:#22c55e;display:inline-block}
-    .chat-close{margin-left:auto;background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.2rem;padding:0.2rem}
-    .chat-messages{height:280px;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:0.75rem}
-    .chat-messages::-webkit-scrollbar{width:4px}
-    .chat-messages::-webkit-scrollbar-track{background:transparent}
-    .chat-messages::-webkit-scrollbar-thumb{background:rgba(14,165,233,0.3);border-radius:4px}
-    .msg{max-width:85%;padding:0.65rem 0.9rem;border-radius:14px;font-size:0.875rem;line-height:1.5;animation:msgIn 0.3s ease}
-    @keyframes msgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-    .msg.bot{background:rgba(14,165,233,0.1);border:1px solid rgba(14,165,233,0.15);color:var(--text);align-self:flex-start;border-bottom-left-radius:4px}
-    .msg.user{background:linear-gradient(135deg,rgba(14,165,233,0.25),rgba(34,197,94,0.15));color:var(--text);align-self:flex-end;border-bottom-right-radius:4px}
-    .typing{display:flex;gap:4px;align-items:center;padding:0.65rem 0.9rem;background:rgba(14,165,233,0.1);border:1px solid rgba(14,165,233,0.15);border-radius:14px;border-bottom-left-radius:4px;align-self:flex-start}
-    .typing span{width:7px;height:7px;border-radius:50%;background:var(--primary);animation:typingDot 1.2s infinite}
+    .chat-close{margin-left:auto;background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.15rem;padding:0.25rem}
+    .chat-messages{height:250px;max-height:42vh;overflow-y:auto;padding:0.9rem;display:flex;flex-direction:column;gap:0.7rem;background:#041828}
+    .msg{max-width:86%;padding:0.62rem 0.88rem;border-radius:14px;font-size:0.86rem;line-height:1.48}
+    .msg.bot{background:#09253d;border:1px solid rgba(14,165,233,0.2);color:var(--text);align-self:flex-start;border-bottom-left-radius:4px}
+    .msg.user{background:linear-gradient(135deg,rgba(14,165,233,0.3),rgba(34,197,94,0.22));color:var(--text);align-self:flex-end;border-bottom-right-radius:4px}
+    .typing{display:flex;gap:4px;align-items:center;padding:0.62rem 0.88rem;background:#09253d;border:1px solid rgba(14,165,233,0.2);border-radius:14px;align-self:flex-start}
+    .typing span{width:6px;height:6px;border-radius:50%;background:var(--primary);animation:typingDot 1.2s infinite}
     .typing span:nth-child(2){animation-delay:0.2s}
     .typing span:nth-child(3){animation-delay:0.4s}
-    @keyframes typingDot{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
-    .chat-quick{padding:0.5rem 1rem;display:flex;gap:0.5rem;flex-wrap:wrap;border-top:1px solid rgba(14,165,233,0.1)}
-    .quick-btn{background:rgba(14,165,233,0.1);border:1px solid rgba(14,165,233,0.2);color:var(--primary);padding:0.3rem 0.75rem;border-radius:50px;font-size:0.75rem;cursor:pointer;transition:all 0.2s;font-family:inherit}
-    .quick-btn:hover{background:rgba(14,165,233,0.2)}
-    .chat-input-row{padding:0.75rem 1rem;border-top:1px solid rgba(14,165,233,0.15);display:flex;gap:0.5rem}
-    .chat-input-row input{flex:1;background:rgba(14,165,233,0.05);border:1px solid rgba(14,165,233,0.2);border-radius:50px;padding:0.5rem 1rem;color:var(--text);font-family:inherit;font-size:0.875rem;outline:none}
+    @keyframes typingDot{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+    .chat-quick{padding:0.55rem 0.9rem;display:flex;gap:0.45rem;flex-wrap:wrap;border-top:1px solid rgba(14,165,233,0.16);background:#051c30}
+    .quick-btn{background:#092740;border:1px solid rgba(14,165,233,0.28);color:var(--primary);padding:0.32rem 0.72rem;border-radius:999px;font-size:0.75rem;cursor:pointer;font-family:inherit}
+    .quick-btn:hover{background:#0d3352}
+    .chat-input-row{padding:0.7rem 0.9rem;border-top:1px solid rgba(14,165,233,0.2);display:flex;gap:0.5rem;background:#041828}
+    .chat-input-row input{flex:1;min-width:0;background:#072238;border:1px solid rgba(14,165,233,0.28);border-radius:999px;padding:0.52rem 0.95rem;color:var(--text);font-family:inherit;font-size:1rem;outline:none}
     .chat-input-row input:focus{border-color:var(--primary)}
     .chat-input-row input::placeholder{color:var(--muted)}
-    .chat-send{background:linear-gradient(135deg,#0ea5e9,#22c55e);border:none;border-radius:50%;width:36px;height:36px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#020c1b;font-size:1rem;transition:all 0.2s}
-    .chat-send:hover{transform:scale(1.1)}
-
-    /* SCROLL REVEAL */
-    [data-sr]{opacity:0;transform:translateY(30px);transition:opacity 0.6s ease,transform 0.6s ease}
-    [data-sr].visible{opacity:1;transform:translateY(0)}
+    .chat-send{background:linear-gradient(135deg,#0ea5e9,#22c55e);border:none;border-radius:50%;width:38px;height:38px;flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#020c1b;font-size:1rem}
   </style>
 </head>
 <body>
+
+  <div class="nav-backdrop" id="navBackdrop"></div>
 
   <!-- NAVIGATION -->
   <nav class="navbar" id="navbar">
     <div class="nav-container">
       <a href="/" class="logo">
-        <img src="https://raw.githubusercontent.com/AivoraAi/aivoraai.github.io/main/images/aivora-logo.png" alt="Aivora AI Logo">
+        <img src="/images/aivora-logo.webp" alt="Aivora AI Logo" width="36" height="36">
         <span class="logo-text">Aivora AI</span>
       </a>
       <ul class="nav-links" id="navLinks">
@@ -262,7 +381,7 @@
         <li><a href="/contact.html">Contact</a></li>
         <li><a href="/blog.html" class="nav-cta">Explore Reviews ⚡</a></li>
       </ul>
-      <button class="hamburger" id="ham" aria-label="Toggle navigation menu" onclick="toggleNav()">
+      <button class="hamburger" id="ham" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
         <span></span>
         <span></span>
         <span></span>
@@ -270,206 +389,219 @@
     </div>
   </nav>
 
-  <!-- HERO SECTION -->
-  <section class="hero">
-    <div class="container">
-      <div class="hero-badge">
-        <span>🛡️</span>
-        <span>Independent Editorial Standards</span>
-      </div>
-      <h1>
-        We Review AI So You<br>
-        <span class="gradient-text">Don't Have To</span>
-      </h1>
-      <p class="hero-sub">
-        The AI market is overflowing with synthetic hype, cloned wrappers, and sponsored affiliate rankings. Aivora AI was built to bring engineering rigor, repeatable benchmarks, and brutal honesty back to software testing.
-      </p>
-      <div>
-        <a href="#mission" class="btn-primary">Our Mission & Standards ↓</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- MISSION SECTION (2-COL WITH GLOWING GRAPHIC) -->
-  <section id="mission" style="padding-top:2rem;">
-    <div class="container">
-      <div class="mission-grid">
-        <div class="mission-text" data-sr>
-          <span class="section-label">Why We Exist</span>
-          <h2>Fighting the Flood of Synthetic Hype</h2>
-          <p>
-            When generative AI exploded in 2023, search results were inundated with AI-generated review websites that had never actually logged into the software they praised. Five-star ratings were handed out based entirely on affiliate payout percentages.
-          </p>
-          <p>
-            At Aivora AI, we do things the old-school way with modern tooling. We purchase our own software licenses, run standardized automated prompt batteries, measure true API latency under load, and expose deceptive token limits before you waste company budget.
-          </p>
-          <p>
-            Our reviews are crafted for technical practitioners, marketing executives, and developers who need to know how an AI model behaves in real production scenarios.
-          </p>
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge">
+          <span>🛡️</span>
+          <span>Independent Editorial Standards</span>
         </div>
+        <h1>
+          We Test AI Tools So You<br>
+          <span class="gradient-text">Don't Waste Budget</span>
+        </h1>
+        <p class="hero-sub">
+          The AI market is crowded with cloned wrappers and paid affiliate hype. Aivora AI brings hands-on testing, repeatable benchmarks, and straightforward verdicts back to software reviews.
+        </p>
+        <div>
+          <a href="#mission" class="btn-primary">Our Mission &amp; Standards ↓</a>
+        </div>
+      </div>
+    </section>
 
-        <!-- Glowing Graphic Made with CSS & Emoji -->
-        <div class="glowing-graphic-wrap" data-sr>
-          <div class="radar-center">
-            <div class="lab-node">
-              <div class="lab-node-icon">⚡</div>
-              <div class="lab-node-info">
-                <h4>Latency & TTFT Benchmarking</h4>
-                <p>Automated request loops across global edge nodes</p>
-              </div>
-              <span class="lab-node-status">ACTIVE</span>
-            </div>
+    <!-- MISSION SECTION -->
+    <section id="mission" style="padding-top:1.5rem;">
+      <div class="container">
+        <div class="mission-grid">
+          <div class="mission-text">
+            <span class="section-label">Why We Exist</span>
+            <h2>Fighting the Flood of Synthetic Hype</h2>
+            <p>
+              When generative AI exploded, search results filled up with shallow review sites that had never even tested the platforms they ranked five stars. Payout rates replaced real product testing.
+            </p>
+            <p>
+              At Aivora AI, we purchase or subscribe to tools directly, run standardized prompt and workflow batteries, track hidden credit limits, and document real strengths and trade-offs before you commit.
+            </p>
+            <p>
+              Every guide is written for creators, marketers, founders, and developers who need practical answers on how an AI tool performs in daily work.
+            </p>
+          </div>
 
-            <div class="lab-node">
-              <div class="lab-node-icon">🧠</div>
-              <div class="lab-node-info">
-                <h4>Hallucination Stress Battery</h4>
-                <p>250 factual consistency & math stress prompts</p>
+          <div class="glowing-graphic-wrap">
+            <div class="radar-center">
+              <div class="lab-node">
+                <div class="lab-node-icon" aria-hidden="true">⚡</div>
+                <div class="lab-node-info">
+                  <h3>Speed &amp; Latency Checks</h3>
+                  <p>Real-world response timing across common workloads</p>
+                </div>
+                <span class="lab-node-status">ACTIVE</span>
               </div>
-              <span class="lab-node-status">100% AUDITED</span>
-            </div>
 
-            <div class="lab-node">
-              <div class="lab-node-icon">💳</div>
-              <div class="lab-node-info">
-                <h4>True Cost-Per-Output Analysis</h4>
-                <p>Credit deduction & token burn tracking</p>
+              <div class="lab-node">
+                <div class="lab-node-icon" aria-hidden="true">🧠</div>
+                <div class="lab-node-info">
+                  <h3>Accuracy &amp; Hallucination Audits</h3>
+                  <p>Structured factual, coding, and writing prompt tests</p>
+                </div>
+                <span class="lab-node-status">AUDITED</span>
               </div>
-              <span class="lab-node-status">VERIFIED</span>
-            </div>
 
-            <div class="lab-node">
-              <div class="lab-node-icon">🤖</div>
-              <div class="lab-node-info">
-                <h4>Agent Autonomy & Tool Calling</h4>
-                <p>Real multi-step workflow execution tests</p>
+              <div class="lab-node">
+                <div class="lab-node-icon" aria-hidden="true">💳</div>
+                <div class="lab-node-info">
+                  <h3>True Cost-Per-Output</h3>
+                  <p>Credit burn, word limits &amp; tier pricing transparency</p>
+                </div>
+                <span class="lab-node-status">VERIFIED</span>
               </div>
-              <span class="lab-node-status">ONLINE</span>
+
+              <div class="lab-node">
+                <div class="lab-node-icon" aria-hidden="true">🤖</div>
+                <div class="lab-node-info">
+                  <h3>Agent &amp; Workflow Execution</h3>
+                  <p>Multi-step automation and tool-calling reliability</p>
+                </div>
+                <span class="lab-node-status">ONLINE</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- VALUES SECTION: 4 CARDS -->
-  <section id="values">
-    <div class="container">
-      <div class="section-title" data-sr>
-        <span class="section-label">Core Principles</span>
-        <h2>Our Editorial Values</h2>
-        <p>Four ironclad standards that govern every benchmark, review, and score published on Aivora AI.</p>
-      </div>
-
-      <div class="grid-4">
-        <div class="card" data-sr>
-          <div class="card-icon">🔍</div>
-          <h3>100% Honest</h3>
-          <p>Zero sponsored review placements. If an enterprise AI tool fails our accuracy or privacy tests, we publish the raw logs without hesitation.</p>
+    <!-- VALUES SECTION -->
+    <section id="values">
+      <div class="container">
+        <div class="section-title">
+          <span class="section-label">Core Principles</span>
+          <h2>Our Editorial Values</h2>
+          <p>Four standards that govern every review, comparison, and guide published on Aivora AI.</p>
         </div>
 
-        <div class="card" data-sr>
-          <div class="card-icon">⚡</div>
-          <h3>Rigorous & Thorough</h3>
-          <p>We spend an average of 40+ hours per tool. No 15-minute superficial impressions—only repeatable, reproducible evaluations.</p>
-        </div>
+        <div class="grid-4">
+          <div class="card">
+            <div class="card-icon">🔍</div>
+            <h3>100% Honest</h3>
+            <p>No paid placement or bought scores. If a popular AI platform fails reliability or value tests, we say so plainly.</p>
+          </div>
 
-        <div class="card" data-sr>
-          <div class="card-icon">🆓</div>
-          <h3>Radically Accessible</h3>
-          <p>We champion free and freemium tiers so indie creators, students, and early-stage startups can tap into state-of-the-art AI without barriers.</p>
-        </div>
+          <div class="card">
+            <div class="card-icon">⚡</div>
+            <h3>Hands-On &amp; Thorough</h3>
+            <p>We test real workflows, UI friction, and edge cases instead of rewriting vendor press releases.</p>
+          </div>
 
-        <div class="card" data-sr>
-          <div class="card-icon">🔄</div>
-          <h3>Always Up-to-Date</h3>
-          <p>When OpenAI, Anthropic, or Google update model weights, our testing team re-runs benchmarks so you never rely on obsolete scores.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+          <div class="card">
+            <div class="card-icon">🆓</div>
+            <h3>Radically Accessible</h3>
+            <p>We highlight genuine free tiers and open-weight alternatives so solo creators and startups can build without bloat.</p>
+          </div>
 
-  <!-- TEAM SECTION -->
-  <section id="team">
-    <div class="container">
-      <div class="section-title" data-sr>
-        <span class="section-label">The People Behind The Benchmarks</span>
-        <h2>Meet the Research Team</h2>
-        <p>Engineers, researchers, and technical writers dedicated to demystifying the modern AI stack.</p>
-      </div>
-
-      <div class="team-grid">
-        <!-- Team Member 1 -->
-        <div class="team-card" data-sr>
-          <div class="avatar-circle">👩‍🔬</div>
-          <h3>Maya Chen</h3>
-          <div class="team-role">AI Research Lead</div>
-          <p class="team-bio">
-            Former NLP research engineer with 7+ years in transformer architectures and prompt evaluation frameworks. Maya leads our automated benchmarking suite and hallucination detection lab.
-          </p>
-        </div>
-
-        <!-- Team Member 2 -->
-        <div class="team-card" data-sr>
-          <div class="avatar-circle">👨‍💻</div>
-          <h3>Rohan Verma</h3>
-          <div class="team-role">Tech Reviewer</div>
-          <p class="team-bio">
-            Full-stack systems architect specialized in autonomous agent frameworks, API latency testing, and developer tooling. Rohan stresses tools under peak load to find real breaking points.
-          </p>
-        </div>
-
-        <!-- Team Member 3 -->
-        <div class="team-card" data-sr>
-          <div class="avatar-circle">👩‍💼</div>
-          <h3>Sara Kim</h3>
-          <div class="team-role">Content Strategist</div>
-          <p class="team-bio">
-            Digital media veteran who evaluates AI writing assistants, audio generators, and brand voice consistency engines. Sara assesses real editorial workflow speed and commercial utility.
-          </p>
+          <div class="card">
+            <div class="card-icon">🔄</div>
+            <h3>Continuously Updated</h3>
+            <p>When major models ship new versions or pricing changes, our guides are refreshed to reflect current reality.</p>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- STATS BAR SECTION -->
-  <section style="padding:2rem 0;">
-    <div class="container">
-      <div class="stats-row" data-sr>
-        <div class="stat-item">
-          <div class="stat-num">3+</div>
-          <div class="stat-label">Years Running</div>
+    <!-- TEAM SECTION -->
+    <section id="team">
+      <div class="container">
+        <div class="section-title">
+          <span class="section-label">The People Behind The Benchmarks</span>
+          <h2>Meet the Editorial &amp; Research Team</h2>
+          <p>Reviewers, technical writers, and builders dedicated to demystifying the modern AI stack.</p>
         </div>
-        <div class="stat-item">
-          <div class="stat-num">300+</div>
-          <div class="stat-label">In-Depth Reviews</div>
+
+        <!-- FOUNDER SPOTLIGHT -->
+        <div class="founder-card">
+          <div class="founder-left">
+            <div class="founder-avatar" aria-hidden="true">🧑‍💻</div>
+            <div class="founder-info">
+              <h3>Varun Lalwani</h3>
+              <div class="founder-role">Founder &amp; Lead AI Reviewer · Since 2019</div>
+              <p>
+                Independent AI tools reviewer and digital strategist focusing on AI writing suites, SEO workflows, video generation, and affiliate automation. Varun oversees editorial direction and hands-on testing standards at Aivora AI.
+              </p>
+            </div>
+          </div>
+          <a href="/author/varun.html" class="btn-outline" style="padding:0.65rem 1.35rem;font-size:0.9rem;">View Author Profile →</a>
         </div>
-        <div class="stat-item">
-          <div class="stat-num">75K+</div>
-          <div class="stat-label">Monthly Readers</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num">100+</div>
-          <div class="stat-label">Tools Lab Tested</div>
+
+        <div class="team-grid">
+          <div class="team-card">
+            <div class="avatar-circle" aria-hidden="true">👩‍🔬</div>
+            <h3>Maya Chen</h3>
+            <div class="team-role">AI Research Lead</div>
+            <p class="team-bio">
+              Focuses on prompt evaluation frameworks, context-window retention, and comparative hallucination testing across leading LLMs.
+            </p>
+          </div>
+
+          <div class="team-card">
+            <div class="avatar-circle" aria-hidden="true">👨‍💻</div>
+            <h3>Rohan Verma</h3>
+            <div class="team-role">Systems &amp; Agent Reviewer</div>
+            <p class="team-bio">
+              Specializes in autonomous agent workflows, API latency checks, and no-code automation platforms under real production load.
+            </p>
+          </div>
+
+          <div class="team-card">
+            <div class="avatar-circle" aria-hidden="true">👩‍💼</div>
+            <h3>Sara Kim</h3>
+            <div class="team-role">Content &amp; Audio Strategist</div>
+            <p class="team-bio">
+              Evaluates AI copywriting assistants, voice synthesis studios, and SEO publishing workflows for real commercial utility.
+            </p>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CTA SECTION -->
-  <section>
-    <div class="container">
-      <div class="cta-card" data-sr>
-        <span class="section-label">Start Exploring</span>
-        <h2>Ready to find your perfect AI tool?</h2>
-        <p>Skip the marketing claims. Dive into our catalog of stress-tested writing assistants, chatbot agents, and voice synthesis platforms today.</p>
-        <div class="cta-btns">
-          <a href="/blog.html" class="btn-primary">Explore All Reviews 🔍</a>
-          <a href="/contact.html" class="btn-outline">Request a Tool Benchmark 💬</a>
+    <!-- STATS BAR -->
+    <section style="padding:1.5rem 0;">
+      <div class="container">
+        <div class="stats-row">
+          <div class="stat-item">
+            <div class="stat-num">2019</div>
+            <div class="stat-label">Reviewing Since</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">380+</div>
+            <div class="stat-label">Guides &amp; Reviews</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">75K+</div>
+            <div class="stat-label">Monthly Readers</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">100+</div>
+            <div class="stat-label">Tools Lab Tested</div>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section>
+      <div class="container">
+        <div class="cta-card">
+          <span class="section-label">Start Exploring</span>
+          <h2>Ready to find the right AI stack?</h2>
+          <p>Skip the marketing claims. Dive into our catalog of tested writing assistants, agentic frameworks, and voice platforms.</p>
+          <div class="cta-btns">
+            <a href="/blog.html" class="btn-primary">Explore All Reviews 🔍</a>
+            <a href="/contact.html" class="btn-outline">Request a Tool Benchmark 💬</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <!-- FOOTER -->
   <footer class="footer">
@@ -477,95 +609,103 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="/" class="logo">
-            <img src="https://raw.githubusercontent.com/AivoraAi/aivoraai.github.io/main/images/aivora-logo.png" alt="Aivora AI Logo">
+            <img src="/images/aivora-logo.webp" alt="Aivora AI Logo" width="36" height="36">
             <span class="logo-text">Aivora AI</span>
           </a>
-          <p>The definitive independent benchmark and review platform for AI models, generative writing software, voice synthesizers, and autonomous agents.</p>
+          <p>Independent benchmarks, hands-on reviews, and practical guides for AI writing software, voice synthesizers, and autonomous agents.</p>
         </div>
         <div>
-          <h4>Reviews</h4>
+          <h4>Top Guides</h4>
           <ul>
-            <li><a href="/blog.html">AI Writing Assistants</a></li>
-            <li><a href="/blog.html">LLM Benchmarks</a></li>
-            <li><a href="/blog.html">Autonomous Agents</a></li>
-            <li><a href="/blog.html">Voice & Audio AI</a></li>
-            <li><a href="/blog.html">SEO & Content Suites</a></li>
+            <li><a href="/blog/best-ai-writing-tools-2026.html">AI Writing Assistants</a></li>
+            <li><a href="/blog/claude-ai-vs-chatgpt-for-writing.html">Claude vs ChatGPT</a></li>
+            <li><a href="/blog/agentic-ai-workflows-guide-2026.html">Autonomous Agents</a></li>
+            <li><a href="/blog/murf-ai-review-2026.html">Voice &amp; Audio AI</a></li>
+            <li><a href="/blog/kimi-ai-review-features-seo-guide-2026.html">AI SEO &amp; Kimi AI</a></li>
           </ul>
         </div>
         <div>
           <h4>Company</h4>
           <ul>
             <li><a href="/about.html">About Us</a></li>
-            <li><a href="/about.html#team">Editorial Team</a></li>
+            <li><a href="/author/varun.html">Founder &amp; Author</a></li>
             <li><a href="/about.html#values">Testing Policy</a></li>
             <li><a href="/contact.html">Contact Support</a></li>
-            <li><a href="/contact.html#faq">FAQ & Review Requests</a></li>
+            <li><a href="/sitemap.html">HTML Sitemap</a></li>
+            <li><a href="/disclosure.html">Affiliate Disclosure</a></li>
           </ul>
         </div>
         <div>
           <h4>Connect</h4>
           <ul>
-            <li><a href="https://twitter.com" target="_blank" rel="noopener">Twitter / X</a></li>
-            <li><a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a></li>
-            <li><a href="https://youtube.com" target="_blank" rel="noopener">YouTube Lab</a></li>
+            <li><a href="https://x.com/varunaivoraAi" target="_blank" rel="noopener">X / Twitter</a></li>
+            <li><a href="https://www.youtube.com/@AivoraAITools" target="_blank" rel="noopener">YouTube Lab</a></li>
             <li><a href="https://github.com/AivoraAi" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="mailto:Aivoraai@outlook.com">Email Editorial Desk</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
         <p>&copy; 2026 Aivora AI. All rights reserved. Unbiased, data-driven AI intelligence.</p>
-        <p>Built with NeonBlue Theme · Space Grotesk & Inter</p>
+        <p><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
       </div>
     </div>
   </footer>
 
   <!-- CHATBOT WIDGET -->
-  <button class="chat-btn" id="chatBtn" title="Chat with Aivora AI">🤖</button>
-  <div class="chat-window" id="chatWin">
+  <button class="chat-btn" id="chatBtn" type="button" title="Chat with Aivora AI" aria-label="Open Aivora AI Assistant">🤖</button>
+  <div class="chat-window" id="chatWin" role="dialog" aria-label="Aivora AI Assistant">
     <div class="chat-header">
-      <div class="chat-avatar">🤖</div>
+      <div class="chat-avatar" aria-hidden="true">🤖</div>
       <div class="chat-header-info">
         <h4>Aivora AI Assistant</h4>
         <span class="chat-status">Online · Ask me anything</span>
       </div>
-      <button class="chat-close" id="chatClose">✕</button>
+      <button class="chat-close" id="chatClose" type="button" aria-label="Close chat">✕</button>
     </div>
     <div class="chat-messages" id="chatMsgs">
-      <div class="msg bot">👋 Hi! I'm Aivora AI. I can help you find the best AI tools, writing assistants, chatbots, and more. What are you looking for?</div>
+      <div class="msg bot">👋 Hi! I'm Aivora AI. Ask me about our editorial standards, AI writers, voice tools, or agentic AI guides.</div>
     </div>
     <div class="chat-quick" id="quickBtns">
-      <button class="quick-btn">Best AI writers</button>
-      <button class="quick-btn">Free AI tools</button>
-      <button class="quick-btn">ChatGPT tips</button>
-      <button class="quick-btn">AI chatbots</button>
+      <button class="quick-btn" type="button">Best AI writers</button>
+      <button class="quick-btn" type="button">Agentic AI</button>
+      <button class="quick-btn" type="button">Voice AI</button>
+      <button class="quick-btn" type="button">Contact</button>
     </div>
     <div class="chat-input-row">
-      <input type="text" id="chatInput" placeholder="Ask about AI tools..." autocomplete="off">
-      <button class="chat-send" id="chatSend">➤</button>
+      <input type="text" id="chatInput" placeholder="Ask about AI tools..." aria-label="Ask about AI tools" autocomplete="off">
+      <button class="chat-send" id="chatSend" type="button" aria-label="Send message">➤</button>
     </div>
   </div>
 
-  <!-- SCRIPTS -->
   <script>
-    // NAV scroll
     const nav = document.getElementById('navbar');
-    window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>50)});
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40), { passive: true });
 
-    // HAMBURGER
     const ham = document.getElementById('ham');
     const navLinks = document.getElementById('navLinks');
-    function toggleNav(){
-      ham.classList.toggle('active');
-      navLinks.classList.toggle('open');
+    const navBackdrop = document.getElementById('navBackdrop');
+
+    function setNavOpen(open) {
+      ham.classList.toggle('active', open);
+      ham.setAttribute('aria-expanded', String(open));
+      navLinks.classList.toggle('open', open);
+      navBackdrop.classList.toggle('open', open);
+      document.body.classList.toggle('nav-open', open);
     }
 
-    // SCROLL REVEAL
-    const observer = new IntersectionObserver(entries=>{
-      entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible')}});
-    },{threshold:0.1});
-    document.querySelectorAll('[data-sr]').forEach(el=>observer.observe(el));
+    if (ham) {
+      ham.addEventListener('click', () => setNavOpen(!navLinks.classList.contains('open')));
+      navBackdrop.addEventListener('click', () => setNavOpen(false));
+      navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setNavOpen(false)));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          setNavOpen(false);
+          if (chatWin) chatWin.classList.remove('open');
+        }
+      });
+    }
 
-    // CHATBOT
     const chatBtn = document.getElementById('chatBtn');
     const chatWin = document.getElementById('chatWin');
     const chatClose = document.getElementById('chatClose');
@@ -574,48 +714,66 @@
     const quickBtns = document.getElementById('quickBtns');
 
     const KB = {
-      'writing':['writing tools','write','jasper','copy.ai','grammarly','writesonic'],'chatgpt':['chatgpt','openai','gpt','gpt-4'],'free':['free','no cost','free plan','budget'],'affiliate':['affiliate','commission','earn','monetize','income'],'aivora':['aivora','about you','what is','who are'],'seo':['seo','search engine','rank','backlink','keywords'],'blog':['blog','blogging','content','article','post'],'chatbot':['chatbot','chat bot','bot','assistant'],'contact':['contact','email','reach','support','help'],'price':['price','pricing','cost','plan','subscription']
+      writing: ['writing', 'write', 'jasper', 'claude', 'chatgpt'],
+      agentic: ['agent', 'agentic', 'autonomous', 'workflow'],
+      voice: ['voice', 'audio', 'murf', 'elevenlabs'],
+      aivora: ['aivora', 'about', 'team', 'varun'],
+      contact: ['contact', 'email', 'reach', 'support']
     };
     const ANSWERS = {
-      'writing':"📝 Top AI writing tools we've reviewed: Jasper, Copy.ai, Writesonic, Rytr & Grammarly. <a href='/blog.html' style='color:var(--primary)'>Read our reviews →</a>",'chatgpt':"🤖 ChatGPT by OpenAI is the most popular AI assistant. We have detailed ChatGPT guides and comparisons on our blog!",'free':"💚 Yes! Many great AI tools have free plans. Check our blog for 'best free AI tools' roundups.",'affiliate':"💰 AI tools for affiliate marketing are booming! We cover tools like Jasper, Surfer SEO, and more.",'aivora':"👋 Aivora AI is your trusted source for honest, in-depth AI tool reviews — no sponsored bias, just real verdicts!",'seo':"🔍 We review AI SEO tools like Surfer SEO, Semrush AI, and Ahrefs. Check our blog for detailed guides.",'blog':"📚 Browse our blog for AI tool reviews, tutorials, and how-to guides. New posts every week!",'chatbot':"🤖 We cover AI chatbots in depth! Check our blog for chatbot comparisons and setup guides.",'contact':"📧 You can reach us via our <a href='/contact.html' style='color:var(--primary)'>Contact page</a> anytime!",'price':"💳 Most AI tools offer free trials. We include pricing details in all our reviews on the blog!",'default':"💡 Great question! Explore our <a href='/blog.html' style='color:var(--primary)'>blog</a> for in-depth AI tool reviews and guides, or <a href='/contact.html' style='color:var(--primary)'>contact us</a> directly!"
+      writing: "📝 Compare top AI writers in <a href='/blog/best-ai-writing-tools-2026.html' style='color:var(--primary)'>Best AI Writing Tools 2026</a> or <a href='/blog/claude-ai-vs-chatgpt-for-writing.html' style='color:var(--primary)'>Claude vs ChatGPT</a>!",
+      agentic: "⚙️ Read <a href='/blog/what-is-agentic-ai-and-how-does-it-work.html' style='color:var(--primary)'>What Is Agentic AI?</a> for real multi-agent workflows.",
+      voice: "🎙️ Check our <a href='/blog/murf-ai-review-2026.html' style='color:var(--primary)'>Murf AI Review 2026</a> for voice quality and pricing details.",
+      aivora: "👋 Aivora AI was founded by <a href='/author/varun.html' style='color:var(--primary)'>Varun Lalwani</a> to publish honest, hands-on AI software reviews.",
+      contact: "📧 Reach us at <a href='/contact.html' style='color:var(--primary)'>our Contact page</a> or <a href='mailto:Aivoraai@outlook.com' style='color:var(--primary)'>Aivoraai@outlook.com</a>.",
+      default: "💡 Browse our <a href='/blog.html' style='color:var(--primary)'>full blog</a> or <a href='/contact.html' style='color:var(--primary)'>request a tool review</a>!"
     };
 
-    function addMsg(text,role){
-      const d=document.createElement('div');
-      d.className=`msg ${role}`;d.innerHTML=text;
+    function addMsg(html, role) {
+      const d = document.createElement('div');
+      d.className = `msg ${role}`;
+      if (role === 'user') d.textContent = html;
+      else d.innerHTML = html;
       chatMsgs.appendChild(d);
-      chatMsgs.scrollTop=chatMsgs.scrollHeight;
+      chatMsgs.scrollTop = chatMsgs.scrollHeight;
     }
-    function botReply(input){
-      const low=input.toLowerCase();
-      for(const[key,terms] of Object.entries(KB)){
-        if(terms.some(t=>low.includes(t))){return ANSWERS[key]}
+
+    function botReply(input) {
+      const low = input.toLowerCase();
+      for (const [key, terms] of Object.entries(KB)) {
+        if (terms.some(t => low.includes(t))) return ANSWERS[key];
       }
       return ANSWERS.default;
     }
-    function sendMsg(){
-      const val=chatInput.value.trim();
-      if(!val)return;
-      addMsg(val,'user');
-      chatInput.value='';
-      if(quickBtns)quickBtns.style.display='none';
-      const typing=document.createElement('div');
-      typing.className='typing';typing.id='typing';
-      typing.innerHTML='<span></span><span></span><span></span>';
-      chatMsgs.appendChild(typing);chatMsgs.scrollTop=chatMsgs.scrollHeight;
-      setTimeout(()=>{
-        const t=document.getElementById('typing');if(t)t.remove();
-        addMsg(botReply(val),'bot');
-      },1000);
+
+    function sendMsg() {
+      const val = chatInput.value.trim();
+      if (!val) return;
+      addMsg(val, 'user');
+      chatInput.value = '';
+      if (quickBtns) quickBtns.style.display = 'none';
+      const typing = document.createElement('div');
+      typing.className = 'typing';
+      typing.id = 'typing';
+      typing.innerHTML = '<span></span><span></span><span></span>';
+      chatMsgs.appendChild(typing);
+      chatMsgs.scrollTop = chatMsgs.scrollHeight;
+      setTimeout(() => {
+        const t = document.getElementById('typing');
+        if (t) t.remove();
+        addMsg(botReply(val), 'bot');
+      }, 650);
     }
-    if(chatBtn){
-      chatBtn.addEventListener('click',()=>chatWin.classList.toggle('open'));
-      chatClose.addEventListener('click',()=>chatWin.classList.remove('open'));
-      chatInput.addEventListener('keydown',e=>{if(e.key==='Enter')sendMsg()});
-      document.getElementById('chatSend').addEventListener('click',sendMsg);
-      document.querySelectorAll('.quick-btn').forEach(b=>{
-        b.addEventListener('click',()=>{
-          chatInput.value=b.textContent;sendMsg();
+
+    if (chatBtn) {
+      chatBtn.addEventListener('click', () => chatWin.classList.toggle('open'));
+      chatClose.addEventListener('click', () => chatWin.classList.remove('open'));
+      chatInput.addEventListener('keydown', e => { if (e.key === 'Enter') sendMsg(); });
+      document.getElementById('chatSend').addEventListener('click', sendMsg);
+      document.querySelectorAll('.quick-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          chatInput.value = b.textContent;
+          sendMsg();
         });
       });
     }
