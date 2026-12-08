@@ -58,32 +58,76 @@
     }
     html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
     body{
-      background:var(--bg);
-      color:var(--text);
-      font-family:var(--font);
-      overflow-x:hidden;
-      min-height:100vh;
-      line-height:1.5;
+      background:var(--bg);color:var(--text);font-family:var(--font);
+      overflow-x:hidden;min-height:100vh;line-height:1.5;
     }
     body.nav-open{overflow:hidden}
     p,span,li,input,button{font-family:var(--font-body)}
     img{max-width:100%;height:auto;display:block}
     a{color:inherit}
+    .svg-ico{width:1em;height:1em;display:inline-block;vertical-align:middle;flex-shrink:0}
+
+    /* OPENING LAUNCH INTRO OVERLAY */
+    .launch-intro{
+      position:fixed;inset:0;z-index:99999;background:#05070b;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.15rem;
+      transition:opacity 0.6s cubic-bezier(.16,1,.3,1),transform 0.7s cubic-bezier(.16,1,.3,1),visibility 0.6s;
+    }
+    .launch-intro.done{
+      opacity:0;transform:translateY(-24px) scale(1.03);visibility:hidden;pointer-events:none;
+    }
+    .launch-ring-wrap{
+      position:relative;width:108px;height:108px;display:flex;align-items:center;justify-content:center;
+    }
+    .launch-ring{
+      position:absolute;inset:0;border-radius:50%;
+      border:2px solid rgba(56,189,248,0.14);
+      border-top-color:#38bdf8;border-right-color:#22c55e;
+      animation:spinRing 0.9s linear infinite;
+    }
+    @keyframes spinRing{to{transform:rotate(360deg)}}
+    .launch-ring-wrap img{
+      width:74px;height:74px;border-radius:18px;
+      box-shadow:0 0 32px rgba(56,189,248,0.4);
+      animation:logoPopIn 0.65s cubic-bezier(.16,1,.3,1) both;
+    }
+    @keyframes logoPopIn{from{opacity:0;transform:scale(0.65)}to{opacity:1;transform:scale(1)}}
+    .launch-label{
+      font-family:var(--font);font-size:0.78rem;font-weight:700;
+      letter-spacing:0.26em;text-transform:uppercase;color:#94a3b8;
+    }
+    .launch-bar{
+      width:180px;height:3px;border-radius:999px;background:rgba(148,163,184,0.16);overflow:hidden;
+    }
+    .launch-bar-fill{
+      height:100%;width:0%;border-radius:999px;
+      background:linear-gradient(90deg,#38bdf8,#22c55e);
+      animation:loadSweep 0.85s cubic-bezier(.16,1,.3,1) forwards;
+    }
+    @keyframes loadSweep{to{width:100%}}
+
+    /* HERO OPEN CHOREOGRAPHY */
+    .hero-anim{opacity:0;transform:translateY(26px);transition:opacity 0.75s cubic-bezier(.16,1,.3,1),transform 0.75s cubic-bezier(.16,1,.3,1)}
+    .hero-anim-zoom{opacity:0;transform:translateY(34px) scale(0.95);transition:opacity 0.9s cubic-bezier(.16,1,.3,1),transform 0.9s cubic-bezier(.16,1,.3,1)}
+    body.hero-ready .hero-anim,
+    body.hero-ready .hero-anim-zoom{opacity:1;transform:none}
+    body.hero-ready .delay-1{transition-delay:0.06s}
+    body.hero-ready .delay-2{transition-delay:0.15s}
+    body.hero-ready .delay-3{transition-delay:0.24s}
+    body.hero-ready .delay-4{transition-delay:0.32s}
+    body.hero-ready .delay-5{transition-delay:0.42s}
 
     /* STARFIELD & AMBIENT GLOW */
-    #starfield{
-      position:fixed;inset:0;width:100%;height:100%;
-      z-index:0;pointer-events:none;
-    }
+    #starfield{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
     .space-glow{
       position:fixed;inset:0;z-index:0;pointer-events:none;
       background:
-        radial-gradient(ellipse 70% 45% at 50% 0%,rgba(14,165,233,0.13) 0%,transparent 65%),
+        radial-gradient(ellipse 70% 45% at 50% 0%,rgba(14,165,233,0.14) 0%,transparent 65%),
         radial-gradient(ellipse 45% 40% at 85% 65%,rgba(56,189,248,0.07) 0%,transparent 70%),
         radial-gradient(ellipse 45% 35% at 15% 40%,rgba(34,197,94,0.06) 0%,transparent 70%);
     }
 
-    /* NAVBAR (MORPHS ON SCROLL LIKE BINAERY) */
+    /* NAVBAR */
     .navbar{
       position:fixed;top:0;left:0;right:0;z-index:1000;
       padding:1rem 1.5rem;
@@ -92,36 +136,18 @@
       border-bottom:1px solid transparent;
     }
     .navbar.scrolled{
-      background:rgba(5,7,11,0.9);
-      backdrop-filter:blur(18px);
-      border-bottom-color:var(--border);
-      padding:0.7rem 1.5rem;
+      background:rgba(5,7,11,0.92);backdrop-filter:blur(18px);
+      border-bottom-color:var(--border);padding:0.7rem 1.5rem;
     }
-    .nav-container{
-      max-width:1280px;margin:0 auto;width:100%;
-      display:flex;align-items:center;justify-content:space-between;gap:1rem;
-    }
+    .nav-container{max-width:1280px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem}
     .logo{display:inline-flex;align-items:center;gap:0.6rem;text-decoration:none;flex-shrink:0}
-    .logo img{
-      width:38px;height:38px;border-radius:10px;
-      border:1px solid rgba(56,189,248,0.35);
-      box-shadow:0 0 16px rgba(56,189,248,0.25);
-      transition:transform 0.3s ease;
-    }
+    .logo img{width:38px;height:38px;border-radius:10px;border:1px solid rgba(56,189,248,0.35);box-shadow:0 0 16px rgba(56,189,248,0.25);transition:transform 0.3s ease}
     .navbar.scrolled .logo img{transform:scale(0.95) rotate(-6deg)}
-    .logo-text{
-      font-family:var(--font);font-size:1.15rem;font-weight:800;letter-spacing:0.12em;
-      text-transform:uppercase;color:#fff;
-      max-width:180px;overflow:hidden;white-space:nowrap;
-      transition:max-width 0.35s ease,opacity 0.25s ease;
-    }
+    .logo-text{font-family:var(--font);font-size:1.15rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#fff;max-width:180px;overflow:hidden;white-space:nowrap;transition:max-width 0.35s ease,opacity 0.25s ease}
     .navbar.scrolled .logo-text{max-width:0;opacity:0}
 
     .nav-links{display:flex;align-items:center;gap:1.5rem;list-style:none}
-    .nav-links a{
-      color:var(--muted);text-decoration:none;font-weight:500;font-size:0.9rem;
-      transition:color 0.2s;font-family:var(--font);
-    }
+    .nav-links a{color:var(--muted);text-decoration:none;font-weight:500;font-size:0.9rem;transition:color 0.2s;font-family:var(--font)}
     .nav-links a:hover,.nav-links a.active{color:#fff}
 
     .nav-actions{display:flex;align-items:center;gap:0.65rem}
@@ -131,24 +157,17 @@
       text-decoration:none;font-family:var(--font);white-space:nowrap;
       transition:transform 0.2s,box-shadow 0.2s,background 0.2s,border-color 0.2s;
     }
-    .pill-dark{
-      background:rgba(15,23,42,0.85);border:1px solid var(--border);color:#fff;
-    }
+    .pill-dark{background:rgba(15,23,42,0.85);border:1px solid var(--border);color:#fff}
     .pill-dark:hover{border-color:var(--primary);transform:translateY(-1px)}
-    .pill-light{
-      background:#f8fafc;color:#05070b;border:1px solid #fff;
-    }
+    .pill-light{background:#f8fafc;color:#05070b;border:1px solid #fff}
     .pill-light:hover{background:var(--primary);border-color:var(--primary);transform:translateY(-1px);box-shadow:0 6px 20px rgba(56,189,248,0.35)}
-    .pill-cyan{
-      background:linear-gradient(135deg,#38bdf8,#22c55e);color:#05070b;border:none;
-    }
+    .pill-cyan{background:linear-gradient(135deg,#38bdf8,#22c55e);color:#05070b;border:none}
     .pill-cyan:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(56,189,248,0.38)}
 
     .hamburger{
       display:none;flex-direction:column;justify-content:center;gap:5px;
-      cursor:pointer;background:rgba(15,23,42,0.85);
-      border:1px solid var(--border);border-radius:999px;
-      width:40px;height:40px;padding:10px;z-index:1002;
+      cursor:pointer;background:rgba(15,23,42,0.85);border:1px solid var(--border);
+      border-radius:999px;width:40px;height:40px;padding:10px;z-index:1002;
     }
     .hamburger span{width:100%;height:2px;background:#fff;transition:transform 0.25s,opacity 0.25s;display:block;border-radius:2px}
     .hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
@@ -159,8 +178,7 @@
     .nav-backdrop.open{display:block}
     .mobile-drawer{
       position:fixed;top:0;right:0;bottom:0;width:min(310px,84vw);height:100dvh;
-      background:#090d16;border-left:1px solid var(--border);
-      padding:5.5rem 2rem 2.5rem;z-index:1001;
+      background:#090d16;border-left:1px solid var(--border);padding:5.5rem 2rem 2.5rem;z-index:1001;
       display:flex;flex-direction:column;justify-content:space-between;
       transform:translateX(100%);visibility:hidden;pointer-events:none;
       transition:transform 0.3s cubic-bezier(.4,0,.2,1),visibility 0.3s;
@@ -179,74 +197,36 @@
       .pill-btn{padding:0.46rem 0.85rem;font-size:0.78rem}
     }
 
-    /* RIGHT-EDGE VERTICAL SECTION RAIL */
-    .section-rail{
-      position:fixed;right:1.25rem;top:50%;transform:translateY(-50%);
-      z-index:900;display:flex;flex-direction:column;align-items:flex-end;gap:0.5rem;
-    }
-    .rail-item{
-      display:flex;align-items:center;gap:0.45rem;text-decoration:none;
-      font-family:var(--font);font-size:0.68rem;font-weight:700;letter-spacing:0.08em;
-      color:rgba(148,163,184,0.55);transition:color 0.2s,transform 0.2s;
-    }
+    /* SECTION RAIL */
+    .section-rail{position:fixed;right:1.25rem;top:50%;transform:translateY(-50%);z-index:900;display:flex;flex-direction:column;align-items:flex-end;gap:0.5rem}
+    .rail-item{display:flex;align-items:center;gap:0.45rem;text-decoration:none;font-family:var(--font);font-size:0.68rem;font-weight:700;letter-spacing:0.08em;color:rgba(148,163,184,0.55);transition:color 0.2s}
     .rail-line{width:14px;height:1px;background:rgba(148,163,184,0.35);transition:width 0.25s,background 0.25s}
     .rail-item.active,.rail-item:hover{color:#fff}
     .rail-item.active .rail-line,.rail-item:hover .rail-line{width:24px;background:var(--primary)}
     @media(max-width:1100px){.section-rail{display:none}}
 
-    /* LAYOUT & TYPOGRAPHY */
+    /* TYPOGRAPHY & SECTIONS */
     main{position:relative;z-index:1}
     section{position:relative;z-index:1;padding:4.5rem 0}
     .container{max-width:1180px;margin:0 auto;padding:0 1.25rem}
-    .eyebrow{
-      display:inline-flex;align-items:center;gap:0.5rem;
-      font-size:0.75rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;
-      color:var(--muted);margin-bottom:0.85rem;
-    }
+    .eyebrow{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.75rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);margin-bottom:0.85rem}
     .eyebrow-dot{width:7px;height:7px;border-radius:50%;background:var(--primary);box-shadow:0 0 10px var(--primary)}
-    .display-title{
-      font-family:var(--font);font-weight:800;text-transform:uppercase;
-      line-height:0.98;letter-spacing:-0.025em;color:#fff;
-    }
+    .display-title{font-family:var(--font);font-weight:800;text-transform:uppercase;line-height:0.98;letter-spacing:-0.025em;color:#fff}
     .accent-cyan{color:var(--primary)}
-    .accent-grad{
-      background:linear-gradient(135deg,#38bdf8 0%,#22c55e 100%);
-      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-    }
 
-    /* SCROLL REVEAL */
     .reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s cubic-bezier(.16,1,.3,1),transform 0.7s cubic-bezier(.16,1,.3,1)}
     .reveal.in{opacity:1;transform:translateY(0)}
 
     /* HERO */
     .hero{padding:6.75rem 0 2.5rem;text-align:center;position:relative}
-    .hero-pill{
-      display:inline-flex;align-items:center;gap:0.5rem;
-      background:rgba(15,23,42,0.85);border:1px solid var(--border);
-      padding:0.4rem 0.95rem;border-radius:999px;font-size:0.74rem;
-      letter-spacing:0.12em;text-transform:uppercase;color:#cbd5e1;font-weight:700;
-      margin-bottom:1.25rem;
-    }
-    .hero h1{
-      font-size:clamp(2.4rem,7.2vw,5.4rem);
-      max-width:980px;margin:0 auto 1.15rem;
-    }
-    .hero-sub{
-      font-size:clamp(0.98rem,1.8vw,1.15rem);color:var(--muted);
-      max-width:560px;margin:0 auto 1.35rem;line-height:1.6;
-    }
-    .hero-trust-badge{
-      display:inline-flex;align-items:center;gap:0.5rem;
-      font-size:0.85rem;font-weight:600;color:#e2e8f0;margin-bottom:1.5rem;
-    }
+    .hero-pill{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(15,23,42,0.85);border:1px solid var(--border);padding:0.4rem 0.95rem;border-radius:999px;font-size:0.74rem;letter-spacing:0.12em;text-transform:uppercase;color:#cbd5e1;font-weight:700;margin-bottom:1.25rem}
+    .hero h1{font-size:clamp(2.4rem,7.2vw,5.4rem);max-width:980px;margin:0 auto 1.15rem}
+    .hero-sub{font-size:clamp(0.98rem,1.8vw,1.15rem);color:var(--muted);max-width:560px;margin:0 auto 1.35rem;line-height:1.6}
+    .hero-trust-badge{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.85rem;font-weight:600;color:#e2e8f0;margin-bottom:1.5rem}
     .hero-ctas{display:flex;justify-content:center;gap:0.85rem;flex-wrap:wrap;margin-bottom:2rem}
     .hero-ctas .pill-btn{padding:0.78rem 1.55rem;font-size:0.92rem}
 
-    /* FLOATING COCKPIT VISUAL */
-    .hero-visual-wrap{
-      max-width:860px;margin:0 auto;position:relative;
-      animation:heroFloat 6s ease-in-out infinite;
-    }
+    .hero-visual-wrap{max-width:860px;margin:0 auto;position:relative;animation:heroFloat 6s ease-in-out infinite}
     @keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
     .hero-visual-wrap img{
       width:100%;border-radius:24px;
@@ -254,8 +234,9 @@
       -webkit-mask-image:radial-gradient(ellipse 88% 82% at 50% 48%,#000 62%,transparent 100%);
     }
     .orbit-chip{
-      position:absolute;background:rgba(9,14,24,0.9);border:1px solid var(--border-cyan);
-      border-radius:999px;padding:0.38rem 0.8rem;font-size:0.74rem;font-weight:700;
+      position:absolute;display:inline-flex;align-items:center;gap:0.45rem;
+      background:rgba(9,14,24,0.92);border:1px solid var(--border-cyan);
+      border-radius:999px;padding:0.38rem 0.85rem;font-size:0.74rem;font-weight:700;
       color:#e2f0ff;box-shadow:0 8px 24px rgba(14,165,233,0.22);
       backdrop-filter:blur(10px);pointer-events:none;
     }
@@ -264,7 +245,6 @@
     @keyframes chipBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
     @media(max-width:640px){.orbit-chip{display:none}}
 
-    /* PLATFORM RATING STRIP */
     .rating-strip{
       display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;
       max-width:920px;margin:1.75rem auto 0;padding-top:1.5rem;
@@ -275,7 +255,7 @@
     .rate-box .rate-stars{font-size:0.72rem;color:#fbbf24;letter-spacing:1.5px;margin-top:0.15rem}
     .rate-box .rate-sub{font-size:0.72rem;color:var(--muted)}
 
-    /* 01: TILTED PERSPECTIVE SHOWCASE FRAME */
+    /* SHOWCASE */
     .showcase-wrap{padding:2.5rem 0 4.5rem}
     .perspective-frame{
       background:linear-gradient(145deg,#121926,#080c14);
@@ -285,47 +265,31 @@
       transition:transform 0.9s cubic-bezier(.16,1,.3,1);
     }
     .perspective-frame.flat{transform:perspective(1200px) rotateX(0deg) scale(1)}
-    .frame-topbar{
-      display:flex;align-items:center;justify-content:space-between;gap:1rem;
-      padding:0.35rem 0.65rem 0.9rem;border-bottom:1px solid var(--border);margin-bottom:1rem;
-    }
+    .frame-topbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0.35rem 0.65rem 0.9rem;border-bottom:1px solid var(--border);margin-bottom:1rem}
     .dots{display:flex;gap:0.4rem}
     .dots span{width:9px;height:9px;border-radius:50%;background:rgba(148,163,184,0.35)}
-    .frame-url{font-size:0.75rem;color:var(--muted);font-family:var(--font-body)}
+    .frame-url{font-size:0.75rem;color:var(--muted)}
     .collage-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0.95rem}
     @media(max-width:860px){.collage-grid{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:540px){.collage-grid{grid-template-columns:1fr}}
-    .collage-card{
-      position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--border);
-      background:#060a12;text-decoration:none;display:block;
-      transition:transform 0.3s,border-color 0.3s;
-    }
+    .collage-card{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--border);background:#060a12;text-decoration:none;display:block;transition:transform 0.3s,border-color 0.3s}
     .collage-card:hover{transform:translateY(-4px);border-color:var(--primary)}
     .collage-card img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform 0.4s}
     .collage-card:hover img{transform:scale(1.05)}
-    .collage-cap{
-      padding:0.7rem 0.85rem;display:flex;justify-content:space-between;align-items:center;gap:0.5rem;
-      background:rgba(5,7,11,0.92);
-    }
+    .collage-cap{padding:0.7rem 0.85rem;display:flex;justify-content:space-between;align-items:center;gap:0.5rem;background:rgba(5,7,11,0.92)}
     .collage-cap span{font-size:0.8rem;font-weight:600;color:#e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .collage-cap em{font-style:normal;font-size:0.75rem;color:var(--primary);font-weight:700;flex-shrink:0}
 
-    /* 02: TOOLS MARQUEE (IN GOOD COMPANY) */
+    /* MARQUEE */
     .company-section{padding:3.5rem 0;text-align:center;overflow:hidden}
     .marquee-track-wrap{overflow:hidden;position:relative;margin-top:1.75rem;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
     .marquee-row{display:flex;gap:2.75rem;width:max-content;animation:marqueeScroll 28s linear infinite}
     .marquee-row.rev{animation-direction:reverse;margin-top:1.25rem;animation-duration:34s}
     @keyframes marqueeScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-    .brand-pill{
-      font-family:var(--font);font-size:1.15rem;font-weight:800;letter-spacing:0.12em;
-      text-transform:uppercase;color:rgba(226,232,240,0.68);
-      padding:0.55rem 1.25rem;border:1px solid var(--border);border-radius:12px;
-      background:rgba(12,19,32,0.55);white-space:nowrap;
-      transition:color 0.2s,border-color 0.2s;
-    }
+    .brand-pill{font-family:var(--font);font-size:1.15rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:rgba(226,232,240,0.68);padding:0.55rem 1.25rem;border:1px solid var(--border);border-radius:12px;background:rgba(12,19,32,0.55);white-space:nowrap;transition:color 0.2s,border-color 0.2s}
     .brand-pill:hover{color:#fff;border-color:var(--primary)}
 
-    /* 03: STICKY LEFT + SCROLLING RIGHT PILLARS */
+    /* PILLARS */
     .pillars-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:3rem;align-items:start}
     .pillars-left{position:sticky;top:110px}
     .pillars-left h2{font-size:clamp(2.1rem,4.5vw,3.5rem);margin-bottom:1.25rem}
@@ -336,39 +300,25 @@
       .pillars-left p{margin-left:auto;margin-right:auto}
     }
     .pillars-list{display:flex;flex-direction:column;gap:1.15rem}
-    .pillar-row{
-      display:flex;align-items:center;justify-content:space-between;gap:1.15rem;
-      padding:1.35rem 1.4rem;border-radius:18px;background:var(--card);
-      border:1px solid var(--border);text-decoration:none;
-      transition:transform 0.25s,border-color 0.25s,background 0.25s;
-    }
+    .pillar-row{display:flex;align-items:center;justify-content:space-between;gap:1.15rem;padding:1.35rem 1.4rem;border-radius:18px;background:var(--card);border:1px solid var(--border);text-decoration:none;transition:transform 0.25s,border-color 0.25s,background 0.25s}
     .pillar-row:hover{transform:translateX(6px);border-color:var(--primary);background:rgba(14,165,233,0.08)}
     .pillar-left{display:flex;align-items:center;gap:1rem}
-    .pillar-icon{
-      width:52px;height:52px;border-radius:14px;flex-shrink:0;
-      background:linear-gradient(135deg,rgba(56,189,248,0.2),rgba(34,197,94,0.12));
-      border:1px solid var(--border-cyan);display:flex;align-items:center;justify-content:center;font-size:1.5rem;
-    }
+    .pillar-icon{width:52px;height:52px;border-radius:14px;flex-shrink:0;background:linear-gradient(135deg,rgba(56,189,248,0.2),rgba(34,197,94,0.12));border:1px solid var(--border-cyan);display:flex;align-items:center;justify-content:center;color:var(--primary)}
+    .pillar-icon svg{width:24px;height:24px}
     .pillar-num{font-size:0.72rem;font-weight:700;color:var(--primary);letter-spacing:0.12em}
     .pillar-row h3{font-size:1.12rem;font-weight:800;text-transform:uppercase;color:#fff;margin-bottom:0.2rem}
     .pillar-row p{font-size:0.86rem;color:var(--muted);line-height:1.5}
     .pillar-go{font-size:0.82rem;font-weight:700;color:#fff;white-space:nowrap;font-family:var(--font)}
     @media(max-width:520px){.pillar-row{flex-direction:column;align-items:flex-start}}
 
-    /* 04: GUIDES IN ORBIT */
+    /* ORBIT */
     .orbit-section{text-align:center}
     .orbit-section h2{font-size:clamp(2.2rem,5vw,3.9rem);margin-bottom:0.85rem}
     .orbit-section p.lead{color:var(--muted);max-width:480px;margin:0 auto 1.5rem}
-    .orbit-cards{
-      display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2.5rem;
-    }
+    .orbit-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2.5rem}
     @media(max-width:900px){.orbit-cards{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:580px){.orbit-cards{grid-template-columns:1fr}}
-    .orbit-card{
-      background:var(--card);border:1px solid var(--border);border-radius:18px;
-      overflow:hidden;text-decoration:none;text-align:left;
-      transition:transform 0.35s,border-color 0.35s,box-shadow 0.35s;
-    }
+    .orbit-card{background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;text-decoration:none;text-align:left;transition:transform 0.35s,border-color 0.35s,box-shadow 0.35s}
     .orbit-card:nth-child(2){transform:translateY(-12px)}
     .orbit-card:hover{transform:translateY(-16px);border-color:var(--primary);box-shadow:0 18px 42px rgba(56,189,248,0.18)}
     @media(max-width:900px){.orbit-card:nth-child(2){transform:none}}
@@ -378,88 +328,53 @@
     .orbit-body h3{font-size:1rem;font-weight:700;color:#fff;margin:0.35rem 0}
     .orbit-body p{font-size:0.84rem;color:var(--muted);line-height:1.5}
 
-    /* 05: WHO WE ARE + GLOWING PLANET ORB + STATS */
+    /* WHO WE ARE + PLANET */
     .who-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:3rem;align-items:center}
     @media(max-width:860px){.who-grid{grid-template-columns:1fr;text-align:center}}
     .planet-stage{display:flex;align-items:center;justify-content:center;position:relative;padding:2rem 0}
-    .planet-sphere{
-      width:240px;height:240px;border-radius:50%;position:relative;
-      background:radial-gradient(circle at 32% 28%,#7dd3fc 0%,#0ea5e9 34%,#0f172a 78%,#020617 100%);
-      box-shadow:0 0 80px rgba(14,165,233,0.35),inset -28px -28px 50px rgba(0,0,0,0.75);
-      animation:planetPulse 7s ease-in-out infinite alternate;
-    }
+    .planet-sphere{width:240px;height:240px;border-radius:50%;position:relative;background:radial-gradient(circle at 32% 28%,#7dd3fc 0%,#0ea5e9 34%,#0f172a 78%,#020617 100%);box-shadow:0 0 80px rgba(14,165,233,0.35),inset -28px -28px 50px rgba(0,0,0,0.75);animation:planetPulse 7s ease-in-out infinite alternate}
     @keyframes planetPulse{0%{transform:scale(1)}100%{transform:scale(1.04)}}
-    .planet-ring{
-      position:absolute;width:320px;height:96px;border-radius:50%;
-      border:1.5px solid rgba(56,189,248,0.45);transform:rotate(-16deg);
-      pointer-events:none;
-    }
-    .planet-sat{
-      position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%;
-      background:#22c55e;box-shadow:0 0 14px #22c55e;
-      animation:satOrbit 6s linear infinite;
-    }
+    .planet-ring{position:absolute;width:320px;height:96px;border-radius:50%;border:1.5px solid rgba(56,189,248,0.45);transform:rotate(-16deg);pointer-events:none}
+    .planet-sat{position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%;background:#22c55e;box-shadow:0 0 14px #22c55e;animation:satOrbit 6s linear infinite}
     @keyframes satOrbit{0%{transform:translateX(-110px)}50%{transform:translateX(110px)}100%{transform:translateX(-110px)}}
     .who-copy h2{font-size:clamp(2rem,4.5vw,3.3rem);margin-bottom:1rem}
     .who-copy p{color:var(--muted);font-size:0.98rem;line-height:1.7;margin-bottom:1rem}
 
-    .kpi-grid{
-      display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;
-      margin-top:3rem;padding-top:2.25rem;border-top:1px solid var(--border);
-    }
+    .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-top:3rem;padding-top:2.25rem;border-top:1px solid var(--border)}
     @media(max-width:768px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
     .kpi-num{font-family:var(--font);font-size:clamp(2.1rem,4.5vw,3.3rem);font-weight:800;color:#fff;line-height:1}
     .kpi-lbl{font-size:0.84rem;color:var(--muted);margin-top:0.45rem}
 
-    /* 06: RECENT GUIDES CAROUSEL CARDS */
+    /* RECENT */
     .recent-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
     .recent-head h2{font-size:clamp(2rem,4.5vw,3.2rem)}
     .recent-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
     @media(max-width:1024px){.recent-grid{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:540px){.recent-grid{grid-template-columns:1fr}}
-    .device-card{
-      background:linear-gradient(180deg,#0f172a,#070b13);
-      border:1.5px solid rgba(148,163,184,0.22);border-radius:22px;padding:0.75rem;
-      text-decoration:none;display:flex;flex-direction:column;
-      transition:transform 0.3s,border-color 0.3s;
-    }
+    .device-card{background:linear-gradient(180deg,#0f172a,#070b13);border:1.5px solid rgba(148,163,184,0.22);border-radius:22px;padding:0.75rem;text-decoration:none;display:flex;flex-direction:column;transition:transform 0.3s,border-color 0.3s}
     .device-card:hover{transform:translateY(-6px);border-color:var(--primary)}
     .device-card img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;margin-bottom:0.85rem}
     .device-card .d-tag{font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--secondary);margin-bottom:0.3rem}
     .device-card h3{font-size:0.96rem;font-weight:700;color:#fff;line-height:1.38;margin-bottom:0.5rem}
     .device-card span.d-go{font-size:0.8rem;color:var(--primary);font-weight:700;margin-top:auto}
 
-    /* 07: HORIZONTAL PROCESS TRACK */
+    /* PROCESS */
     .process-head{margin-bottom:2.25rem}
     .process-head h2{font-size:clamp(1.9rem,4.4vw,3.2rem)}
-    .process-track{
-      display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;position:relative;
-    }
+    .process-track{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;position:relative}
     @media(max-width:960px){.process-track{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:540px){.process-track{grid-template-columns:1fr}}
-    .step-node{
-      background:var(--card);border:1px solid var(--border);border-radius:18px;
-      padding:1.3rem;position:relative;transition:transform 0.25s,border-color 0.25s;
-    }
+    .step-node{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:1.3rem;position:relative;transition:transform 0.25s,border-color 0.25s}
     .step-node:hover{transform:translateY(-4px);border-color:var(--primary)}
-    .step-badge{
-      width:44px;height:44px;border-radius:50%;
-      background:radial-gradient(circle at 30% 30%,rgba(56,189,248,0.3),rgba(15,23,42,0.9));
-      border:1px solid var(--border-cyan);display:flex;align-items:center;justify-content:center;
-      font-size:1.25rem;margin-bottom:0.9rem;
-    }
+    .step-badge{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(56,189,248,0.3),rgba(15,23,42,0.9));border:1px solid var(--border-cyan);display:flex;align-items:center;justify-content:center;color:var(--primary);margin-bottom:0.9rem}
+    .step-badge svg{width:20px;height:20px}
     .step-code{font-size:0.7rem;font-weight:700;color:var(--primary);letter-spacing:0.12em}
     .step-node h3{font-size:0.98rem;font-weight:800;text-transform:uppercase;margin:0.25rem 0 0.45rem;color:#fff}
     .step-node p{font-size:0.82rem;color:var(--muted);line-height:1.5}
 
-    /* DUAL KINETIC TICKER */
+    /* KINETIC TICKER */
     .kinetic-wrap{padding:2.5rem 0;overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-    .kinetic-line{
-      display:flex;gap:2rem;width:max-content;font-family:var(--font);
-      font-size:clamp(1.7rem,4vw,3rem);font-weight:800;text-transform:uppercase;
-      color:rgba(248,250,252,0.85);letter-spacing:-0.01em;
-      animation:marqueeScroll 26s linear infinite;
-    }
+    .kinetic-line{display:flex;gap:2rem;width:max-content;font-family:var(--font);font-size:clamp(1.7rem,4vw,3rem);font-weight:800;text-transform:uppercase;color:rgba(248,250,252,0.85);letter-spacing:-0.01em;animation:marqueeScroll 26s linear infinite}
     .kinetic-line.two{color:rgba(56,189,248,0.8);animation-direction:reverse;margin-top:0.4rem;animation-duration:30s}
 
     /* FAQ */
@@ -470,37 +385,28 @@
     .faq-list{display:flex;flex-direction:column;gap:0.75rem}
     .faq-item{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden}
     .faq-item.active{border-color:var(--primary)}
-    .faq-q{
-      width:100%;padding:1.1rem 1.25rem;background:none;border:none;color:#fff;
-      font-family:var(--font);font-size:0.98rem;font-weight:700;text-align:left;
-      cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;
-    }
+    .faq-q{width:100%;padding:1.1rem 1.25rem;background:none;border:none;color:#fff;font-family:var(--font);font-size:0.98rem;font-weight:700;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem}
     .faq-plus{color:var(--primary);font-size:1.3rem;transition:transform 0.25s;flex-shrink:0}
     .faq-item.active .faq-plus{transform:rotate(45deg);color:var(--secondary)}
     .faq-a{max-height:0;overflow:hidden;transition:max-height 0.35s ease;padding:0 1.25rem;color:var(--muted);font-size:0.9rem;line-height:1.6}
     .faq-item.active .faq-a{max-height:420px;padding-bottom:1.15rem}
 
-    /* ASK AI QUICK BAR ABOVE FOOTER */
-    .ask-bar{
-      text-align:center;padding:2.5rem 1.25rem;border-top:1px solid var(--border);
-      background:linear-gradient(180deg,rgba(5,7,11,0) 0%,rgba(2,5,8,0.95) 100%);
-    }
+    /* ASK AI QUICK BAR */
+    .ask-bar{text-align:center;padding:2.5rem 1.25rem;border-top:1px solid var(--border);background:linear-gradient(180deg,rgba(5,7,11,0) 0%,rgba(2,5,8,0.95) 100%)}
     .ask-bar p{font-size:0.86rem;color:var(--muted);margin-bottom:0.9rem}
     .ask-chips{display:flex;justify-content:center;gap:0.65rem;flex-wrap:wrap}
-    .ask-chip{
-      background:rgba(15,23,42,0.88);border:1px solid var(--border);color:#e2e8f0;
-      padding:0.45rem 0.9rem;border-radius:999px;font-size:0.8rem;cursor:pointer;
-      transition:border-color 0.2s,color 0.2s,transform 0.2s;
-    }
+    .ask-chip{display:inline-flex;align-items:center;gap:0.4rem;background:rgba(15,23,42,0.88);border:1px solid var(--border);color:#e2e8f0;padding:0.45rem 0.9rem;border-radius:999px;font-size:0.8rem;cursor:pointer;transition:border-color 0.2s,color 0.2s,transform 0.2s}
     .ask-chip:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-2px)}
 
-    /* CHATBOT (OPAQUE) */
-    .chat-btn{position:fixed;bottom:1.15rem;right:1.15rem;z-index:9999;width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#38bdf8,#22c55e);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.35rem;box-shadow:0 6px 24px rgba(56,189,248,0.45);transition:transform 0.25s}
+    /* CHATBOT */
+    .chat-btn{position:fixed;bottom:1.15rem;right:1.15rem;z-index:9999;width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#38bdf8,#22c55e);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#05070b;box-shadow:0 6px 24px rgba(56,189,248,0.45);transition:transform 0.25s}
     .chat-btn:hover{transform:scale(1.08)}
+    .chat-btn svg{width:22px;height:22px}
     .chat-window{position:fixed;bottom:4.9rem;right:1.15rem;z-index:9998;width:340px;max-width:calc(100vw - 2rem);background:#090f1c;border:1px solid rgba(56,189,248,0.4);border-radius:18px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.8);transform:translateY(16px) scale(0.96);opacity:0;visibility:hidden;pointer-events:none;transition:transform 0.25s,opacity 0.25s,visibility 0.25s}
     .chat-window.open{transform:translateY(0) scale(1);opacity:1;visibility:visible;pointer-events:auto}
     .chat-header{padding:0.9rem 1.1rem;background:#0f172a;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:0.7rem}
-    .chat-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#38bdf8,#22c55e);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+    .chat-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#38bdf8,#22c55e);display:flex;align-items:center;justify-content:center;color:#05070b;flex-shrink:0}
+    .chat-avatar svg{width:18px;height:18px}
     .chat-header h4{font-size:0.92rem;font-weight:700;color:#fff}
     .chat-status{font-size:0.74rem;color:#22c55e}
     .chat-close{margin-left:auto;background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.15rem;padding:0.25rem}
@@ -519,7 +425,11 @@
     .chat-input-row input{flex:1;min-width:0;background:#111c30;border:1px solid var(--border);border-radius:999px;padding:0.52rem 0.95rem;color:#fff;font-size:1rem;outline:none}
     .chat-send{background:linear-gradient(135deg,#38bdf8,#22c55e);border:none;border-radius:50%;width:38px;height:38px;flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#05070b;font-size:1rem}
 
-    @media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+    @media(prefers-reduced-motion:reduce){
+      .launch-intro{display:none !important}
+      .hero-anim,.hero-anim-zoom,.reveal{opacity:1 !important;transform:none !important}
+      *{animation:none !important;transition:none !important}
+    }
   </style>
   <style id="aivora-footer-premium-css">
     .footer-premium { background: #020508; border-top: 1px solid rgba(167,139,250,0.2); padding: 50px 16px 36px; position: relative; overflow: hidden; color: #e2f0ff; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; width: 100%; z-index: 1; box-sizing: border-box; text-align: left; }
@@ -554,6 +464,16 @@
   </style>
 </head>
 <body>
+
+  <!-- LAUNCH OPENING ANIMATION -->
+  <div class="launch-intro" id="launchIntro" aria-hidden="true">
+    <div class="launch-ring-wrap">
+      <div class="launch-ring"></div>
+      <img src="/images/aivora-logo.webp" alt="" width="74" height="74">
+    </div>
+    <div class="launch-label">Aivora AI · Benchmark Lab</div>
+    <div class="launch-bar"><div class="launch-bar-fill"></div></div>
+  </div>
 
   <canvas id="starfield" aria-hidden="true"></canvas>
   <div class="space-glow" aria-hidden="true"></div>
@@ -611,29 +531,35 @@
     <!-- INTRO: HERO -->
     <section class="hero" id="intro">
       <div class="container">
-        <div class="hero-pill">
+        <div class="hero-pill hero-anim delay-1">
           <span class="eyebrow-dot"></span>
           <span>Independent AI Benchmarking Lab · 385+ Guides</span>
         </div>
-        <h1 class="display-title">
+        <h1 class="display-title hero-anim delay-2">
           We Make AI Tool<br>Choices <span class="accent-cyan">Clear.</span>
         </h1>
-        <p class="hero-sub">
+        <p class="hero-sub hero-anim delay-3">
           We test, benchmark, and compare AI writers, LLMs, voice generators, and autonomous agents in real workflows—zero sponsored hype.
         </p>
-        <div class="hero-trust-badge">
-          <span>🧪</span>
+        <div class="hero-trust-badge hero-anim delay-3">
+          <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
           <span>100% Independent Lab Verdicts · Active Since 2019</span>
         </div>
-        <div class="hero-ctas">
+        <div class="hero-ctas hero-anim delay-4">
           <a href="/blog.html" class="pill-btn pill-cyan">Explore 385+ Guides →</a>
           <a href="#showcase" class="pill-btn pill-dark">See Featured Tests ↓</a>
         </div>
 
-        <div class="hero-visual-wrap">
-          <div class="orbit-chip c1">⚡ 100+ Tools Benchmarked</div>
-          <div class="orbit-chip c2">🛡️ Zero Paid Placements</div>
-          <img src="/assets/images/aivora-hero-lab.webp" alt="Aivora AI cosmic benchmarking lab console" width="1100" height="619">
+        <div class="hero-visual-wrap hero-anim-zoom delay-5">
+          <div class="orbit-chip c1">
+            <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span>100+ Tools Benchmarked</span>
+          </div>
+          <div class="orbit-chip c2">
+            <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Zero Paid Placements</span>
+          </div>
+          <img src="/assets/images/aivora-hero-lab.webp" alt="Aivora AI cosmic benchmarking lab console" width="1100" height="619" loading="lazy">
         </div>
 
         <div class="rating-strip">
@@ -761,7 +687,9 @@
           <div class="pillars-list">
             <a href="/blog/what-is-agentic-ai-and-how-does-it-work.html" class="pillar-row reveal">
               <div class="pillar-left">
-                <div class="pillar-icon" aria-hidden="true">🤖</div>
+                <div class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4M8 16h.01M16 16h.01"/></svg>
+                </div>
                 <div>
                   <div class="pillar-num">01 · AUTONOMOUS SYSTEMS</div>
                   <h3>Agentic AI Workflows</h3>
@@ -773,7 +701,9 @@
 
             <a href="/blog/best-ai-writing-tools-bloggers-2026.html" class="pillar-row reveal">
               <div class="pillar-left">
-                <div class="pillar-icon" aria-hidden="true">✍️</div>
+                <div class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                </div>
                 <div>
                   <div class="pillar-num">02 · EDITORIAL SUITES</div>
                   <h3>AI Writing Benchmarks</h3>
@@ -785,7 +715,9 @@
 
             <a href="/blog/claude-ai-vs-chatgpt-for-writing.html" class="pillar-row reveal">
               <div class="pillar-left">
-                <div class="pillar-icon" aria-hidden="true">⚔️</div>
+                <div class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg>
+                </div>
                 <div>
                   <div class="pillar-num">03 · HEAD-TO-HEAD</div>
                   <h3>LLM Shootouts</h3>
@@ -797,7 +729,9 @@
 
             <a href="/blog/murf-ai-review-2026.html" class="pillar-row reveal">
               <div class="pillar-left">
-                <div class="pillar-icon" aria-hidden="true">🎙️</div>
+                <div class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                </div>
                 <div>
                   <div class="pillar-num">04 · STUDIO AUDIO &amp; VIDEO</div>
                   <h3>Voice &amp; Video Generators</h3>
@@ -809,7 +743,9 @@
 
             <a href="/blog/ai-tools-affiliate-marketing-2026.html" class="pillar-row reveal">
               <div class="pillar-left">
-                <div class="pillar-icon" aria-hidden="true">📈</div>
+                <div class="pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                </div>
                 <div>
                   <div class="pillar-num">05 · MONETIZATION &amp; SEO</div>
                   <h3>Affiliate &amp; Freelance ROI</h3>
@@ -961,31 +897,41 @@
 
         <div class="process-track">
           <div class="step-node reveal">
-            <div class="step-badge" aria-hidden="true">💳</div>
+            <div class="step-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            </div>
             <div class="step-code">01 · ACCESS</div>
             <h3>Hands-On Setup</h3>
             <p>We test free and paid tiers directly without relying on vendor demo slides.</p>
           </div>
           <div class="step-node reveal">
-            <div class="step-badge" aria-hidden="true">🧪</div>
+            <div class="step-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6"/><path d="M10 3v5l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg>
+            </div>
             <div class="step-code">02 · BATTERY</div>
             <h3>Prompt Stress Lab</h3>
             <p>Standardized writing, reasoning, SEO, and edge-case prompt batteries.</p>
           </div>
           <div class="step-node reveal">
-            <div class="step-badge" aria-hidden="true">⚡</div>
+            <div class="step-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
             <div class="step-code">03 · METRICS</div>
             <h3>Speed &amp; Pricing</h3>
             <p>Track generation speed, credit deductions, and hidden tier ceilings.</p>
           </div>
           <div class="step-node reveal">
-            <div class="step-badge" aria-hidden="true">⚖️</div>
+            <div class="step-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"/><path d="M3 7h18"/><path d="m5 7-2 6h4l-2-6z"/><path d="m19 7-2 6h4l-2-6z"/></svg>
+            </div>
             <div class="step-code">04 · COMPARE</div>
             <h3>Head-to-Head</h3>
             <p>Pit contenders against ChatGPT, Claude, and niche leaders side by side.</p>
           </div>
           <div class="step-node reveal">
-            <div class="step-badge" aria-hidden="true">🔄</div>
+            <div class="step-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            </div>
             <div class="step-code">05 · MAINTAIN</div>
             <h3>Live Updates</h3>
             <p>Revisit verdicts whenever models ship major upgrades or pricing shifts.</p>
@@ -1074,10 +1020,10 @@
     <div class="ask-bar">
       <p>Ask Aivora Assistant for instant recommendations</p>
       <div class="ask-chips">
-        <button type="button" class="ask-chip" data-ask="Best AI writers">✦ Best AI writers</button>
-        <button type="button" class="ask-chip" data-ask="Agentic AI">⚙️ Agentic AI</button>
-        <button type="button" class="ask-chip" data-ask="Voice AI">🎙️ Voice AI</button>
-        <button type="button" class="ask-chip" data-ask="Free AI tools">💚 Free AI tools</button>
+        <button type="button" class="ask-chip" data-ask="Best AI writers">Best AI writers</button>
+        <button type="button" class="ask-chip" data-ask="Agentic AI">Agentic AI</button>
+        <button type="button" class="ask-chip" data-ask="Voice AI">Voice AI</button>
+        <button type="button" class="ask-chip" data-ask="Free AI tools">Free AI tools</button>
       </div>
     </div>
   </main>
@@ -1141,21 +1087,25 @@
     </div>
 
     <div class="footer-bottom">
-      <p>&copy; 2026 Aivora AI | Director: Varun Lalwani | India 🇮🇳</p>
-      <p>Made with 💼 for freelancers worldwide</p>
+      <p>&copy; 2026 Aivora AI | Director: Varun Lalwani | India</p>
+      <p>Independent AI Reviews &amp; Benchmarks</p>
     </div>
   </footer>
 
   <!-- CHATBOT -->
-  <button class="chat-btn" id="chatBtn" type="button" title="Chat with Aivora AI" aria-label="Open Aivora AI Assistant">🤖</button>
+  <button class="chat-btn" id="chatBtn" type="button" title="Chat with Aivora AI" aria-label="Open Aivora AI Assistant">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  </button>
   <div class="chat-window" id="chatWin" role="dialog" aria-label="Aivora AI Assistant">
     <div class="chat-header">
-      <div class="chat-avatar" aria-hidden="true">🤖</div>
+      <div class="chat-avatar" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/></svg>
+      </div>
       <div><h4>Aivora AI Assistant</h4><div class="chat-status">● Online</div></div>
       <button class="chat-close" id="chatClose" type="button" aria-label="Close chat">✕</button>
     </div>
     <div class="chat-messages" id="chatMsgs">
-      <div class="msg bot">👋 Hi! Ask me about AI writers, chatbots, voice AI, or agentic workflows—I'll send you straight to the best guide.</div>
+      <div class="msg bot">Hi! Ask me about AI writers, chatbots, voice AI, or agentic workflows and I'll point you straight to the best guide.</div>
     </div>
     <div class="chat-quick" id="quickBtns">
       <button class="quick-btn" type="button">Best AI writers</button>
@@ -1165,11 +1115,26 @@
     </div>
     <div class="chat-input-row">
       <input type="text" id="chatInput" placeholder="Ask about AI tools..." aria-label="Ask about AI tools" autocomplete="off">
-      <button class="chat-send" id="chatSend" type="button" aria-label="Send message">➤</button>
+      <button class="chat-send" id="chatSend" type="button" aria-label="Send message">→</button>
     </div>
   </div>
 
   <script>
+    // 0. OPENING LAUNCH INTRO & HERO CHOREOGRAPHY
+    (function () {
+      const intro = document.getElementById('launchIntro');
+      function revealHero() {
+        if (intro) intro.classList.add('done');
+        document.body.classList.add('hero-ready');
+      }
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        revealHero();
+      } else {
+        setTimeout(revealHero, 880);
+        window.addEventListener('load', () => setTimeout(revealHero, 650), { once: true });
+      }
+    })();
+
     // 1. COSMIC STARFIELD CANVAS
     (function () {
       const canvas = document.getElementById('starfield');
@@ -1257,9 +1222,7 @@
     const tiltFrame = document.getElementById('tiltFrame');
     if (tiltFrame) {
       const tiltObs = new IntersectionObserver((entries) => {
-        entries.forEach(e => {
-          tiltFrame.classList.toggle('flat', e.isIntersecting);
-        });
+        entries.forEach(e => tiltFrame.classList.toggle('flat', e.isIntersecting));
       }, { threshold: 0.25 });
       tiltObs.observe(tiltFrame);
     }
@@ -1270,9 +1233,7 @@
       window.addEventListener('scroll', () => {
         const y = window.scrollY + window.innerHeight * 0.42;
         let idx = 0;
-        railSections.forEach((sec, i) => {
-          if (y >= sec.offsetTop) idx = i;
-        });
+        railSections.forEach((sec, i) => { if (y >= sec.offsetTop) idx = i; });
         railLinks.forEach((l, i) => l.classList.toggle('active', i === idx));
       }, { passive: true });
     }
@@ -1324,11 +1285,11 @@
       free: ['free', 'no cost', 'budget']
     };
     const ANS = {
-      writing: "📝 Compare top AI writers in <a href='/blog/best-ai-writing-tools-2026.html' style='color:var(--primary)'>Best AI Writing Tools 2026</a> or <a href='/blog/claude-ai-vs-chatgpt-for-writing.html' style='color:var(--primary)'>Claude vs ChatGPT</a>!",
-      agentic: "⚙️ Read <a href='/blog/what-is-agentic-ai-and-how-does-it-work.html' style='color:var(--primary)'>What Is Agentic AI?</a> for real multi-agent workflows.",
-      voice: "🎙️ Check our <a href='/blog/murf-ai-review-2026.html' style='color:var(--primary)'>Murf AI Review 2026</a> for voice quality and pricing details.",
-      free: "💚 Browse free-plan guides in our <a href='/blog.html?q=free' style='color:var(--primary)'>blog search</a> or <a href='/sitemap.html' style='color:var(--primary)'>sitemap</a>.",
-      default: "💡 Explore all 385+ guides on our <a href='/blog.html' style='color:var(--primary)'>Blog</a>, search the <a href='/sitemap.html' style='color:var(--primary)'>Sitemap</a>, or <a href='/contact.html' style='color:var(--primary)'>contact us</a>!"
+      writing: "Compare top AI writers in <a href='/blog/best-ai-writing-tools-2026.html' style='color:var(--primary)'>Best AI Writing Tools 2026</a> or <a href='/blog/claude-ai-vs-chatgpt-for-writing.html' style='color:var(--primary)'>Claude vs ChatGPT</a>.",
+      agentic: "Read <a href='/blog/what-is-agentic-ai-and-how-does-it-work.html' style='color:var(--primary)'>What Is Agentic AI?</a> for multi-agent workflows.",
+      voice: "Check our <a href='/blog/murf-ai-review-2026.html' style='color:var(--primary)'>Murf AI Review 2026</a> for voice quality and pricing details.",
+      free: "Browse free-plan guides in our <a href='/blog.html?q=free' style='color:var(--primary)'>blog search</a> or <a href='/sitemap.html' style='color:var(--primary)'>sitemap</a>.",
+      default: "Explore all 385+ guides on our <a href='/blog.html' style='color:var(--primary)'>Blog</a>, search the <a href='/sitemap.html' style='color:var(--primary)'>Sitemap</a>, or <a href='/contact.html' style='color:var(--primary)'>contact us</a>."
     };
 
     function addMsg(text, role) {

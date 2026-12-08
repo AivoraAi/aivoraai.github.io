@@ -12,391 +12,277 @@
   <meta property="og:title" content="Contact Aivora AI — Tool Review Requests & Inquiries">
   <meta property="og:description" content="Submit AI tool review requests, benchmark corrections, press inquiries, or partnership proposals to Aivora AI.">
   <meta property="og:url" content="https://aivoraai.github.io/contact.html">
-  <meta property="og:image" content="https://aivoraai.github.io/assets/images/best-ai-writing-tools-banner.webp">
+  <meta property="og:image" content="https://aivoraai.github.io/assets/images/aivora-hero-lab.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     :root{
-      --bg:#020c1b;
-      --bg2:#041828;
-      --card:rgba(14,165,233,0.06);
-      --border:rgba(14,165,233,0.2);
-      --border-strong:rgba(14,165,233,0.45);
-      --primary:#0ea5e9;
+      --bg:#05070b;
+      --bg2:#0a0f18;
+      --card:rgba(14,22,36,0.72);
+      --border:rgba(148,163,184,0.16);
+      --border-cyan:rgba(56,189,248,0.42);
+      --primary:#38bdf8;
       --secondary:#22c55e;
-      --accent:#06b6d4;
-      --text:#e2f0ff;
-      --muted:#8bbad0;
+      --text:#f8fafc;
+      --muted:#94a3b8;
       --font:'Space Grotesk',sans-serif;
       --font-body:'Inter',sans-serif;
     }
     html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-    body{
-      background:var(--bg);color:var(--text);font-family:var(--font);
-      overflow-x:hidden;min-height:100vh;line-height:1.5;
-    }
+    body{background:var(--bg);color:var(--text);font-family:var(--font);overflow-x:hidden;min-height:100vh;line-height:1.5}
     body.nav-open{overflow:hidden}
-    p,span,li,input,textarea,select{font-family:var(--font-body)}
+    p,span,li,input,textarea,select,button{font-family:var(--font-body)}
     img{max-width:100%;height:auto;display:block}
     a{color:inherit}
 
-    body::before{
-      content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+    #starfield{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+    .space-glow{
+      position:fixed;inset:0;z-index:0;pointer-events:none;
       background:
-        radial-gradient(ellipse 80% 55% at 15% 8%,rgba(14,165,233,0.14) 0%,transparent 60%),
-        radial-gradient(ellipse 65% 50% at 85% 82%,rgba(34,197,94,0.09) 0%,transparent 60%),
-        radial-gradient(ellipse 60% 45% at 50% 45%,rgba(6,182,212,0.06) 0%,transparent 70%);
-    }
-    body::after{
-      content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
-      background-image:
-        linear-gradient(rgba(14,165,233,0.04) 1px,transparent 1px),
-        linear-gradient(90deg,rgba(14,165,233,0.04) 1px,transparent 1px);
-      background-size:56px 56px;
+        radial-gradient(ellipse 70% 45% at 50% 0%,rgba(14,165,233,0.14) 0%,transparent 65%),
+        radial-gradient(ellipse 45% 40% at 85% 65%,rgba(56,189,248,0.07) 0%,transparent 70%),
+        radial-gradient(ellipse 45% 35% at 15% 40%,rgba(34,197,94,0.06) 0%,transparent 70%);
     }
 
     /* NAV */
-    .navbar{
-      position:fixed;top:0;left:0;right:0;z-index:1000;
-      padding:0.95rem 1.25rem;transition:background 0.25s,border-color 0.25s,padding 0.25s;
-      background:rgba(2,12,27,0.72);backdrop-filter:blur(14px);
-      border-bottom:1px solid transparent;
-    }
-    .navbar.scrolled{
-      background:rgba(2,12,27,0.95);border-bottom-color:var(--border);padding:0.7rem 1.25rem;
-    }
-    .nav-container{
-      max-width:1200px;margin:0 auto;width:100%;
-      display:flex;align-items:center;justify-content:space-between;gap:1rem;
-    }
-    .logo{display:inline-flex;align-items:center;gap:0.55rem;text-decoration:none;flex-shrink:0}
-    .logo img{width:36px;height:36px;border-radius:8px;filter:drop-shadow(0 0 8px rgba(14,165,233,0.45))}
-    .logo-text{
-      font-family:var(--font);font-size:1.25rem;font-weight:700;
-      background:linear-gradient(135deg,#0ea5e9,#22c55e);
-      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-    }
-    .nav-links{display:flex;align-items:center;gap:1.8rem;list-style:none}
-    .nav-links a{
-      color:var(--text);text-decoration:none;font-weight:500;font-size:0.95rem;
-      transition:color 0.25s;position:relative;font-family:var(--font);
-    }
-    .nav-links a:not(.nav-cta)::after{
-      content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;
-      background:var(--primary);transition:width 0.25s;
-    }
-    .nav-links a:not(.nav-cta):hover,
-    .nav-links a:not(.nav-cta).active{color:var(--primary)}
-    .nav-links a:not(.nav-cta):hover::after,
-    .nav-links a:not(.nav-cta).active::after{width:100%}
-    .nav-cta{
-      background:linear-gradient(135deg,#0ea5e9,#22c55e);
-      color:#020c1b !important;padding:0.55rem 1.2rem;border-radius:999px;
-      font-weight:700;font-size:0.9rem;white-space:nowrap;
-    }
-    .nav-cta:hover{box-shadow:0 0 22px rgba(14,165,233,0.5);transform:translateY(-1px)}
+    .navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1rem 1.5rem;transition:padding 0.3s ease,background 0.3s ease,border-color 0.3s ease;background:linear-gradient(180deg,rgba(5,7,11,0.88) 0%,rgba(5,7,11,0) 100%);border-bottom:1px solid transparent}
+    .navbar.scrolled{background:rgba(5,7,11,0.92);backdrop-filter:blur(18px);border-bottom-color:var(--border);padding:0.7rem 1.5rem}
+    .nav-container{max-width:1280px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+    .logo{display:inline-flex;align-items:center;gap:0.6rem;text-decoration:none;flex-shrink:0}
+    .logo img{width:38px;height:38px;border-radius:10px;border:1px solid rgba(56,189,248,0.35);box-shadow:0 0 16px rgba(56,189,248,0.25);transition:transform 0.3s ease}
+    .navbar.scrolled .logo img{transform:scale(0.95) rotate(-6deg)}
+    .logo-text{font-family:var(--font);font-size:1.15rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#fff;max-width:180px;overflow:hidden;white-space:nowrap;transition:max-width 0.35s ease,opacity 0.25s ease}
+    .navbar.scrolled .logo-text{max-width:0;opacity:0}
 
-    .hamburger{
-      display:none;flex-direction:column;justify-content:center;gap:5px;
-      cursor:pointer;background:rgba(14,165,233,0.08);
-      border:1px solid var(--border);border-radius:10px;
-      width:42px;height:42px;padding:9px;z-index:1002;
-    }
-    .hamburger span{width:100%;height:2px;background:var(--text);transition:transform 0.25s,opacity 0.25s;display:block;border-radius:2px}
+    .nav-links{display:flex;align-items:center;gap:1.5rem;list-style:none}
+    .nav-links a{color:var(--muted);text-decoration:none;font-weight:500;font-size:0.9rem;transition:color 0.2s;font-family:var(--font)}
+    .nav-links a:hover,.nav-links a.active{color:#fff}
+
+    .nav-actions{display:flex;align-items:center;gap:0.65rem}
+    .pill-btn{display:inline-flex;align-items:center;gap:0.45rem;padding:0.52rem 1.05rem;border-radius:999px;font-size:0.84rem;font-weight:700;text-decoration:none;font-family:var(--font);white-space:nowrap;transition:transform 0.2s,box-shadow 0.2s,background 0.2s,border-color 0.2s}
+    .pill-dark{background:rgba(15,23,42,0.85);border:1px solid var(--border);color:#fff}
+    .pill-dark:hover{border-color:var(--primary);transform:translateY(-1px)}
+    .pill-light{background:#f8fafc;color:#05070b;border:1px solid #fff}
+    .pill-light:hover{background:var(--primary);border-color:var(--primary);transform:translateY(-1px)}
+    .pill-cyan{background:linear-gradient(135deg,#38bdf8,#22c55e);color:#05070b;border:none}
+    .pill-cyan:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(56,189,248,0.38)}
+
+    .hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;cursor:pointer;background:rgba(15,23,42,0.85);border:1px solid var(--border);border-radius:999px;width:40px;height:40px;padding:10px;z-index:1002}
+    .hamburger span{width:100%;height:2px;background:#fff;transition:transform 0.25s,opacity 0.25s;display:block;border-radius:2px}
     .hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
     .hamburger.active span:nth-child(2){opacity:0}
     .hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-    .nav-backdrop{
-      display:none;position:fixed;inset:0;background:rgba(2,12,27,0.72);
-      backdrop-filter:blur(4px);z-index:998;
-    }
+
+    .nav-backdrop{display:none;position:fixed;inset:0;background:rgba(5,7,11,0.78);backdrop-filter:blur(6px);z-index:998}
     .nav-backdrop.open{display:block}
+    .mobile-drawer{position:fixed;top:0;right:0;bottom:0;width:min(310px,84vw);height:100dvh;background:#090d16;border-left:1px solid var(--border);padding:5.5rem 2rem 2.5rem;z-index:1001;display:flex;flex-direction:column;justify-content:space-between;transform:translateX(100%);visibility:hidden;pointer-events:none;transition:transform 0.3s cubic-bezier(.4,0,.2,1),visibility 0.3s}
+    .mobile-drawer.open{transform:translateX(0);visibility:visible;pointer-events:auto}
+    .mobile-drawer ul{list-style:none;display:flex;flex-direction:column;gap:1.25rem}
+    .mobile-drawer a{text-decoration:none;font-size:1.2rem;font-weight:700;color:#e2e8f0;font-family:var(--font)}
+    .mobile-drawer a.active{color:var(--primary)}
 
-    @media(max-width:768px){
-      .hamburger{display:flex}
-      .nav-links{
-        position:fixed;top:0;right:0;bottom:0;
-        width:min(300px,84vw);height:100dvh;background:#041828;
-        flex-direction:column;justify-content:center;align-items:flex-start;gap:1.5rem;
-        padding:5rem 2rem 2.5rem;border-left:1px solid var(--border);
-        transform:translateX(100%);visibility:hidden;pointer-events:none;
-        transition:transform 0.3s cubic-bezier(.4,0,.2,1),visibility 0.3s;
-        z-index:1001;box-shadow:-20px 0 50px rgba(0,0,0,0.65);
-      }
-      .nav-links.open{transform:translateX(0);visibility:visible;pointer-events:auto}
-      .nav-links li{width:100%}
-      .nav-links a{font-size:1.15rem;display:block;padding:0.4rem 0}
-      .nav-cta{text-align:center;margin-top:0.5rem;padding:0.75rem 1.25rem}
-    }
+    @media(max-width:860px){.nav-links,.nav-actions .hide-sm{display:none}.hamburger{display:flex}}
+    @media(max-width:480px){.navbar{padding:0.8rem 1rem}.pill-btn{padding:0.46rem 0.85rem;font-size:0.78rem}}
 
-    /* SECTIONS */
     main{position:relative;z-index:1}
     section{position:relative;z-index:1;padding:3.75rem 0}
-    .container{max-width:1200px;margin:0 auto;padding:0 1.25rem}
+    .container{max-width:1180px;margin:0 auto;padding:0 1.25rem}
+    .eyebrow{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.75rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);margin-bottom:0.85rem}
+    .eyebrow-dot{width:7px;height:7px;border-radius:50%;background:var(--primary);box-shadow:0 0 10px var(--primary)}
+    .display-title{font-family:var(--font);font-weight:800;text-transform:uppercase;line-height:0.98;letter-spacing:-0.025em;color:#fff}
+    .accent-cyan{color:var(--primary)}
+
+    .reveal{opacity:0;transform:translateY(26px);transition:opacity 0.7s cubic-bezier(.16,1,.3,1),transform 0.7s cubic-bezier(.16,1,.3,1)}
+    .reveal.in{opacity:1;transform:translateY(0)}
 
     /* HERO */
     .hero{padding:7.25rem 0 2.25rem;text-align:center}
-    .hero-badge{
-      display:inline-flex;align-items:center;gap:0.5rem;
-      background:rgba(14,165,233,0.12);border:1px solid var(--border);
-      padding:0.42rem 1rem;border-radius:999px;font-size:0.84rem;
-      color:var(--primary);font-weight:600;margin-bottom:1.25rem;
-    }
-    .hero h1{font-size:clamp(2.1rem,5vw,3.9rem);font-weight:800;line-height:1.15;margin-bottom:0.9rem}
-    .gradient-text{
-      background:linear-gradient(135deg,#0ea5e9 0%,#06b6d4 45%,#22c55e 100%);
-      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-    }
-    .hero-sub{font-size:clamp(0.98rem,2vw,1.16rem);color:var(--muted);max-width:620px;margin:0 auto;line-height:1.65}
+    .hero-pill{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(15,23,42,0.85);border:1px solid var(--border);padding:0.4rem 0.95rem;border-radius:999px;font-size:0.74rem;letter-spacing:0.12em;text-transform:uppercase;color:#cbd5e1;font-weight:700;margin-bottom:1.25rem;animation:fadeUp 0.6s ease both}
+    .hero h1{font-size:clamp(2.2rem,6vw,4.5rem);margin-bottom:0.9rem;animation:fadeUp 0.7s ease both}
+    .hero-sub{font-size:clamp(0.98rem,1.9vw,1.15rem);color:var(--muted);max-width:620px;margin:0 auto;line-height:1.65;animation:fadeUp 0.8s ease both}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 
     /* CONTACT LAYOUT */
     .contact-layout{display:grid;grid-template-columns:1.3fr 1fr;gap:2rem;align-items:start}
     @media(max-width:880px){.contact-layout{grid-template-columns:1fr}}
 
-    .contact-form-card{
-      background:var(--card);border:1px solid var(--border);
-      border-radius:22px;padding:2rem 1.65rem;backdrop-filter:blur(14px);
-    }
+    .contact-form-card{background:var(--card);border:1px solid var(--border-cyan);border-radius:22px;padding:2rem 1.75rem;backdrop-filter:blur(14px);box-shadow:0 20px 60px rgba(0,0,0,0.45)}
     @media(max-width:480px){.contact-form-card{padding:1.5rem 1.15rem}}
-    .contact-form-card h2{font-size:1.5rem;font-weight:800;margin-bottom:0.4rem}
+    .contact-form-card h2{font-size:1.55rem;font-weight:800;text-transform:uppercase;margin-bottom:0.4rem}
     .contact-form-card p.lead{color:var(--muted);font-size:0.92rem;margin-bottom:1.6rem}
 
     .form-group{margin-bottom:1.15rem}
-    .form-group label{display:block;font-size:0.86rem;font-weight:600;color:var(--text);margin-bottom:0.4rem}
-    .form-control{
-      width:100%;background:rgba(4,24,40,0.88);border:1px solid var(--border);
-      border-radius:12px;padding:0.85rem 1rem;color:var(--text);font-size:1rem;
-      outline:none;transition:border-color 0.2s,box-shadow 0.2s;
-    }
-    .form-control:focus{border-color:var(--primary);box-shadow:0 0 14px rgba(14,165,233,0.25);background:#041828}
+    .form-group label{display:block;font-size:0.84rem;font-weight:600;color:#e2e8f0;margin-bottom:0.4rem}
+    .form-control{width:100%;background:rgba(5,7,11,0.85);border:1px solid var(--border);border-radius:12px;padding:0.85rem 1rem;color:#fff;font-size:1rem;outline:none;transition:border-color 0.2s,box-shadow 0.2s}
+    .form-control:focus{border-color:var(--primary);box-shadow:0 0 14px rgba(56,189,248,0.25);background:#05070b}
     .form-control::placeholder{color:var(--muted)}
     select.form-control{cursor:pointer}
-    select.form-control option{background:#041828;color:var(--text)}
+    select.form-control option{background:#090f1c;color:#fff}
     textarea.form-control{resize:vertical;min-height:125px}
 
     .form-btn-row{display:flex;align-items:center;gap:1rem;margin-top:1.35rem;flex-wrap:wrap}
-    .btn-submit{
-      background:linear-gradient(135deg,#0ea5e9,#22c55e);color:#020c1b;
-      padding:0.88rem 2rem;border-radius:999px;font-weight:700;font-size:1rem;
-      border:none;cursor:pointer;transition:transform 0.25s,box-shadow 0.25s;
-      display:inline-flex;align-items:center;justify-content:center;gap:0.6rem;
-      font-family:var(--font);
-    }
-    .btn-submit:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(14,165,233,0.38)}
+    .btn-submit{background:linear-gradient(135deg,#38bdf8,#22c55e);color:#05070b;padding:0.88rem 2rem;border-radius:999px;font-weight:700;font-size:0.98rem;border:none;cursor:pointer;transition:transform 0.25s,box-shadow 0.25s;display:inline-flex;align-items:center;justify-content:center;gap:0.6rem;font-family:var(--font)}
+    .btn-submit:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(56,189,248,0.38)}
     .btn-submit:disabled{opacity:0.65;cursor:not-allowed;transform:none}
     @media(max-width:520px){.btn-submit{width:100%}}
 
-    .spinner{
-      width:18px;height:18px;border:2.5px solid rgba(2,12,27,0.3);
-      border-top-color:#020c1b;border-radius:50%;animation:spin 0.8s linear infinite;display:none;
-    }
+    .spinner{width:18px;height:18px;border:2.5px solid rgba(5,7,11,0.3);border-top-color:#05070b;border-radius:50%;animation:spin 0.8s linear infinite;display:none}
     @keyframes spin{to{transform:rotate(360deg)}}
 
-    .form-feedback{
-      display:none;padding:1rem 1.15rem;border-radius:14px;
-      margin-top:1.35rem;font-size:0.92rem;line-height:1.55;
-    }
-    .form-feedback.success{
-      display:block;background:rgba(34,197,94,0.12);
-      border:1px solid rgba(34,197,94,0.38);color:#d7fbe6;
-    }
-    .mailto-launch{
-      display:inline-block;margin-top:0.7rem;color:var(--primary);
-      font-weight:700;text-decoration:underline;
-    }
+    .form-feedback{display:none;padding:1rem 1.15rem;border-radius:14px;margin-top:1.35rem;font-size:0.92rem;line-height:1.55}
+    .form-feedback.success{display:block;background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.38);color:#d7fbe6}
+    .mailto-launch{display:inline-block;margin-top:0.7rem;color:var(--primary);font-weight:700;text-decoration:underline}
 
-    /* RIGHT COLUMN */
     .contact-info-col{display:flex;flex-direction:column;gap:1.25rem}
-    .info-card{
-      background:var(--card);border:1px solid var(--border);
-      border-radius:18px;padding:1.5rem;transition:border-color 0.25s,transform 0.25s;
-    }
-    .info-card:hover{border-color:var(--border-strong);transform:translateY(-2px)}
-    .info-icon{font-size:1.8rem;margin-bottom:0.6rem;display:inline-block}
-    .info-card h3{font-size:1.12rem;font-weight:700;margin-bottom:0.35rem}
+    .info-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:1.5rem;transition:border-color 0.25s,transform 0.25s}
+    .info-card:hover{border-color:var(--primary);transform:translateY(-2px)}
+    .info-icon{width:42px;height:42px;border-radius:12px;background:rgba(56,189,248,0.12);border:1px solid var(--border-cyan);display:flex;align-items:center;justify-content:center;color:var(--primary);margin-bottom:0.75rem}
+    .info-icon svg{width:20px;height:20px}
+    .info-card h3{font-size:1.08rem;font-weight:800;text-transform:uppercase;margin-bottom:0.35rem}
     .info-card p{color:var(--muted);font-size:0.9rem;line-height:1.55}
     .info-link{color:var(--primary);text-decoration:none;font-weight:700;display:inline-block;margin-top:0.5rem;word-break:break-word}
     .info-link:hover{text-decoration:underline}
 
-    .social-links-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0.7rem;margin-top:0.75rem}
+    .social-links-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0.7rem;margin-top:0.85rem}
     @media(max-width:400px){.social-links-grid{grid-template-columns:1fr}}
-    .social-btn{
-      display:flex;align-items:center;gap:0.55rem;
-      background:rgba(14,165,233,0.07);border:1px solid var(--border);
-      padding:0.72rem 0.95rem;border-radius:12px;color:var(--text);
-      text-decoration:none;font-size:0.86rem;font-weight:600;transition:all 0.2s;
-    }
-    .social-btn:hover{background:rgba(14,165,233,0.16);border-color:var(--primary);color:var(--primary)}
+    .social-btn{display:flex;align-items:center;gap:0.55rem;background:rgba(15,23,42,0.85);border:1px solid var(--border);padding:0.72rem 0.95rem;border-radius:12px;color:#e2e8f0;text-decoration:none;font-size:0.86rem;font-weight:600;transition:all 0.2s}
+    .social-btn svg{width:16px;height:16px;flex-shrink:0;color:var(--primary)}
+    .social-btn:hover{background:rgba(56,189,248,0.14);border-color:var(--primary);color:#fff}
 
-    .location-placeholder{
-      background:linear-gradient(135deg,rgba(14,165,233,0.08),rgba(34,197,94,0.05));
-      border:1px dashed var(--border);border-radius:16px;padding:1.2rem;
-      text-align:center;font-size:0.88rem;color:var(--muted);
-      display:flex;align-items:center;justify-content:center;gap:0.6rem;flex-wrap:wrap;
-    }
+    .location-placeholder{background:var(--card);border:1px dashed var(--border);border-radius:16px;padding:1.2rem;text-align:center;font-size:0.88rem;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:0.6rem;flex-wrap:wrap}
 
     /* FAQ */
     .section-title{text-align:center;margin-bottom:2.6rem}
-    .section-label{
-      font-size:0.78rem;font-weight:700;text-transform:uppercase;
-      letter-spacing:2px;color:var(--primary);margin-bottom:0.45rem;display:inline-block;
-    }
-    .section-title h2{font-size:clamp(1.65rem,3.8vw,2.55rem);font-weight:800}
+    .section-title h2{font-size:clamp(1.8rem,4vw,2.9rem)}
     .section-title p{color:var(--muted);margin-top:0.65rem;font-size:0.98rem;max-width:600px;margin-left:auto;margin-right:auto}
-
-    .faq-accordion{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:0.9rem}
+    .faq-accordion{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:0.85rem}
     .faq-item{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:all 0.25s}
-    .faq-item.active{border-color:var(--border-strong);background:rgba(14,165,233,0.09)}
-    .faq-question{
-      width:100%;padding:1.15rem 1.25rem;background:none;border:none;
-      color:var(--text);font-size:1.02rem;font-weight:700;text-align:left;
-      cursor:pointer;display:flex;align-items:center;justify-content:space-between;
-      gap:1rem;font-family:var(--font);line-height:1.35;
-    }
+    .faq-item.active{border-color:var(--primary)}
+    .faq-question{width:100%;padding:1.15rem 1.25rem;background:none;border:none;color:#fff;font-size:1.02rem;font-weight:700;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-family:var(--font);line-height:1.35}
     .faq-icon{font-size:1.35rem;color:var(--primary);transition:transform 0.25s;flex-shrink:0}
     .faq-item.active .faq-icon{transform:rotate(45deg);color:var(--secondary)}
-    .faq-answer{
-      max-height:0;overflow:hidden;transition:max-height 0.35s ease;
-      padding:0 1.25rem;color:var(--muted);font-size:0.92rem;line-height:1.65;
-    }
+    .faq-answer{max-height:0;overflow:hidden;transition:max-height 0.35s ease;padding:0 1.25rem;color:var(--muted);font-size:0.92rem;line-height:1.65}
     .faq-item.active .faq-answer{max-height:650px;padding-bottom:1.2rem}
 
-    /* FOOTER */
-    .footer{border-top:1px solid var(--border);padding:3.25rem 0 4.5rem;margin-top:3.5rem;position:relative;z-index:1}
-    .footer-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2rem}
-    @media(max-width:860px){.footer-grid{grid-template-columns:1fr 1fr}}
-    @media(max-width:500px){.footer-grid{grid-template-columns:1fr;gap:1.5rem}}
-    .footer-brand p{color:var(--muted);font-size:0.9rem;margin-top:0.7rem;line-height:1.6;max-width:340px}
-    .footer h4{font-size:0.92rem;font-weight:700;margin-bottom:0.9rem;color:var(--text)}
-    .footer ul{list-style:none}
-    .footer ul li{margin-bottom:0.55rem}
-    .footer ul li a{color:var(--muted);text-decoration:none;font-size:0.88rem;transition:color 0.2s}
-    .footer ul li a:hover{color:var(--primary)}
-    .footer-bottom{
-      border-top:1px solid var(--border);padding-top:1.35rem;
-      display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;
-    }
-    .footer-bottom p{color:var(--muted);font-size:0.84rem}
-
-    /* CHATBOT (OPAQUE) */
-    .chat-btn{
-      position:fixed;bottom:1.25rem;right:1.25rem;z-index:9999;
-      width:52px;height:52px;border-radius:50%;
-      background:linear-gradient(135deg,#0ea5e9,#22c55e);border:none;cursor:pointer;
-      display:flex;align-items:center;justify-content:center;font-size:1.4rem;
-      box-shadow:0 6px 24px rgba(14,165,233,0.45);transition:transform 0.25s;
-    }
+    /* CHATBOT */
+    .chat-btn{position:fixed;bottom:1.15rem;right:1.15rem;z-index:9999;width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#38bdf8,#22c55e);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#05070b;box-shadow:0 6px 24px rgba(56,189,248,0.45);transition:transform 0.25s}
     .chat-btn:hover{transform:scale(1.08)}
-    .chat-window{
-      position:fixed;bottom:5.25rem;right:1.25rem;z-index:9998;
-      width:340px;max-width:calc(100vw - 1.5rem);
-      background:#041828;border:1px solid rgba(14,165,233,0.38);
-      border-radius:18px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.75);
-      transform:translateY(16px) scale(0.96);opacity:0;visibility:hidden;pointer-events:none;
-      transition:transform 0.25s,opacity 0.25s,visibility 0.25s;
-    }
+    .chat-btn svg{width:22px;height:22px}
+    .chat-window{position:fixed;bottom:4.9rem;right:1.15rem;z-index:9998;width:340px;max-width:calc(100vw - 2rem);background:#090f1c;border:1px solid rgba(56,189,248,0.4);border-radius:18px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.8);transform:translateY(16px) scale(0.96);opacity:0;visibility:hidden;pointer-events:none;transition:transform 0.25s,opacity 0.25s,visibility 0.25s}
     .chat-window.open{transform:translateY(0) scale(1);opacity:1;visibility:visible;pointer-events:auto}
-    @media(max-width:480px){
-      .chat-btn{bottom:1rem;right:1rem;width:48px;height:48px}
-      .chat-window{right:0.75rem;bottom:4.5rem;width:calc(100vw - 1.5rem)}
-    }
-    .chat-header{padding:0.9rem 1.1rem;background:#072238;border-bottom:1px solid rgba(14,165,233,0.22);display:flex;align-items:center;gap:0.7rem}
-    .chat-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#0ea5e9,#22c55e);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
-    .chat-header-info h4{font-size:0.92rem;font-weight:700;color:var(--text)}
-    .chat-status{font-size:0.74rem;color:#22c55e;display:flex;align-items:center;gap:0.3rem}
-    .chat-status::before{content:'';width:6px;height:6px;border-radius:50%;background:#22c55e;display:inline-block}
+    .chat-header{padding:0.9rem 1.1rem;background:#0f172a;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:0.7rem}
+    .chat-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#38bdf8,#22c55e);display:flex;align-items:center;justify-content:center;color:#05070b;flex-shrink:0}
+    .chat-avatar svg{width:18px;height:18px}
+    .chat-header h4{font-size:0.92rem;font-weight:700;color:#fff}
+    .chat-status{font-size:0.74rem;color:#22c55e}
     .chat-close{margin-left:auto;background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.15rem;padding:0.25rem}
-    .chat-messages{height:250px;max-height:42vh;overflow-y:auto;padding:0.9rem;display:flex;flex-direction:column;gap:0.7rem;background:#041828}
+    .chat-messages{height:240px;max-height:40vh;overflow-y:auto;padding:0.9rem;display:flex;flex-direction:column;gap:0.65rem;background:#090f1c}
     .msg{max-width:86%;padding:0.62rem 0.88rem;border-radius:14px;font-size:0.86rem;line-height:1.48}
-    .msg.bot{background:#09253d;border:1px solid rgba(14,165,233,0.2);color:var(--text);align-self:flex-start;border-bottom-left-radius:4px}
-    .msg.user{background:linear-gradient(135deg,rgba(14,165,233,0.3),rgba(34,197,94,0.22));color:var(--text);align-self:flex-end;border-bottom-right-radius:4px}
-    .typing{display:flex;gap:4px;align-items:center;padding:0.62rem 0.88rem;background:#09253d;border:1px solid rgba(14,165,233,0.2);border-radius:14px;align-self:flex-start}
-    .typing span{width:6px;height:6px;border-radius:50%;background:var(--primary);animation:typingDot 1.2s infinite}
+    .msg.bot{background:#111c30;border:1px solid var(--border);color:var(--text);align-self:flex-start;border-bottom-left-radius:4px}
+    .msg.user{background:linear-gradient(135deg,rgba(56,189,248,0.3),rgba(34,197,94,0.22));color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+    .typing{display:flex;gap:4px;align-items:center;padding:0.62rem 0.88rem;background:#111c30;border:1px solid var(--border);border-radius:14px;align-self:flex-start}
+    .typing span{width:6px;height:6px;border-radius:50%;background:var(--primary);animation:td 1.2s infinite}
     .typing span:nth-child(2){animation-delay:0.2s}
     .typing span:nth-child(3){animation-delay:0.4s}
-    @keyframes typingDot{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
-    .chat-quick{padding:0.55rem 0.9rem;display:flex;gap:0.45rem;flex-wrap:wrap;border-top:1px solid rgba(14,165,233,0.16);background:#051c30}
-    .quick-btn{background:#092740;border:1px solid rgba(14,165,233,0.28);color:var(--primary);padding:0.32rem 0.72rem;border-radius:999px;font-size:0.75rem;cursor:pointer;font-family:inherit}
-    .quick-btn:hover{background:#0d3352}
-    .chat-input-row{padding:0.7rem 0.9rem;border-top:1px solid rgba(14,165,233,0.2);display:flex;gap:0.5rem;background:#041828}
-    .chat-input-row input{flex:1;min-width:0;background:#072238;border:1px solid rgba(14,165,233,0.28);border-radius:999px;padding:0.52rem 0.95rem;color:var(--text);font-family:inherit;font-size:1rem;outline:none}
-    .chat-input-row input:focus{border-color:var(--primary)}
-    .chat-input-row input::placeholder{color:var(--muted)}
-    .chat-send{background:linear-gradient(135deg,#0ea5e9,#22c55e);border:none;border-radius:50%;width:38px;height:38px;flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#020c1b;font-size:1rem}
+    @keyframes td{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+    .chat-quick{padding:0.55rem 0.9rem;display:flex;gap:0.45rem;flex-wrap:wrap;border-top:1px solid var(--border);background:#0c1424}
+    .quick-btn{background:#121e33;border:1px solid var(--border);color:var(--primary);padding:0.32rem 0.72rem;border-radius:999px;font-size:0.75rem;cursor:pointer}
+    .chat-input-row{padding:0.7rem 0.9rem;border-top:1px solid var(--border);display:flex;gap:0.5rem;background:#090f1c}
+    .chat-input-row input{flex:1;min-width:0;background:#111c30;border:1px solid var(--border);border-radius:999px;padding:0.52rem 0.95rem;color:#fff;font-size:1rem;outline:none}
+    .chat-send{background:linear-gradient(135deg,#38bdf8,#22c55e);border:none;border-radius:50%;width:38px;height:38px;flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#05070b;font-size:1rem}
+
+    @media(prefers-reduced-motion:reduce){.reveal{opacity:1 !important;transform:none !important}*{animation:none !important;transition:none !important}}
   </style>
-<style id="aivora-footer-premium-css">
-.footer-premium { background: #020508; border-top: 1px solid rgba(167,139,250,0.2); padding: 50px 16px 32px; position: relative; overflow: hidden; color: #e2f0ff; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; width: 100%; z-index: 1; box-sizing: border-box; text-align: left; }
-.footer-premium *, .footer-premium *::before, .footer-premium *::after { box-sizing: border-box; }
-.footer-premium::before { content: ''; position: absolute; inset: 0; background: linear-gradient(45deg, rgba(6,182,212,0.08), rgba(167,139,250,0.05), rgba(244,63,94,0.05), rgba(240,180,41,0.08)); background-size: 400% 400%; animation: aivoraFooterShift 12s ease infinite; z-index: 0; pointer-events: none; }
-@keyframes aivoraFooterShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-.footer-premium > * { position: relative; z-index: 1; }
-.footer-premium .footer-grid { max-width: 1100px; margin: 0 auto 30px; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 30px; }
-.footer-premium .footer-col h4 { font-family: var(--fh, 'Space Grotesk', sans-serif); font-size: 1rem; color: #f8fafc; margin: 0 0 16px; font-weight: 700; position: relative; display: inline-block; }
-.footer-premium .footer-col h4::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 26px; height: 2px; background: linear-gradient(135deg, #06b6d4, #a78bfa); border-radius: 2px; }
-.footer-premium .footer-about p { color: #94a3b8; font-size: 0.88rem; line-height: 1.65; margin: 0 0 16px; }
-.footer-premium .footer-col ul { list-style: none; margin: 0; padding: 0; }
-.footer-premium .footer-col ul li { margin-bottom: 10px; }
-.footer-premium .footer-col ul li a { color: #94a3b8; font-size: 0.88rem; text-decoration: none; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 5px; }
-.footer-premium .footer-col ul li a:hover { color: #06b6d4; transform: translateX(3px); }
-.footer-premium .footer-socials { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
-.footer-premium .footer-socials a { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; background: rgba(6,182,212,0.06); border: 1px solid rgba(148,163,184,0.2); border-radius: 50%; color: #94a3b8; text-decoration: none; transition: all 0.3s ease; }
-.footer-premium .footer-socials a:hover { background: linear-gradient(135deg, #06b6d4, #a78bfa); color: #000; border-color: transparent; transform: translateY(-3px); box-shadow: 0 4px 12px rgba(167,139,250,0.3); }
-.footer-premium .footer-socials svg { width: 15px; height: 15px; display: block; }
-.footer-premium .footer-bottom { max-width: 1100px; margin: 0 auto; padding-top: 20px; border-top: 1px solid rgba(148,163,184,0.16); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-.footer-premium .footer-bottom p { font-size: 0.8rem; color: #64748b; margin: 0; }
-@media (max-width: 768px) {
-  .footer-premium .footer-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
-  .footer-premium .footer-bottom { flex-direction: column; text-align: center; }
-}
-@media (max-width: 680px) {
-  .footer-premium { padding-bottom: 72px; }
-  .footer-premium .footer-grid { grid-template-columns: 1fr; text-align: center; }
-  .footer-premium .footer-col h4::after { left: 50%; transform: translateX(-50%); }
-  .footer-premium .footer-socials { justify-content: center; }
-}
-</style>
+  <style id="aivora-footer-premium-css">
+    .footer-premium { background: #020508; border-top: 1px solid rgba(167,139,250,0.2); padding: 50px 16px 36px; position: relative; overflow: hidden; color: #e2f0ff; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; width: 100%; z-index: 1; box-sizing: border-box; text-align: left; }
+    .footer-premium *, .footer-premium *::before, .footer-premium *::after { box-sizing: border-box; }
+    .footer-premium::before { content: ''; position: absolute; inset: 0; background: linear-gradient(45deg, rgba(6,182,212,0.08), rgba(167,139,250,0.05), rgba(244,63,94,0.05), rgba(240,180,41,0.08)); background-size: 400% 400%; animation: aivoraFooterShift 12s ease infinite; z-index: 0; pointer-events: none; }
+    @keyframes aivoraFooterShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    .footer-premium > * { position: relative; z-index: 1; }
+    .footer-premium .footer-grid { max-width: 1100px; margin: 0 auto 30px; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 30px; }
+    .footer-premium .footer-col h4 { font-family: 'Space Grotesk', sans-serif; font-size: 1rem; color: #f8fafc; margin: 0 0 16px; font-weight: 700; position: relative; display: inline-block; }
+    .footer-premium .footer-col h4::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 26px; height: 2px; background: linear-gradient(135deg, #06b6d4, #a78bfa); border-radius: 2px; }
+    .footer-premium .footer-about p { color: #94a3b8; font-size: 0.88rem; line-height: 1.65; margin: 0 0 16px; }
+    .footer-premium .footer-col ul { list-style: none; margin: 0; padding: 0; }
+    .footer-premium .footer-col ul li { margin-bottom: 10px; }
+    .footer-premium .footer-col ul li a { color: #94a3b8; font-size: 0.88rem; text-decoration: none; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 5px; }
+    .footer-premium .footer-col ul li a:hover { color: #06b6d4; transform: translateX(3px); }
+    .footer-premium .footer-socials { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+    .footer-premium .footer-socials a { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; background: rgba(6,182,212,0.06); border: 1px solid rgba(148,163,184,0.2); border-radius: 50%; color: #94a3b8; text-decoration: none; transition: all 0.3s ease; }
+    .footer-premium .footer-socials a:hover { background: linear-gradient(135deg, #06b6d4, #a78bfa); color: #000; border-color: transparent; transform: translateY(-3px); box-shadow: 0 4px 12px rgba(167,139,250,0.3); }
+    .footer-premium .footer-socials svg { width: 15px; height: 15px; display: block; }
+    .footer-premium .footer-bottom { max-width: 1100px; margin: 0 auto; padding: 20px 64px 0 0; border-top: 1px solid rgba(148,163,184,0.16); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-premium .footer-bottom p { font-size: 0.8rem; color: #64748b; margin: 0; }
+    @media (max-width: 768px) {
+      .footer-premium .footer-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+      .footer-premium .footer-bottom { flex-direction: column; text-align: center; padding-right: 0; }
+    }
+    @media (max-width: 680px) {
+      .footer-premium { padding-bottom: 84px; }
+      .footer-premium .footer-grid { grid-template-columns: 1fr; text-align: center; }
+      .footer-premium .footer-col h4::after { left: 50%; transform: translateX(-50%); }
+      .footer-premium .footer-socials { justify-content: center; }
+    }
+  </style>
 </head>
 <body>
 
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="space-glow" aria-hidden="true"></div>
   <div class="nav-backdrop" id="navBackdrop"></div>
 
-  <!-- NAVIGATION -->
+  <!-- NAVBAR -->
   <nav class="navbar" id="navbar">
     <div class="nav-container">
       <a href="/" class="logo">
-        <img src="/images/aivora-logo.webp" alt="Aivora AI Logo" width="36" height="36">
+        <img src="/images/aivora-logo.webp" alt="Aivora AI Logo" width="38" height="38">
         <span class="logo-text">Aivora AI</span>
       </a>
-      <ul class="nav-links" id="navLinks">
+      <ul class="nav-links">
         <li><a href="/">Home</a></li>
         <li><a href="/about.html">About</a></li>
         <li><a href="/blog.html">Blog</a></li>
+        <li><a href="/sitemap.html">Sitemap</a></li>
         <li><a href="/contact.html" class="active">Contact</a></li>
-        <li><a href="/blog.html" class="nav-cta">Explore Reviews ⚡</a></li>
       </ul>
-      <button class="hamburger" id="ham" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <div class="nav-actions">
+        <a href="/blog.html" class="pill-btn pill-dark hide-sm">Explore 385+ Guides</a>
+        <a href="/contact.html" class="pill-btn pill-light">Request Review</a>
+        <button class="hamburger" id="ham" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </nav>
 
+  <!-- MOBILE DRAWER -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile menu">
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/about.html">About Us</a></li>
+      <li><a href="/blog.html">Blog (385+ Guides)</a></li>
+      <li><a href="/sitemap.html">Search Sitemap</a></li>
+      <li><a href="/contact.html" class="active">Contact</a></li>
+    </ul>
+    <a href="/blog.html" class="pill-btn pill-cyan" style="justify-content:center;padding:0.85rem;">Explore All Reviews →</a>
+  </div>
+
   <main>
-    <!-- HERO SECTION -->
+    <!-- HERO -->
     <section class="hero">
       <div class="container">
-        <div class="hero-badge">
-          <span>📬</span>
+        <div class="hero-pill">
+          <span class="eyebrow-dot"></span>
           <span>Open Editorial Channels</span>
         </div>
-        <h1>
-          Get in <span class="gradient-text">Touch</span>
+        <h1 class="display-title">
+          Get In <span class="accent-cyan">Touch.</span>
         </h1>
         <p class="hero-sub">
-          Have an AI tool you want benchmarked? Spotted a pricing update in a tested platform? Or want to collaborate with our team? Send us a dispatch.
+          Have an AI tool you want benchmarked? Spotted a pricing update in a tested platform? Or want to collaborate with our research desk? Send us a dispatch.
         </p>
       </div>
     </section>
@@ -405,9 +291,9 @@
     <section style="padding-top:1rem;">
       <div class="container">
         <div class="contact-layout">
-          <div class="contact-form-card">
+          <div class="contact-form-card reveal">
             <h2>Send Us a Message</h2>
-            <p class="lead">Fill out the fields below and launch your message directly to our editorial desk.</p>
+            <p class="lead">Fill out the fields below to prepare a pre-filled dispatch to our editorial desk.</p>
 
             <form id="contactForm">
               <div class="form-group">
@@ -439,7 +325,7 @@
 
               <div class="form-btn-row">
                 <button type="submit" class="btn-submit" id="submitBtn">
-                  <span id="btnText">Prepare Message 🚀</span>
+                  <span id="btnText">Prepare Message →</span>
                   <span class="spinner" id="btnSpinner"></span>
                 </button>
               </div>
@@ -449,41 +335,50 @@
           </div>
 
           <div class="contact-info-col">
-            <div class="info-card">
-              <div class="info-icon" aria-hidden="true">📧</div>
+            <div class="info-card reveal">
+              <div class="info-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
               <h3>Direct Editorial Desk</h3>
               <p>For tool submissions, editorial corrections, or partnership inquiries:</p>
               <a href="mailto:Aivoraai@outlook.com" class="info-link">Aivoraai@outlook.com →</a>
             </div>
 
-            <div class="info-card">
-              <div class="info-icon" aria-hidden="true">⏱️</div>
+            <div class="info-card reveal">
+              <div class="info-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
               <h3>Response SLA</h3>
               <p>We review and respond to legitimate inquiries within <strong>24–48 hours</strong> on standard business days.</p>
             </div>
 
-            <div class="info-card">
-              <div class="info-icon" aria-hidden="true">🌐</div>
+            <div class="info-card reveal">
+              <div class="info-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </div>
               <h3>Official Channels</h3>
               <p>Follow Aivora AI benchmarks, video walkthroughs, and open-source publishing:</p>
               <div class="social-links-grid">
-                <a href="https://x.com/varunaivoraAi" target="_blank" rel="noopener" class="social-btn">
-                  <span>𝕏</span> <span>X / Twitter</span>
+                <a href="https://x.com/aivoraai_co" target="_blank" rel="noopener" class="social-btn">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                  <span>X / Twitter</span>
                 </a>
                 <a href="https://www.youtube.com/@AivoraAITools" target="_blank" rel="noopener" class="social-btn">
-                  <span>📺</span> <span>YouTube Lab</span>
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                  <span>YouTube Lab</span>
                 </a>
                 <a href="https://github.com/AivoraAi" target="_blank" rel="noopener" class="social-btn">
-                  <span>🐙</span> <span>GitHub</span>
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                  <span>GitHub</span>
                 </a>
                 <a href="/author/varun.html" class="social-btn">
-                  <span>🧑‍💻</span> <span>Author Page</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  <span>Author Page</span>
                 </a>
               </div>
             </div>
 
-            <div class="location-placeholder">
-              <span>🌍</span>
+            <div class="location-placeholder reveal">
               <span>Independent &amp; remote-first · Serving readers worldwide</span>
             </div>
           </div>
@@ -491,16 +386,16 @@
       </div>
     </section>
 
-    <!-- FAQ SECTION -->
+    <!-- FAQ -->
     <section id="faq">
       <div class="container">
-        <div class="section-title">
-          <span class="section-label">Common Inquiries</span>
-          <h2>Frequently Asked Questions</h2>
+        <div class="section-title reveal">
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span>Common Inquiries</span></div>
+          <h2 class="display-title">Frequently Asked <span class="accent-cyan">Questions.</span></h2>
           <p>Everything you need to know about our testing methodology, review criteria, and submission standards.</p>
         </div>
 
-        <div class="faq-accordion">
+        <div class="faq-accordion reveal">
           <div class="faq-item">
             <button class="faq-question" type="button" aria-expanded="false">
               <span>How does Aivora AI maintain objectivity without sponsored rankings?</span>
@@ -544,7 +439,7 @@
             </button>
             <div class="faq-answer">
               <p>
-                You can search and filter featured guides on our <a href="/blog.html" style="color:var(--primary)">Blog page</a> or browse all 380+ indexed pages in our <a href="/sitemap.html" style="color:var(--primary)">HTML Sitemap</a>.
+                You can search and filter all 385 guides on our <a href="/blog.html" style="color:var(--primary)">Blog page</a> or browse all 396 indexed pages in our <a href="/sitemap.html" style="color:var(--primary)">HTML Sitemap</a>.
               </p>
             </div>
           </div>
@@ -565,84 +460,84 @@
     </section>
   </main>
 
-  <!-- FOOTER -->
   <!-- PREMIUM ANIMATED FOOTER -->
-<footer class="footer-premium">
-  <div class="footer-grid">
-    <div class="footer-col footer-about">
-      <h4>Aivora AI</h4>
-      <p>Empowering freelancers with honest AI tool reviews, workflow strategies, and actionable resources to scale their businesses and increase their income in 2026.</p>
-      <div class="footer-socials">
-        <a href="https://www.facebook.com/profile.php?id=61569221487849" target="_blank" rel="noopener" aria-label="Facebook">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-        </a>
-        <a href="https://www.instagram.com/aivoraai.co/" target="_blank" rel="noopener" aria-label="Instagram">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-        </a>
-        <a href="https://www.youtube.com/@AivoraAITools" target="_blank" rel="noopener" aria-label="YouTube">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-        </a>
-        <a href="https://x.com/aivoraai_co" target="_blank" rel="noopener" aria-label="X (Twitter)">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-        </a>
-        <a href="https://www.tiktok.com/@varunaivoraai" target="_blank" rel="noopener" aria-label="TikTok">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
-        </a>
+  <footer class="footer-premium">
+    <div class="footer-grid">
+      <div class="footer-col footer-about">
+        <h4>Aivora AI</h4>
+        <p>Empowering freelancers with honest AI tool reviews, workflow strategies, and actionable resources to scale their businesses and increase their income in 2026.</p>
+        <div class="footer-socials">
+          <a href="https://www.facebook.com/profile.php?id=61569221487849" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/aivoraai.co/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@AivoraAITools" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a href="https://x.com/aivoraai_co" target="_blank" rel="noopener" aria-label="X (Twitter)">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@varunaivoraai" target="_blank" rel="noopener" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="/index.html">Home</a></li>
+          <li><a href="/blog.html">Blog</a></li>
+          <li><a href="/product.html">AI Tools &amp; Freelance</a></li>
+          <li><a href="/about.html">About Us</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+          <li><a href="/sitemap.html">Sitemap</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Top Guides</h4>
+        <ul>
+          <li><a href="https://aivoraai.github.io/blog/ai-tools-for-selling-digital-products-2026.html">Sell Digital Products</a></li>
+          <li><a href="https://aivoraai.github.io/blog/ai-tools-for-travel-bloggers-2026.html">AI for Travel Bloggers</a></li>
+          <li><a href="https://aivoraai.github.io/blog/ai-tools-for-video-shorts-2026.html">AI Video Shorts</a></li>
+          <li><a href="https://aivoraai.github.io/blog/ai-tools-going-viral-2026.html">AI Going Viral</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="/privacy.html">Privacy Policy</a></li>
+          <li><a href="/terms.html">Terms of Service</a></li>
+          <li><a href="/disclosure.html">Affiliate Disclosure</a></li>
+          <li><a href="mailto:Aivoraai@outlook.com">Aivoraai@outlook.com</a></li>
+        </ul>
       </div>
     </div>
 
-    <div class="footer-col">
-      <h4>Quick Links</h4>
-      <ul>
-        <li><a href="/index.html">Home</a></li>
-        <li><a href="/blog.html">Blog</a></li>
-        <li><a href="/product.html">AI Tools &amp; Freelance</a></li>
-        <li><a href="/about.html">About Us</a></li>
-        <li><a href="/contact.html">Contact</a></li>
-        <li><a href="/sitemap.html">Sitemap</a></li>
-      </ul>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Aivora AI | Director: Varun Lalwani | India</p>
+      <p>Independent AI Reviews &amp; Benchmarks</p>
     </div>
+  </footer>
 
-    <div class="footer-col">
-      <h4>Top Guides</h4>
-      <ul>
-        <li><a href="https://aivoraai.github.io/blog/ai-tools-for-selling-digital-products-2026.html">Sell Digital Products</a></li>
-        <li><a href="https://aivoraai.github.io/blog/ai-tools-for-travel-bloggers-2026.html">AI for Travel Bloggers</a></li>
-        <li><a href="https://aivoraai.github.io/blog/ai-tools-for-video-shorts-2026.html">AI Video Shorts</a></li>
-        <li><a href="https://aivoraai.github.io/blog/ai-tools-going-viral-2026.html">AI Going Viral</a></li>
-      </ul>
-    </div>
-
-    <div class="footer-col">
-      <h4>Legal</h4>
-      <ul>
-        <li><a href="/privacy.html">Privacy Policy</a></li>
-        <li><a href="/terms.html">Terms of Service</a></li>
-        <li><a href="/disclosure.html">Affiliate Disclosure</a></li>
-        <li><a href="mailto:Aivoraai@outlook.com">Aivoraai@outlook.com</a></li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="footer-bottom">
-    <p>&copy; 2026 Aivora AI | Director: Varun Lalwani | India 🇮🇳</p>
-    <p>Made with 💼 for freelancers worldwide</p>
-  </div>
-</footer>
-
-  <!-- CHATBOT WIDGET -->
-  <button class="chat-btn" id="chatBtn" type="button" title="Chat with Aivora AI" aria-label="Open Aivora AI Assistant">🤖</button>
+  <!-- CHATBOT -->
+  <button class="chat-btn" id="chatBtn" type="button" title="Chat with Aivora AI" aria-label="Open Aivora AI Assistant">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  </button>
   <div class="chat-window" id="chatWin" role="dialog" aria-label="Aivora AI Assistant">
     <div class="chat-header">
-      <div class="chat-avatar" aria-hidden="true">🤖</div>
-      <div class="chat-header-info">
-        <h4>Aivora AI Assistant</h4>
-        <span class="chat-status">Online · Ask me anything</span>
+      <div class="chat-avatar" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/></svg>
       </div>
+      <div><h4>Aivora AI Assistant</h4><div class="chat-status">● Online</div></div>
       <button class="chat-close" id="chatClose" type="button" aria-label="Close chat">✕</button>
     </div>
     <div class="chat-messages" id="chatMsgs">
-      <div class="msg bot">👋 Hi! Need help reaching our team or finding a specific AI tool review? Ask away!</div>
+      <div class="msg bot">Hi! Need help reaching our team or finding a specific AI tool review? Ask away.</div>
     </div>
     <div class="chat-quick" id="quickBtns">
       <button class="quick-btn" type="button">Best AI writers</button>
@@ -652,11 +547,44 @@
     </div>
     <div class="chat-input-row">
       <input type="text" id="chatInput" placeholder="Ask about AI tools..." aria-label="Ask about AI tools" autocomplete="off">
-      <button class="chat-send" id="chatSend" type="button" aria-label="Send message">➤</button>
+      <button class="chat-send" id="chatSend" type="button" aria-label="Send message">→</button>
     </div>
   </div>
 
   <script>
+    (function () {
+      const canvas = document.getElementById('starfield');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0, stars = [];
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function init() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        const count = w < 640 ? 60 : 120;
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * w, y: Math.random() * h,
+          r: Math.random() * 1.4 + 0.3, a: Math.random() * 0.7 + 0.2,
+          s: Math.random() * 0.2 + 0.05, t: Math.random() * Math.PI * 2,
+          cyan: Math.random() > 0.78
+        }));
+      }
+      init();
+      window.addEventListener('resize', init);
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (const st of stars) {
+          if (!prefersReduced) { st.y -= st.s; st.t += 0.02; if (st.y < -4) { st.y = h + 4; st.x = Math.random() * w; } }
+          const alpha = st.a * (0.65 + 0.35 * Math.sin(st.t));
+          ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+          ctx.fillStyle = st.cyan ? `rgba(56,189,248,${alpha})` : `rgba(248,250,252,${alpha})`;
+          ctx.fill();
+        }
+        if (!prefersReduced) requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+
     const contactForm = document.getElementById('contactForm');
     if (contactForm) {
       contactForm.addEventListener('submit', (e) => {
@@ -679,14 +607,14 @@
 
         setTimeout(() => {
           spinner.style.display = 'none';
-          btnText.textContent = 'Ready to Send ✓';
+          btnText.textContent = 'Ready to Send';
           feedback.className = 'form-feedback success';
           feedback.innerHTML = '';
 
           const strong = document.createElement('strong');
           strong.textContent = 'Dispatch Prepared! ';
           const span = document.createElement('span');
-          span.textContent = 'Because Aivora AI runs as a static site, click below to open your pre-filled email to Aivoraai@outlook.com:';
+          span.textContent = 'Click below to open your pre-filled email to Aivoraai@outlook.com:';
           const br = document.createElement('br');
           const link = document.createElement('a');
           link.href = mailHref;
@@ -701,7 +629,7 @@
 
           setTimeout(() => {
             btn.disabled = false;
-            btnText.textContent = 'Prepare Message 🚀';
+            btnText.textContent = 'Prepare Message →';
           }, 3000);
         }, 500);
       });
@@ -722,39 +650,36 @@
     });
 
     const nav = document.getElementById('navbar');
-    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40), { passive: true });
-
     const ham = document.getElementById('ham');
-    const navLinks = document.getElementById('navLinks');
-    const navBackdrop = document.getElementById('navBackdrop');
-
-    function setNavOpen(open) {
+    const drawer = document.getElementById('mobileDrawer');
+    const backdrop = document.getElementById('navBackdrop');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 50), { passive: true });
+    function setDrawer(open) {
       ham.classList.toggle('active', open);
       ham.setAttribute('aria-expanded', String(open));
-      navLinks.classList.toggle('open', open);
-      navBackdrop.classList.toggle('open', open);
+      drawer.classList.toggle('open', open);
+      backdrop.classList.toggle('open', open);
       document.body.classList.toggle('nav-open', open);
     }
-
     if (ham) {
-      ham.addEventListener('click', () => setNavOpen(!navLinks.classList.contains('open')));
-      navBackdrop.addEventListener('click', () => setNavOpen(false));
-      navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setNavOpen(false)));
+      ham.addEventListener('click', () => setDrawer(!drawer.classList.contains('open')));
+      backdrop.addEventListener('click', () => setDrawer(false));
+      drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setDrawer(false)));
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          setNavOpen(false);
-          if (chatWin) chatWin.classList.remove('open');
-        }
+        if (e.key === 'Escape') { setDrawer(false); if (chatWin) chatWin.classList.remove('open'); }
       });
     }
 
+    const revObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revObserver.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revObserver.observe(el));
+
     const chatBtn = document.getElementById('chatBtn');
     const chatWin = document.getElementById('chatWin');
-    const chatClose = document.getElementById('chatClose');
-    const chatInput = document.getElementById('chatInput');
     const chatMsgs = document.getElementById('chatMsgs');
+    const chatInput = document.getElementById('chatInput');
     const quickBtns = document.getElementById('quickBtns');
-
     const KB = {
       writing: ['writing', 'write', 'jasper', 'claude', 'chatgpt'],
       submit: ['submit', 'review request', 'tool'],
@@ -762,60 +687,38 @@
       email: ['email', 'mail', 'reach', 'address', 'contact']
     };
     const ANSWERS = {
-      writing: "📝 Compare top AI writers in <a href='/blog/best-ai-writing-tools-2026.html' style='color:var(--primary)'>Best AI Writing Tools 2026</a>!",
-      submit: "🚀 Select <strong>Tool Review Request</strong> in the contact form above or email <a href='mailto:Aivoraai@outlook.com' style='color:var(--primary)'>Aivoraai@outlook.com</a>.",
-      agentic: "⚙️ Read <a href='/blog/what-is-agentic-ai-and-how-does-it-work.html' style='color:var(--primary)'>What Is Agentic AI?</a> for multi-agent workflows.",
-      email: "📧 Our editorial email is <a href='mailto:Aivoraai@outlook.com' style='color:var(--primary)'>Aivoraai@outlook.com</a>.",
-      default: "💡 Fill out the form on this page, email <a href='mailto:Aivoraai@outlook.com' style='color:var(--primary)'>Aivoraai@outlook.com</a>, or browse our <a href='/blog.html' style='color:var(--primary)'>blog</a>!"
+      writing: "Compare top AI writers in <a href='/blog/best-ai-writing-tools-2026.html' style='color:var(--primary)'>Best AI Writing Tools 2026</a>.",
+      submit: "Select <strong>Tool Review Request</strong> in the form above or email <a href='mailto:Aivoraai@outlook.com' style='color:var(--primary)'>Aivoraai@outlook.com</a>.",
+      agentic: "Read <a href='/blog/what-is-agentic-ai-and-how-does-it-work.html' style='color:var(--primary)'>What Is Agentic AI?</a> for multi-agent workflows.",
+      email: "Our editorial email is <a href='mailto:Aivoraai@outlook.com' style='color:var(--primary)'>Aivoraai@outlook.com</a>.",
+      default: "Fill out the form on this page, email <a href='mailto:Aivoraai@outlook.com' style='color:var(--primary)'>Aivoraai@outlook.com</a>, or browse our <a href='/blog.html' style='color:var(--primary)'>blog</a>."
     };
-
     function addMsg(html, role) {
       const d = document.createElement('div');
       d.className = `msg ${role}`;
-      if (role === 'user') d.textContent = html;
-      else d.innerHTML = html;
-      chatMsgs.appendChild(d);
-      chatMsgs.scrollTop = chatMsgs.scrollHeight;
+      if (role === 'user') d.textContent = html; else d.innerHTML = html;
+      chatMsgs.appendChild(d); chatMsgs.scrollTop = chatMsgs.scrollHeight;
     }
-
     function botReply(input) {
       const low = input.toLowerCase();
-      for (const [key, terms] of Object.entries(KB)) {
-        if (terms.some(t => low.includes(t))) return ANSWERS[key];
-      }
+      for (const [key, terms] of Object.entries(KB)) { if (terms.some(t => low.includes(t))) return ANSWERS[key]; }
       return ANSWERS.default;
     }
-
     function sendMsg() {
-      const val = chatInput.value.trim();
-      if (!val) return;
-      addMsg(val, 'user');
-      chatInput.value = '';
+      const val = chatInput.value.trim(); if (!val) return;
+      addMsg(val, 'user'); chatInput.value = '';
       if (quickBtns) quickBtns.style.display = 'none';
-      const typing = document.createElement('div');
-      typing.className = 'typing';
-      typing.id = 'typing';
+      const typing = document.createElement('div'); typing.className = 'typing'; typing.id = 'typing';
       typing.innerHTML = '<span></span><span></span><span></span>';
-      chatMsgs.appendChild(typing);
-      chatMsgs.scrollTop = chatMsgs.scrollHeight;
-      setTimeout(() => {
-        const t = document.getElementById('typing');
-        if (t) t.remove();
-        addMsg(botReply(val), 'bot');
-      }, 650);
+      chatMsgs.appendChild(typing); chatMsgs.scrollTop = chatMsgs.scrollHeight;
+      setTimeout(() => { const t = document.getElementById('typing'); if (t) t.remove(); addMsg(botReply(val), 'bot'); }, 600);
     }
-
     if (chatBtn) {
       chatBtn.addEventListener('click', () => chatWin.classList.toggle('open'));
-      chatClose.addEventListener('click', () => chatWin.classList.remove('open'));
+      document.getElementById('chatClose').addEventListener('click', () => chatWin.classList.remove('open'));
       chatInput.addEventListener('keydown', e => { if (e.key === 'Enter') sendMsg(); });
       document.getElementById('chatSend').addEventListener('click', sendMsg);
-      document.querySelectorAll('.quick-btn').forEach(b => {
-        b.addEventListener('click', () => {
-          chatInput.value = b.textContent;
-          sendMsg();
-        });
-      });
+      document.querySelectorAll('.quick-btn').forEach(b => b.addEventListener('click', () => { chatInput.value = b.textContent; sendMsg(); }));
     }
   </script>
 </body>

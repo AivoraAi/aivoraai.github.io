@@ -12,457 +12,312 @@
   <meta property="og:title" content="About Aivora AI — Unbiased AI Tool Reviews & Testing Lab">
   <meta property="og:description" content="Independent, repeatable benchmarks on AI writing tools, LLMs, voice generators, and autonomous agents.">
   <meta property="og:url" content="https://aivoraai.github.io/about.html">
-  <meta property="og:image" content="https://aivoraai.github.io/assets/images/best-ai-writing-tools-banner.webp">
+  <meta property="og:image" content="https://aivoraai.github.io/assets/images/aivora-hero-lab.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     :root{
-      --bg:#020c1b;
-      --bg2:#041828;
-      --card:rgba(14,165,233,0.06);
-      --border:rgba(14,165,233,0.2);
-      --border-strong:rgba(14,165,233,0.45);
-      --primary:#0ea5e9;
+      --bg:#05070b;
+      --bg2:#0a0f18;
+      --card:rgba(14,22,36,0.72);
+      --border:rgba(148,163,184,0.16);
+      --border-cyan:rgba(56,189,248,0.42);
+      --primary:#38bdf8;
       --secondary:#22c55e;
-      --accent:#06b6d4;
-      --text:#e2f0ff;
-      --muted:#8bbad0;
+      --text:#f8fafc;
+      --muted:#94a3b8;
       --font:'Space Grotesk',sans-serif;
       --font-body:'Inter',sans-serif;
     }
     html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-    body{
-      background:var(--bg);color:var(--text);font-family:var(--font);
-      overflow-x:hidden;min-height:100vh;line-height:1.5;
-    }
+    body{background:var(--bg);color:var(--text);font-family:var(--font);overflow-x:hidden;min-height:100vh;line-height:1.5}
     body.nav-open{overflow:hidden}
-    p,span,li,input,textarea,select{font-family:var(--font-body)}
+    p,span,li,input,button{font-family:var(--font-body)}
     img{max-width:100%;height:auto;display:block}
     a{color:inherit}
 
-    body::before{
-      content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+    #starfield{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+    .space-glow{
+      position:fixed;inset:0;z-index:0;pointer-events:none;
       background:
-        radial-gradient(ellipse 80% 55% at 15% 8%,rgba(14,165,233,0.14) 0%,transparent 60%),
-        radial-gradient(ellipse 65% 50% at 85% 82%,rgba(34,197,94,0.09) 0%,transparent 60%),
-        radial-gradient(ellipse 60% 45% at 50% 45%,rgba(6,182,212,0.06) 0%,transparent 70%);
-    }
-    body::after{
-      content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
-      background-image:
-        linear-gradient(rgba(14,165,233,0.04) 1px,transparent 1px),
-        linear-gradient(90deg,rgba(14,165,233,0.04) 1px,transparent 1px);
-      background-size:56px 56px;
+        radial-gradient(ellipse 70% 45% at 50% 0%,rgba(14,165,233,0.14) 0%,transparent 65%),
+        radial-gradient(ellipse 45% 40% at 85% 65%,rgba(56,189,248,0.07) 0%,transparent 70%),
+        radial-gradient(ellipse 45% 35% at 15% 40%,rgba(34,197,94,0.06) 0%,transparent 70%);
     }
 
     /* NAV */
     .navbar{
-      position:fixed;top:0;left:0;right:0;z-index:1000;
-      padding:0.95rem 1.25rem;transition:background 0.25s,border-color 0.25s,padding 0.25s;
-      background:rgba(2,12,27,0.72);backdrop-filter:blur(14px);
+      position:fixed;top:0;left:0;right:0;z-index:1000;padding:1rem 1.5rem;
+      transition:padding 0.3s ease,background 0.3s ease,border-color 0.3s ease;
+      background:linear-gradient(180deg,rgba(5,7,11,0.88) 0%,rgba(5,7,11,0) 100%);
       border-bottom:1px solid transparent;
     }
-    .navbar.scrolled{
-      background:rgba(2,12,27,0.95);border-bottom-color:var(--border);padding:0.7rem 1.25rem;
-    }
-    .nav-container{
-      max-width:1200px;margin:0 auto;width:100%;
-      display:flex;align-items:center;justify-content:space-between;gap:1rem;
-    }
-    .logo{display:inline-flex;align-items:center;gap:0.55rem;text-decoration:none;flex-shrink:0}
-    .logo img{width:36px;height:36px;border-radius:8px;filter:drop-shadow(0 0 8px rgba(14,165,233,0.45))}
-    .logo-text{
-      font-family:var(--font);font-size:1.25rem;font-weight:700;
-      background:linear-gradient(135deg,#0ea5e9,#22c55e);
-      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-    }
-    .nav-links{display:flex;align-items:center;gap:1.8rem;list-style:none}
-    .nav-links a{
-      color:var(--text);text-decoration:none;font-weight:500;font-size:0.95rem;
-      transition:color 0.25s;position:relative;font-family:var(--font);
-    }
-    .nav-links a:not(.nav-cta)::after{
-      content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;
-      background:var(--primary);transition:width 0.25s;
-    }
-    .nav-links a:not(.nav-cta):hover,
-    .nav-links a:not(.nav-cta).active{color:var(--primary)}
-    .nav-links a:not(.nav-cta):hover::after,
-    .nav-links a:not(.nav-cta).active::after{width:100%}
-    .nav-cta{
-      background:linear-gradient(135deg,#0ea5e9,#22c55e);
-      color:#020c1b !important;padding:0.55rem 1.2rem;border-radius:999px;
-      font-weight:700;font-size:0.9rem;white-space:nowrap;
-    }
-    .nav-cta:hover{box-shadow:0 0 22px rgba(14,165,233,0.5);transform:translateY(-1px)}
+    .navbar.scrolled{background:rgba(5,7,11,0.92);backdrop-filter:blur(18px);border-bottom-color:var(--border);padding:0.7rem 1.5rem}
+    .nav-container{max-width:1280px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+    .logo{display:inline-flex;align-items:center;gap:0.6rem;text-decoration:none;flex-shrink:0}
+    .logo img{width:38px;height:38px;border-radius:10px;border:1px solid rgba(56,189,248,0.35);box-shadow:0 0 16px rgba(56,189,248,0.25);transition:transform 0.3s ease}
+    .navbar.scrolled .logo img{transform:scale(0.95) rotate(-6deg)}
+    .logo-text{font-family:var(--font);font-size:1.15rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#fff;max-width:180px;overflow:hidden;white-space:nowrap;transition:max-width 0.35s ease,opacity 0.25s ease}
+    .navbar.scrolled .logo-text{max-width:0;opacity:0}
 
-    .hamburger{
-      display:none;flex-direction:column;justify-content:center;gap:5px;
-      cursor:pointer;background:rgba(14,165,233,0.08);
-      border:1px solid var(--border);border-radius:10px;
-      width:42px;height:42px;padding:9px;z-index:1002;
-    }
-    .hamburger span{width:100%;height:2px;background:var(--text);transition:transform 0.25s,opacity 0.25s;display:block;border-radius:2px}
+    .nav-links{display:flex;align-items:center;gap:1.5rem;list-style:none}
+    .nav-links a{color:var(--muted);text-decoration:none;font-weight:500;font-size:0.9rem;transition:color 0.2s;font-family:var(--font)}
+    .nav-links a:hover,.nav-links a.active{color:#fff}
+
+    .nav-actions{display:flex;align-items:center;gap:0.65rem}
+    .pill-btn{display:inline-flex;align-items:center;gap:0.45rem;padding:0.52rem 1.05rem;border-radius:999px;font-size:0.84rem;font-weight:700;text-decoration:none;font-family:var(--font);white-space:nowrap;transition:transform 0.2s,box-shadow 0.2s,background 0.2s,border-color 0.2s}
+    .pill-dark{background:rgba(15,23,42,0.85);border:1px solid var(--border);color:#fff}
+    .pill-dark:hover{border-color:var(--primary);transform:translateY(-1px)}
+    .pill-light{background:#f8fafc;color:#05070b;border:1px solid #fff}
+    .pill-light:hover{background:var(--primary);border-color:var(--primary);transform:translateY(-1px)}
+    .pill-cyan{background:linear-gradient(135deg,#38bdf8,#22c55e);color:#05070b;border:none}
+    .pill-cyan:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(56,189,248,0.38)}
+
+    .hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;cursor:pointer;background:rgba(15,23,42,0.85);border:1px solid var(--border);border-radius:999px;width:40px;height:40px;padding:10px;z-index:1002}
+    .hamburger span{width:100%;height:2px;background:#fff;transition:transform 0.25s,opacity 0.25s;display:block;border-radius:2px}
     .hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
     .hamburger.active span:nth-child(2){opacity:0}
     .hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-    .nav-backdrop{
-      display:none;position:fixed;inset:0;background:rgba(2,12,27,0.72);
-      backdrop-filter:blur(4px);z-index:998;
-    }
+
+    .nav-backdrop{display:none;position:fixed;inset:0;background:rgba(5,7,11,0.78);backdrop-filter:blur(6px);z-index:998}
     .nav-backdrop.open{display:block}
+    .mobile-drawer{position:fixed;top:0;right:0;bottom:0;width:min(310px,84vw);height:100dvh;background:#090d16;border-left:1px solid var(--border);padding:5.5rem 2rem 2.5rem;z-index:1001;display:flex;flex-direction:column;justify-content:space-between;transform:translateX(100%);visibility:hidden;pointer-events:none;transition:transform 0.3s cubic-bezier(.4,0,.2,1),visibility 0.3s}
+    .mobile-drawer.open{transform:translateX(0);visibility:visible;pointer-events:auto}
+    .mobile-drawer ul{list-style:none;display:flex;flex-direction:column;gap:1.25rem}
+    .mobile-drawer a{text-decoration:none;font-size:1.2rem;font-weight:700;color:#e2e8f0;font-family:var(--font)}
+    .mobile-drawer a.active{color:var(--primary)}
 
-    @media(max-width:768px){
-      .hamburger{display:flex}
-      .nav-links{
-        position:fixed;top:0;right:0;bottom:0;
-        width:min(300px,84vw);height:100dvh;background:#041828;
-        flex-direction:column;justify-content:center;align-items:flex-start;gap:1.5rem;
-        padding:5rem 2rem 2.5rem;border-left:1px solid var(--border);
-        transform:translateX(100%);visibility:hidden;pointer-events:none;
-        transition:transform 0.3s cubic-bezier(.4,0,.2,1),visibility 0.3s;
-        z-index:1001;box-shadow:-20px 0 50px rgba(0,0,0,0.65);
-      }
-      .nav-links.open{transform:translateX(0);visibility:visible;pointer-events:auto}
-      .nav-links li{width:100%}
-      .nav-links a{font-size:1.15rem;display:block;padding:0.4rem 0}
-      .nav-cta{text-align:center;margin-top:0.5rem;padding:0.75rem 1.25rem}
-    }
+    @media(max-width:860px){.nav-links,.nav-actions .hide-sm{display:none}.hamburger{display:flex}}
+    @media(max-width:480px){.navbar{padding:0.8rem 1rem}.pill-btn{padding:0.46rem 0.85rem;font-size:0.78rem}}
 
-    /* SECTIONS */
     main{position:relative;z-index:1}
     section{position:relative;z-index:1;padding:4rem 0}
-    .container{max-width:1200px;margin:0 auto;padding:0 1.25rem}
+    .container{max-width:1180px;margin:0 auto;padding:0 1.25rem}
+    .eyebrow{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.75rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);margin-bottom:0.85rem}
+    .eyebrow-dot{width:7px;height:7px;border-radius:50%;background:var(--primary);box-shadow:0 0 10px var(--primary)}
+    .display-title{font-family:var(--font);font-weight:800;text-transform:uppercase;line-height:0.98;letter-spacing:-0.025em;color:#fff}
+    .accent-cyan{color:var(--primary)}
+
+    .reveal{opacity:0;transform:translateY(26px);transition:opacity 0.7s cubic-bezier(.16,1,.3,1),transform 0.7s cubic-bezier(.16,1,.3,1)}
+    .reveal.in{opacity:1;transform:translateY(0)}
 
     /* HERO */
     .hero{padding:7.25rem 0 2.75rem;text-align:center}
-    .hero-badge{
-      display:inline-flex;align-items:center;gap:0.5rem;
-      background:rgba(14,165,233,0.12);border:1px solid var(--border);
-      padding:0.42rem 1rem;border-radius:999px;font-size:0.84rem;
-      color:var(--primary);font-weight:600;margin-bottom:1.25rem;
-    }
-    .hero h1{
-      font-size:clamp(2.1rem,5vw,3.9rem);font-weight:800;line-height:1.15;
-      margin-bottom:1.15rem;letter-spacing:-0.02em;
-    }
-    .gradient-text{
-      background:linear-gradient(135deg,#0ea5e9 0%,#06b6d4 45%,#22c55e 100%);
-      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-    }
-    .hero-sub{
-      font-size:clamp(0.98rem,2vw,1.18rem);color:var(--muted);
-      max-width:700px;margin:0 auto 2rem;line-height:1.65;
-    }
-
-    /* BUTTONS */
-    .btn-primary{
-      background:linear-gradient(135deg,#0ea5e9,#22c55e);color:#020c1b;
-      padding:0.82rem 1.8rem;border-radius:999px;font-weight:700;font-size:0.96rem;
-      text-decoration:none;border:none;cursor:pointer;
-      transition:transform 0.25s,box-shadow 0.25s;
-      display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;
-      font-family:var(--font);
-    }
-    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(14,165,233,0.38)}
-    .btn-outline{
-      border:1px solid var(--border-strong);color:var(--text);
-      padding:0.82rem 1.7rem;border-radius:999px;font-weight:600;font-size:0.96rem;
-      text-decoration:none;cursor:pointer;background:rgba(4,24,40,0.65);
-      transition:border-color 0.25s,color 0.25s,transform 0.25s;
-      display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;
-      font-family:var(--font);
-    }
-    .btn-outline:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-2px)}
+    .hero-pill{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(15,23,42,0.85);border:1px solid var(--border);padding:0.4rem 0.95rem;border-radius:999px;font-size:0.74rem;letter-spacing:0.12em;text-transform:uppercase;color:#cbd5e1;font-weight:700;margin-bottom:1.25rem;animation:fadeUp 0.6s ease both}
+    .hero h1{font-size:clamp(2.2rem,6.2vw,4.6rem);max-width:920px;margin:0 auto 1.15rem;animation:fadeUp 0.7s ease both}
+    .hero-sub{font-size:clamp(0.98rem,1.9vw,1.16rem);color:var(--muted);max-width:680px;margin:0 auto 2rem;line-height:1.65;animation:fadeUp 0.8s ease both}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 
     /* MISSION */
-    .mission-grid{display:grid;grid-template-columns:1.15fr 0.95fr;gap:2.5rem;align-items:center}
+    .mission-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:2.5rem;align-items:center}
     @media(max-width:880px){.mission-grid{grid-template-columns:1fr;gap:2rem}}
-    .section-label{
-      font-size:0.78rem;font-weight:700;text-transform:uppercase;
-      letter-spacing:2px;color:var(--primary);margin-bottom:0.45rem;display:inline-block;
-    }
-    .mission-text h2{font-size:clamp(1.6rem,3.4vw,2.2rem);font-weight:800;margin-bottom:1rem;line-height:1.25}
+    .mission-text h2{font-size:clamp(1.8rem,4vw,2.75rem);margin-bottom:1rem}
     .mission-text p{color:var(--muted);font-size:0.98rem;line-height:1.72;margin-bottom:1rem}
 
-    .glowing-graphic-wrap{
-      background:rgba(4,24,40,0.9);border:1.5px solid rgba(14,165,233,0.35);
-      border-radius:22px;padding:1.6rem;position:relative;
-      box-shadow:0 12px 35px rgba(14,165,233,0.16);overflow:hidden;
-    }
+    .glowing-graphic-wrap{background:var(--card);border:1px solid var(--border-cyan);border-radius:22px;padding:1.5rem;box-shadow:0 18px 50px rgba(14,165,233,0.14)}
     .radar-center{display:flex;flex-direction:column;gap:0.95rem}
-    .lab-node{
-      display:flex;align-items:center;gap:0.95rem;flex-wrap:wrap;
-      background:rgba(14,165,233,0.06);border:1px solid rgba(14,165,233,0.22);
-      border-radius:14px;padding:0.9rem 1rem;transition:all 0.25s;
-    }
-    .lab-node:hover{background:rgba(14,165,233,0.12);border-color:var(--border-strong);transform:translateX(4px)}
-    .lab-node-icon{
-      font-size:1.5rem;width:44px;height:44px;border-radius:12px;flex-shrink:0;
-      background:linear-gradient(135deg,rgba(14,165,233,0.22),rgba(34,197,94,0.15));
-      display:flex;align-items:center;justify-content:center;
-    }
+    .lab-node{display:flex;align-items:center;gap:0.95rem;flex-wrap:wrap;background:rgba(15,23,42,0.75);border:1px solid var(--border);border-radius:14px;padding:0.95rem 1rem;transition:all 0.25s}
+    .lab-node:hover{border-color:var(--primary);transform:translateX(4px)}
+    .lab-node-icon{width:44px;height:44px;border-radius:12px;flex-shrink:0;background:linear-gradient(135deg,rgba(56,189,248,0.22),rgba(34,197,94,0.12));border:1px solid var(--border-cyan);display:flex;align-items:center;justify-content:center;color:var(--primary)}
+    .lab-node-icon svg{width:20px;height:20px}
     .lab-node-info{flex:1;min-width:170px}
-    .lab-node-info h3{font-size:0.96rem;font-weight:700;color:var(--text)}
+    .lab-node-info h3{font-size:0.96rem;font-weight:700;color:#fff}
     .lab-node-info p{font-size:0.82rem;color:var(--muted)}
-    .lab-node-status{
-      font-size:0.72rem;font-weight:700;color:var(--secondary);
-      padding:0.22rem 0.6rem;background:rgba(34,197,94,0.1);
-      border-radius:999px;border:1px solid rgba(34,197,94,0.3);white-space:nowrap;
-    }
-
-    /* SECTION TITLE */
-    .section-title{text-align:center;margin-bottom:2.75rem}
-    .section-title h2{font-size:clamp(1.65rem,3.8vw,2.55rem);font-weight:800;line-height:1.2}
-    .section-title p{color:var(--muted);margin-top:0.65rem;font-size:0.98rem;max-width:600px;margin-left:auto;margin-right:auto}
+    .lab-node-status{font-size:0.7rem;font-weight:700;color:var(--secondary);padding:0.22rem 0.65rem;background:rgba(34,197,94,0.1);border-radius:999px;border:1px solid rgba(34,197,94,0.3);letter-spacing:0.08em;white-space:nowrap}
 
     /* VALUES */
-    .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.35rem}
+    .section-title{text-align:center;margin-bottom:2.75rem}
+    .section-title h2{font-size:clamp(1.85rem,4.2vw,3rem)}
+    .section-title p{color:var(--muted);margin-top:0.65rem;font-size:0.98rem;max-width:600px;margin-left:auto;margin-right:auto}
+    .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
     @media(max-width:992px){.grid-4{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:560px){.grid-4{grid-template-columns:1fr}}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:1.5rem;transition:transform 0.25s,border-color 0.25s}
+    .card:hover{transform:translateY(-4px);border-color:var(--primary)}
+    .card-icon{width:46px;height:46px;border-radius:12px;background:rgba(56,189,248,0.12);border:1px solid var(--border-cyan);display:flex;align-items:center;justify-content:center;color:var(--primary);margin-bottom:0.95rem}
+    .card-icon svg{width:22px;height:22px}
+    .card h3{font-size:1.08rem;font-weight:800;text-transform:uppercase;margin-bottom:0.45rem;color:#fff}
+    .card p{font-size:0.88rem;color:var(--muted);line-height:1.6}
 
-    .card{
-      background:var(--card);border:1px solid var(--border);border-radius:16px;
-      padding:1.5rem;transition:transform 0.25s,border-color 0.25s,box-shadow 0.25s;
-    }
-    .card:hover{transform:translateY(-4px);border-color:var(--border-strong);box-shadow:0 14px 34px rgba(14,165,233,0.14)}
-    .card-icon{font-size:1.95rem;margin-bottom:0.85rem;display:inline-block}
-    .card h3{font-size:1.1rem;font-weight:700;margin-bottom:0.45rem;color:var(--text)}
-    .card p{font-size:0.89rem;color:var(--muted);line-height:1.6}
-
-    /* FOUNDER SPOTLIGHT */
-    .founder-card{
-      background:linear-gradient(135deg,rgba(14,165,233,0.09),rgba(34,197,94,0.05));
-      border:1px solid var(--border-strong);border-radius:20px;
-      padding:1.85rem;margin-bottom:1.85rem;
-      display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;
-    }
+    /* TEAM */
+    .founder-card{background:linear-gradient(135deg,rgba(14,165,233,0.12),rgba(15,23,42,0.85));border:1px solid var(--border-cyan);border-radius:20px;padding:1.85rem;margin-bottom:1.75rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
     .founder-left{display:flex;align-items:center;gap:1.25rem;flex:1;min-width:260px}
-    @media(max-width:540px){
-      .founder-left{flex-direction:column;align-items:flex-start}
-    }
-    .founder-avatar{
-      width:74px;height:74px;border-radius:50%;flex-shrink:0;
-      background:linear-gradient(135deg,rgba(14,165,233,0.28),rgba(34,197,94,0.2));
-      border:2px solid var(--primary);display:flex;align-items:center;justify-content:center;
-      font-size:2rem;
-    }
+    @media(max-width:540px){.founder-left{flex-direction:column;align-items:flex-start}}
+    .founder-avatar{width:74px;height:74px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,rgba(56,189,248,0.28),rgba(34,197,94,0.2));border:2px solid var(--primary);display:flex;align-items:center;justify-content:center;font-family:var(--font);font-weight:800;font-size:1.45rem;color:#fff}
     .founder-info h3{font-size:1.25rem;font-weight:800;margin-bottom:0.2rem}
-    .founder-role{font-size:0.82rem;font-weight:700;color:var(--secondary);text-transform:uppercase;letter-spacing:1px;margin-bottom:0.45rem}
+    .founder-role{font-size:0.8rem;font-weight:700;color:var(--secondary);text-transform:uppercase;letter-spacing:1px;margin-bottom:0.45rem}
     .founder-info p{font-size:0.9rem;color:var(--muted);line-height:1.6;max-width:640px}
 
-    /* TEAM GRID */
-    .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+    .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
     @media(max-width:860px){.team-grid{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:580px){.team-grid{grid-template-columns:1fr}}
-    .team-card{
-      background:var(--card);border:1px solid var(--border);border-radius:18px;
-      padding:1.85rem 1.45rem;text-align:center;transition:all 0.25s;
-    }
-    .team-card:hover{transform:translateY(-4px);border-color:var(--border-strong);box-shadow:0 14px 34px rgba(14,165,233,0.14)}
-    .avatar-circle{
-      width:84px;height:84px;margin:0 auto 1.1rem;border-radius:50%;
-      background:linear-gradient(135deg,rgba(14,165,233,0.25),rgba(34,197,94,0.2));
-      border:2px solid var(--primary);display:flex;align-items:center;justify-content:center;
-      font-size:2.1rem;
-    }
-    .team-card h3{font-size:1.18rem;font-weight:700;margin-bottom:0.25rem}
-    .team-role{color:var(--primary);font-size:0.82rem;font-weight:600;margin-bottom:0.75rem;text-transform:uppercase;letter-spacing:1px}
+    .team-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:1.75rem 1.4rem;text-align:center;transition:transform 0.25s,border-color 0.25s}
+    .team-card:hover{transform:translateY(-4px);border-color:var(--primary)}
+    .avatar-circle{width:78px;height:78px;margin:0 auto 1rem;border-radius:50%;background:linear-gradient(135deg,rgba(56,189,248,0.24),rgba(34,197,94,0.16));border:2px solid var(--primary);display:flex;align-items:center;justify-content:center;font-family:var(--font);font-size:1.35rem;font-weight:800;color:#fff}
+    .team-card h3{font-size:1.15rem;font-weight:700;margin-bottom:0.25rem}
+    .team-role{color:var(--primary);font-size:0.78rem;font-weight:700;margin-bottom:0.7rem;text-transform:uppercase;letter-spacing:1px}
     .team-bio{color:var(--muted);font-size:0.88rem;line-height:1.6}
 
-    /* STATS BAR */
-    .stats-row{
-      display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;
-      padding:1.8rem 1.5rem;background:var(--card);border:1px solid var(--border);border-radius:18px;
-    }
-    @media(max-width:768px){.stats-row{grid-template-columns:repeat(2,1fr)}}
-    .stat-item{text-align:center}
-    .stat-num{
-      font-family:var(--font);font-size:clamp(1.75rem,3.5vw,2.2rem);font-weight:800;
-      background:linear-gradient(135deg,#0ea5e9,#22c55e);
-      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-    }
-    .stat-label{font-size:0.85rem;color:var(--muted);margin-top:0.2rem}
+    /* STATS & CTA */
+    .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;padding:2rem 1.5rem;background:var(--card);border:1px solid var(--border);border-radius:20px}
+    @media(max-width:768px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+    .kpi-item{text-align:center}
+    .kpi-num{font-family:var(--font);font-size:clamp(1.85rem,4vw,2.6rem);font-weight:800;color:#fff}
+    .kpi-lbl{font-size:0.84rem;color:var(--muted);margin-top:0.25rem}
 
-    /* CTA CARD */
-    .cta-card{
-      background:linear-gradient(135deg,rgba(14,165,233,0.1),rgba(34,197,94,0.06));
-      border:1px solid rgba(14,165,233,0.35);border-radius:22px;padding:3.25rem 1.5rem;
-      text-align:center;max-width:850px;margin:0 auto;
-    }
-    .cta-card h2{font-size:clamp(1.65rem,3.8vw,2.4rem);font-weight:800;margin-bottom:0.85rem}
+    .cta-card{background:linear-gradient(135deg,rgba(56,189,248,0.12),rgba(14,22,36,0.9));border:1px solid var(--border-cyan);border-radius:24px;padding:3.25rem 1.5rem;text-align:center;max-width:860px;margin:0 auto}
+    .cta-card h2{font-size:clamp(1.8rem,4.2vw,2.8rem);margin-bottom:0.85rem}
     .cta-card p{color:var(--muted);font-size:1rem;max-width:560px;margin:0 auto 1.75rem}
     .cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
-    @media(max-width:500px){
-      .cta-btns a{width:100%}
-    }
+    @media(max-width:500px){.cta-btns a{width:100%;justify-content:center}}
 
-    /* FOOTER */
-    .footer{border-top:1px solid var(--border);padding:3.25rem 0 4.5rem;margin-top:3.5rem;position:relative;z-index:1}
-    .footer-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2rem}
-    @media(max-width:860px){.footer-grid{grid-template-columns:1fr 1fr}}
-    @media(max-width:500px){.footer-grid{grid-template-columns:1fr;gap:1.5rem}}
-    .footer-brand p{color:var(--muted);font-size:0.9rem;margin-top:0.7rem;line-height:1.6;max-width:340px}
-    .footer h4{font-size:0.92rem;font-weight:700;margin-bottom:0.9rem;color:var(--text)}
-    .footer ul{list-style:none}
-    .footer ul li{margin-bottom:0.55rem}
-    .footer ul li a{color:var(--muted);text-decoration:none;font-size:0.88rem;transition:color 0.2s}
-    .footer ul li a:hover{color:var(--primary)}
-    .footer-bottom{
-      border-top:1px solid var(--border);padding-top:1.35rem;
-      display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;
-    }
-    .footer-bottom p{color:var(--muted);font-size:0.84rem}
-
-    /* CHATBOT (OPAQUE) */
-    .chat-btn{
-      position:fixed;bottom:1.25rem;right:1.25rem;z-index:9999;
-      width:52px;height:52px;border-radius:50%;
-      background:linear-gradient(135deg,#0ea5e9,#22c55e);border:none;cursor:pointer;
-      display:flex;align-items:center;justify-content:center;font-size:1.4rem;
-      box-shadow:0 6px 24px rgba(14,165,233,0.45);transition:transform 0.25s;
-    }
+    /* CHATBOT */
+    .chat-btn{position:fixed;bottom:1.15rem;right:1.15rem;z-index:9999;width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#38bdf8,#22c55e);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#05070b;box-shadow:0 6px 24px rgba(56,189,248,0.45);transition:transform 0.25s}
     .chat-btn:hover{transform:scale(1.08)}
-    .chat-window{
-      position:fixed;bottom:5.25rem;right:1.25rem;z-index:9998;
-      width:340px;max-width:calc(100vw - 1.5rem);
-      background:#041828;border:1px solid rgba(14,165,233,0.38);
-      border-radius:18px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.75);
-      transform:translateY(16px) scale(0.96);opacity:0;visibility:hidden;pointer-events:none;
-      transition:transform 0.25s,opacity 0.25s,visibility 0.25s;
-    }
+    .chat-btn svg{width:22px;height:22px}
+    .chat-window{position:fixed;bottom:4.9rem;right:1.15rem;z-index:9998;width:340px;max-width:calc(100vw - 2rem);background:#090f1c;border:1px solid rgba(56,189,248,0.4);border-radius:18px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.8);transform:translateY(16px) scale(0.96);opacity:0;visibility:hidden;pointer-events:none;transition:transform 0.25s,opacity 0.25s,visibility 0.25s}
     .chat-window.open{transform:translateY(0) scale(1);opacity:1;visibility:visible;pointer-events:auto}
-    @media(max-width:480px){
-      .chat-btn{bottom:1rem;right:1rem;width:48px;height:48px}
-      .chat-window{right:0.75rem;bottom:4.5rem;width:calc(100vw - 1.5rem)}
-    }
-    .chat-header{padding:0.9rem 1.1rem;background:#072238;border-bottom:1px solid rgba(14,165,233,0.22);display:flex;align-items:center;gap:0.7rem}
-    .chat-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#0ea5e9,#22c55e);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
-    .chat-header-info h4{font-size:0.92rem;font-weight:700;color:var(--text)}
-    .chat-status{font-size:0.74rem;color:#22c55e;display:flex;align-items:center;gap:0.3rem}
-    .chat-status::before{content:'';width:6px;height:6px;border-radius:50%;background:#22c55e;display:inline-block}
+    .chat-header{padding:0.9rem 1.1rem;background:#0f172a;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:0.7rem}
+    .chat-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#38bdf8,#22c55e);display:flex;align-items:center;justify-content:center;color:#05070b;flex-shrink:0}
+    .chat-avatar svg{width:18px;height:18px}
+    .chat-header h4{font-size:0.92rem;font-weight:700;color:#fff}
+    .chat-status{font-size:0.74rem;color:#22c55e}
     .chat-close{margin-left:auto;background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.15rem;padding:0.25rem}
-    .chat-messages{height:250px;max-height:42vh;overflow-y:auto;padding:0.9rem;display:flex;flex-direction:column;gap:0.7rem;background:#041828}
+    .chat-messages{height:240px;max-height:40vh;overflow-y:auto;padding:0.9rem;display:flex;flex-direction:column;gap:0.65rem;background:#090f1c}
     .msg{max-width:86%;padding:0.62rem 0.88rem;border-radius:14px;font-size:0.86rem;line-height:1.48}
-    .msg.bot{background:#09253d;border:1px solid rgba(14,165,233,0.2);color:var(--text);align-self:flex-start;border-bottom-left-radius:4px}
-    .msg.user{background:linear-gradient(135deg,rgba(14,165,233,0.3),rgba(34,197,94,0.22));color:var(--text);align-self:flex-end;border-bottom-right-radius:4px}
-    .typing{display:flex;gap:4px;align-items:center;padding:0.62rem 0.88rem;background:#09253d;border:1px solid rgba(14,165,233,0.2);border-radius:14px;align-self:flex-start}
-    .typing span{width:6px;height:6px;border-radius:50%;background:var(--primary);animation:typingDot 1.2s infinite}
+    .msg.bot{background:#111c30;border:1px solid var(--border);color:var(--text);align-self:flex-start;border-bottom-left-radius:4px}
+    .msg.user{background:linear-gradient(135deg,rgba(56,189,248,0.3),rgba(34,197,94,0.22));color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+    .typing{display:flex;gap:4px;align-items:center;padding:0.62rem 0.88rem;background:#111c30;border:1px solid var(--border);border-radius:14px;align-self:flex-start}
+    .typing span{width:6px;height:6px;border-radius:50%;background:var(--primary);animation:td 1.2s infinite}
     .typing span:nth-child(2){animation-delay:0.2s}
     .typing span:nth-child(3){animation-delay:0.4s}
-    @keyframes typingDot{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
-    .chat-quick{padding:0.55rem 0.9rem;display:flex;gap:0.45rem;flex-wrap:wrap;border-top:1px solid rgba(14,165,233,0.16);background:#051c30}
-    .quick-btn{background:#092740;border:1px solid rgba(14,165,233,0.28);color:var(--primary);padding:0.32rem 0.72rem;border-radius:999px;font-size:0.75rem;cursor:pointer;font-family:inherit}
-    .quick-btn:hover{background:#0d3352}
-    .chat-input-row{padding:0.7rem 0.9rem;border-top:1px solid rgba(14,165,233,0.2);display:flex;gap:0.5rem;background:#041828}
-    .chat-input-row input{flex:1;min-width:0;background:#072238;border:1px solid rgba(14,165,233,0.28);border-radius:999px;padding:0.52rem 0.95rem;color:var(--text);font-family:inherit;font-size:1rem;outline:none}
-    .chat-input-row input:focus{border-color:var(--primary)}
-    .chat-input-row input::placeholder{color:var(--muted)}
-    .chat-send{background:linear-gradient(135deg,#0ea5e9,#22c55e);border:none;border-radius:50%;width:38px;height:38px;flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#020c1b;font-size:1rem}
+    @keyframes td{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+    .chat-quick{padding:0.55rem 0.9rem;display:flex;gap:0.45rem;flex-wrap:wrap;border-top:1px solid var(--border);background:#0c1424}
+    .quick-btn{background:#121e33;border:1px solid var(--border);color:var(--primary);padding:0.32rem 0.72rem;border-radius:999px;font-size:0.75rem;cursor:pointer}
+    .chat-input-row{padding:0.7rem 0.9rem;border-top:1px solid var(--border);display:flex;gap:0.5rem;background:#090f1c}
+    .chat-input-row input{flex:1;min-width:0;background:#111c30;border:1px solid var(--border);border-radius:999px;padding:0.52rem 0.95rem;color:#fff;font-size:1rem;outline:none}
+    .chat-send{background:linear-gradient(135deg,#38bdf8,#22c55e);border:none;border-radius:50%;width:38px;height:38px;flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#05070b;font-size:1rem}
+
+    @media(prefers-reduced-motion:reduce){.reveal{opacity:1 !important;transform:none !important}*{animation:none !important;transition:none !important}}
   </style>
-<style id="aivora-footer-premium-css">
-.footer-premium { background: #020508; border-top: 1px solid rgba(167,139,250,0.2); padding: 50px 16px 32px; position: relative; overflow: hidden; color: #e2f0ff; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; width: 100%; z-index: 1; box-sizing: border-box; text-align: left; }
-.footer-premium *, .footer-premium *::before, .footer-premium *::after { box-sizing: border-box; }
-.footer-premium::before { content: ''; position: absolute; inset: 0; background: linear-gradient(45deg, rgba(6,182,212,0.08), rgba(167,139,250,0.05), rgba(244,63,94,0.05), rgba(240,180,41,0.08)); background-size: 400% 400%; animation: aivoraFooterShift 12s ease infinite; z-index: 0; pointer-events: none; }
-@keyframes aivoraFooterShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-.footer-premium > * { position: relative; z-index: 1; }
-.footer-premium .footer-grid { max-width: 1100px; margin: 0 auto 30px; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 30px; }
-.footer-premium .footer-col h4 { font-family: var(--fh, 'Space Grotesk', sans-serif); font-size: 1rem; color: #f8fafc; margin: 0 0 16px; font-weight: 700; position: relative; display: inline-block; }
-.footer-premium .footer-col h4::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 26px; height: 2px; background: linear-gradient(135deg, #06b6d4, #a78bfa); border-radius: 2px; }
-.footer-premium .footer-about p { color: #94a3b8; font-size: 0.88rem; line-height: 1.65; margin: 0 0 16px; }
-.footer-premium .footer-col ul { list-style: none; margin: 0; padding: 0; }
-.footer-premium .footer-col ul li { margin-bottom: 10px; }
-.footer-premium .footer-col ul li a { color: #94a3b8; font-size: 0.88rem; text-decoration: none; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 5px; }
-.footer-premium .footer-col ul li a:hover { color: #06b6d4; transform: translateX(3px); }
-.footer-premium .footer-socials { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
-.footer-premium .footer-socials a { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; background: rgba(6,182,212,0.06); border: 1px solid rgba(148,163,184,0.2); border-radius: 50%; color: #94a3b8; text-decoration: none; transition: all 0.3s ease; }
-.footer-premium .footer-socials a:hover { background: linear-gradient(135deg, #06b6d4, #a78bfa); color: #000; border-color: transparent; transform: translateY(-3px); box-shadow: 0 4px 12px rgba(167,139,250,0.3); }
-.footer-premium .footer-socials svg { width: 15px; height: 15px; display: block; }
-.footer-premium .footer-bottom { max-width: 1100px; margin: 0 auto; padding-top: 20px; border-top: 1px solid rgba(148,163,184,0.16); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-.footer-premium .footer-bottom p { font-size: 0.8rem; color: #64748b; margin: 0; }
-@media (max-width: 768px) {
-  .footer-premium .footer-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
-  .footer-premium .footer-bottom { flex-direction: column; text-align: center; }
-}
-@media (max-width: 680px) {
-  .footer-premium { padding-bottom: 72px; }
-  .footer-premium .footer-grid { grid-template-columns: 1fr; text-align: center; }
-  .footer-premium .footer-col h4::after { left: 50%; transform: translateX(-50%); }
-  .footer-premium .footer-socials { justify-content: center; }
-}
-</style>
+  <style id="aivora-footer-premium-css">
+    .footer-premium { background: #020508; border-top: 1px solid rgba(167,139,250,0.2); padding: 50px 16px 36px; position: relative; overflow: hidden; color: #e2f0ff; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; width: 100%; z-index: 1; box-sizing: border-box; text-align: left; }
+    .footer-premium *, .footer-premium *::before, .footer-premium *::after { box-sizing: border-box; }
+    .footer-premium::before { content: ''; position: absolute; inset: 0; background: linear-gradient(45deg, rgba(6,182,212,0.08), rgba(167,139,250,0.05), rgba(244,63,94,0.05), rgba(240,180,41,0.08)); background-size: 400% 400%; animation: aivoraFooterShift 12s ease infinite; z-index: 0; pointer-events: none; }
+    @keyframes aivoraFooterShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    .footer-premium > * { position: relative; z-index: 1; }
+    .footer-premium .footer-grid { max-width: 1100px; margin: 0 auto 30px; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 30px; }
+    .footer-premium .footer-col h4 { font-family: 'Space Grotesk', sans-serif; font-size: 1rem; color: #f8fafc; margin: 0 0 16px; font-weight: 700; position: relative; display: inline-block; }
+    .footer-premium .footer-col h4::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 26px; height: 2px; background: linear-gradient(135deg, #06b6d4, #a78bfa); border-radius: 2px; }
+    .footer-premium .footer-about p { color: #94a3b8; font-size: 0.88rem; line-height: 1.65; margin: 0 0 16px; }
+    .footer-premium .footer-col ul { list-style: none; margin: 0; padding: 0; }
+    .footer-premium .footer-col ul li { margin-bottom: 10px; }
+    .footer-premium .footer-col ul li a { color: #94a3b8; font-size: 0.88rem; text-decoration: none; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 5px; }
+    .footer-premium .footer-col ul li a:hover { color: #06b6d4; transform: translateX(3px); }
+    .footer-premium .footer-socials { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+    .footer-premium .footer-socials a { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; background: rgba(6,182,212,0.06); border: 1px solid rgba(148,163,184,0.2); border-radius: 50%; color: #94a3b8; text-decoration: none; transition: all 0.3s ease; }
+    .footer-premium .footer-socials a:hover { background: linear-gradient(135deg, #06b6d4, #a78bfa); color: #000; border-color: transparent; transform: translateY(-3px); box-shadow: 0 4px 12px rgba(167,139,250,0.3); }
+    .footer-premium .footer-socials svg { width: 15px; height: 15px; display: block; }
+    .footer-premium .footer-bottom { max-width: 1100px; margin: 0 auto; padding: 20px 64px 0 0; border-top: 1px solid rgba(148,163,184,0.16); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-premium .footer-bottom p { font-size: 0.8rem; color: #64748b; margin: 0; }
+    @media (max-width: 768px) {
+      .footer-premium .footer-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+      .footer-premium .footer-bottom { flex-direction: column; text-align: center; padding-right: 0; }
+    }
+    @media (max-width: 680px) {
+      .footer-premium { padding-bottom: 84px; }
+      .footer-premium .footer-grid { grid-template-columns: 1fr; text-align: center; }
+      .footer-premium .footer-col h4::after { left: 50%; transform: translateX(-50%); }
+      .footer-premium .footer-socials { justify-content: center; }
+    }
+  </style>
 </head>
 <body>
 
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="space-glow" aria-hidden="true"></div>
   <div class="nav-backdrop" id="navBackdrop"></div>
 
-  <!-- NAVIGATION -->
+  <!-- NAVBAR -->
   <nav class="navbar" id="navbar">
     <div class="nav-container">
       <a href="/" class="logo">
-        <img src="/images/aivora-logo.webp" alt="Aivora AI Logo" width="36" height="36">
+        <img src="/images/aivora-logo.webp" alt="Aivora AI Logo" width="38" height="38">
         <span class="logo-text">Aivora AI</span>
       </a>
-      <ul class="nav-links" id="navLinks">
+      <ul class="nav-links">
         <li><a href="/">Home</a></li>
         <li><a href="/about.html" class="active">About</a></li>
         <li><a href="/blog.html">Blog</a></li>
+        <li><a href="/sitemap.html">Sitemap</a></li>
         <li><a href="/contact.html">Contact</a></li>
-        <li><a href="/blog.html" class="nav-cta">Explore Reviews ⚡</a></li>
       </ul>
-      <button class="hamburger" id="ham" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <div class="nav-actions">
+        <a href="/blog.html" class="pill-btn pill-dark hide-sm">Explore 385+ Guides</a>
+        <a href="/contact.html" class="pill-btn pill-light">Request Review</a>
+        <button class="hamburger" id="ham" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </nav>
 
+  <!-- MOBILE DRAWER -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile menu">
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/about.html" class="active">About Us</a></li>
+      <li><a href="/blog.html">Blog (385+ Guides)</a></li>
+      <li><a href="/sitemap.html">Search Sitemap</a></li>
+      <li><a href="/contact.html">Contact</a></li>
+    </ul>
+    <a href="/blog.html" class="pill-btn pill-cyan" style="justify-content:center;padding:0.85rem;">Explore All Reviews →</a>
+  </div>
+
   <main>
-    <!-- HERO SECTION -->
+    <!-- HERO -->
     <section class="hero">
       <div class="container">
-        <div class="hero-badge">
-          <span>🛡️</span>
+        <div class="hero-pill">
+          <span class="eyebrow-dot"></span>
           <span>Independent Editorial Standards</span>
         </div>
-        <h1>
-          We Test AI Tools So You<br>
-          <span class="gradient-text">Don't Waste Budget</span>
+        <h1 class="display-title">
+          We Test AI Tools So You <span class="accent-cyan">Don't Waste Budget.</span>
         </h1>
         <p class="hero-sub">
           The AI market is crowded with cloned wrappers and paid affiliate hype. Aivora AI brings hands-on testing, repeatable benchmarks, and straightforward verdicts back to software reviews.
         </p>
-        <div>
-          <a href="#mission" class="btn-primary">Our Mission &amp; Standards ↓</a>
-        </div>
+        <a href="#mission" class="pill-btn pill-cyan" style="padding:0.78rem 1.55rem;font-size:0.92rem;">Our Mission &amp; Standards ↓</a>
       </div>
     </section>
 
-    <!-- MISSION SECTION -->
+    <!-- MISSION -->
     <section id="mission" style="padding-top:1.5rem;">
       <div class="container">
         <div class="mission-grid">
-          <div class="mission-text">
-            <span class="section-label">Why We Exist</span>
-            <h2>Fighting the Flood of Synthetic Hype</h2>
+          <div class="mission-text reveal">
+            <div class="eyebrow"><span class="eyebrow-dot"></span><span>Why We Exist</span></div>
+            <h2 class="display-title">Fighting Synthetic <span class="accent-cyan">Hype.</span></h2>
             <p>
               When generative AI exploded, search results filled up with shallow review sites that had never even tested the platforms they ranked five stars. Payout rates replaced real product testing.
             </p>
             <p>
-              At Aivora AI, we purchase or subscribe to tools directly, run standardized prompt and workflow batteries, track hidden credit limits, and document real strengths and trade-offs before you commit.
+              At Aivora AI, we subscribe to tools directly, run standardized prompt and workflow batteries, track hidden credit limits, and document real strengths and trade-offs before you commit.
             </p>
             <p>
               Every guide is written for creators, marketers, founders, and developers who need practical answers on how an AI tool performs in daily work.
             </p>
           </div>
 
-          <div class="glowing-graphic-wrap">
+          <div class="glowing-graphic-wrap reveal">
             <div class="radar-center">
               <div class="lab-node">
-                <div class="lab-node-icon" aria-hidden="true">⚡</div>
+                <div class="lab-node-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </div>
                 <div class="lab-node-info">
                   <h3>Speed &amp; Latency Checks</h3>
                   <p>Real-world response timing across common workloads</p>
@@ -471,7 +326,9 @@
               </div>
 
               <div class="lab-node">
-                <div class="lab-node-icon" aria-hidden="true">🧠</div>
+                <div class="lab-node-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6"/><path d="M10 3v5l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg>
+                </div>
                 <div class="lab-node-info">
                   <h3>Accuracy &amp; Hallucination Audits</h3>
                   <p>Structured factual, coding, and writing prompt tests</p>
@@ -480,7 +337,9 @@
               </div>
 
               <div class="lab-node">
-                <div class="lab-node-icon" aria-hidden="true">💳</div>
+                <div class="lab-node-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                </div>
                 <div class="lab-node-info">
                   <h3>True Cost-Per-Output</h3>
                   <p>Credit burn, word limits &amp; tier pricing transparency</p>
@@ -489,7 +348,9 @@
               </div>
 
               <div class="lab-node">
-                <div class="lab-node-icon" aria-hidden="true">🤖</div>
+                <div class="lab-node-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/></svg>
+                </div>
                 <div class="lab-node-info">
                   <h3>Agent &amp; Workflow Execution</h3>
                   <p>Multi-step automation and tool-calling reliability</p>
@@ -502,56 +363,63 @@
       </div>
     </section>
 
-    <!-- VALUES SECTION -->
+    <!-- VALUES -->
     <section id="values">
       <div class="container">
-        <div class="section-title">
-          <span class="section-label">Core Principles</span>
-          <h2>Our Editorial Values</h2>
+        <div class="section-title reveal">
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span>Core Principles</span></div>
+          <h2 class="display-title">Our Editorial <span class="accent-cyan">Values.</span></h2>
           <p>Four standards that govern every review, comparison, and guide published on Aivora AI.</p>
         </div>
 
         <div class="grid-4">
-          <div class="card">
-            <div class="card-icon">🔍</div>
+          <div class="card reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
             <h3>100% Honest</h3>
             <p>No paid placement or bought scores. If a popular AI platform fails reliability or value tests, we say so plainly.</p>
           </div>
 
-          <div class="card">
-            <div class="card-icon">⚡</div>
-            <h3>Hands-On &amp; Thorough</h3>
+          <div class="card reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <h3>Hands-On</h3>
             <p>We test real workflows, UI friction, and edge cases instead of rewriting vendor press releases.</p>
           </div>
 
-          <div class="card">
-            <div class="card-icon">🆓</div>
-            <h3>Radically Accessible</h3>
+          <div class="card reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+            </div>
+            <h3>Accessible</h3>
             <p>We highlight genuine free tiers and open-weight alternatives so solo creators and startups can build without bloat.</p>
           </div>
 
-          <div class="card">
-            <div class="card-icon">🔄</div>
-            <h3>Continuously Updated</h3>
+          <div class="card reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            </div>
+            <h3>Up-to-Date</h3>
             <p>When major models ship new versions or pricing changes, our guides are refreshed to reflect current reality.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- TEAM SECTION -->
+    <!-- TEAM -->
     <section id="team">
       <div class="container">
-        <div class="section-title">
-          <span class="section-label">The People Behind The Benchmarks</span>
-          <h2>Meet the Editorial &amp; Research Team</h2>
+        <div class="section-title reveal">
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span>Behind The Benchmarks</span></div>
+          <h2 class="display-title">Editorial &amp; <span class="accent-cyan">Research Team.</span></h2>
           <p>Reviewers, technical writers, and builders dedicated to demystifying the modern AI stack.</p>
         </div>
 
-        <!-- FOUNDER SPOTLIGHT -->
-        <div class="founder-card">
+        <div class="founder-card reveal">
           <div class="founder-left">
-            <div class="founder-avatar" aria-hidden="true">🧑‍💻</div>
+            <div class="founder-avatar" aria-hidden="true">VL</div>
             <div class="founder-info">
               <h3>Varun Lalwani</h3>
               <div class="founder-role">Founder &amp; Lead AI Reviewer · Since 2019</div>
@@ -560,12 +428,12 @@
               </p>
             </div>
           </div>
-          <a href="/author/varun.html" class="btn-outline" style="padding:0.65rem 1.35rem;font-size:0.9rem;">View Author Profile →</a>
+          <a href="/author/varun.html" class="pill-btn pill-dark" style="padding:0.65rem 1.35rem;font-size:0.9rem;">View Author Profile →</a>
         </div>
 
         <div class="team-grid">
-          <div class="team-card">
-            <div class="avatar-circle" aria-hidden="true">👩‍🔬</div>
+          <div class="team-card reveal">
+            <div class="avatar-circle" aria-hidden="true">MC</div>
             <h3>Maya Chen</h3>
             <div class="team-role">AI Research Lead</div>
             <p class="team-bio">
@@ -573,8 +441,8 @@
             </p>
           </div>
 
-          <div class="team-card">
-            <div class="avatar-circle" aria-hidden="true">👨‍💻</div>
+          <div class="team-card reveal">
+            <div class="avatar-circle" aria-hidden="true">RV</div>
             <h3>Rohan Verma</h3>
             <div class="team-role">Systems &amp; Agent Reviewer</div>
             <p class="team-bio">
@@ -582,8 +450,8 @@
             </p>
           </div>
 
-          <div class="team-card">
-            <div class="avatar-circle" aria-hidden="true">👩‍💼</div>
+          <div class="team-card reveal">
+            <div class="avatar-circle" aria-hidden="true">SK</div>
             <h3>Sara Kim</h3>
             <div class="team-role">Content &amp; Audio Strategist</div>
             <p class="team-bio">
@@ -594,124 +462,124 @@
       </div>
     </section>
 
-    <!-- STATS BAR -->
+    <!-- STATS -->
     <section style="padding:1.5rem 0;">
       <div class="container">
-        <div class="stats-row">
-          <div class="stat-item">
-            <div class="stat-num">2019</div>
-            <div class="stat-label">Reviewing Since</div>
+        <div class="kpi-grid reveal">
+          <div class="kpi-item">
+            <div class="kpi-num">2019</div>
+            <div class="kpi-lbl">Reviewing Since</div>
           </div>
-          <div class="stat-item">
-            <div class="stat-num">380+</div>
-            <div class="stat-label">Guides &amp; Reviews</div>
+          <div class="kpi-item">
+            <div class="kpi-num">385+</div>
+            <div class="kpi-lbl">Guides &amp; Reviews</div>
           </div>
-          <div class="stat-item">
-            <div class="stat-num">75K+</div>
-            <div class="stat-label">Monthly Readers</div>
+          <div class="kpi-item">
+            <div class="kpi-num">75K+</div>
+            <div class="kpi-lbl">Monthly Readers</div>
           </div>
-          <div class="stat-item">
-            <div class="stat-num">100+</div>
-            <div class="stat-label">Tools Lab Tested</div>
+          <div class="kpi-item">
+            <div class="kpi-num">100+</div>
+            <div class="kpi-lbl">Tools Lab Tested</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CTA SECTION -->
+    <!-- CTA -->
     <section>
       <div class="container">
-        <div class="cta-card">
-          <span class="section-label">Start Exploring</span>
-          <h2>Ready to find the right AI stack?</h2>
+        <div class="cta-card reveal">
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span>Start Exploring</span></div>
+          <h2 class="display-title">Ready To Find Your <span class="accent-cyan">AI Stack?</span></h2>
           <p>Skip the marketing claims. Dive into our catalog of tested writing assistants, agentic frameworks, and voice platforms.</p>
           <div class="cta-btns">
-            <a href="/blog.html" class="btn-primary">Explore All Reviews 🔍</a>
-            <a href="/contact.html" class="btn-outline">Request a Tool Benchmark 💬</a>
+            <a href="/blog.html" class="pill-btn pill-cyan" style="padding:0.78rem 1.55rem;font-size:0.92rem;">Explore All 385+ Reviews →</a>
+            <a href="/contact.html" class="pill-btn pill-dark" style="padding:0.78rem 1.55rem;font-size:0.92rem;">Request a Tool Benchmark</a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- FOOTER -->
   <!-- PREMIUM ANIMATED FOOTER -->
-<footer class="footer-premium">
-  <div class="footer-grid">
-    <div class="footer-col footer-about">
-      <h4>Aivora AI</h4>
-      <p>Empowering freelancers with honest AI tool reviews, workflow strategies, and actionable resources to scale their businesses and increase their income in 2026.</p>
-      <div class="footer-socials">
-        <a href="https://www.facebook.com/profile.php?id=61569221487849" target="_blank" rel="noopener" aria-label="Facebook">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-        </a>
-        <a href="https://www.instagram.com/aivoraai.co/" target="_blank" rel="noopener" aria-label="Instagram">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-        </a>
-        <a href="https://www.youtube.com/@AivoraAITools" target="_blank" rel="noopener" aria-label="YouTube">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-        </a>
-        <a href="https://x.com/aivoraai_co" target="_blank" rel="noopener" aria-label="X (Twitter)">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-        </a>
-        <a href="https://www.tiktok.com/@varunaivoraai" target="_blank" rel="noopener" aria-label="TikTok">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
-        </a>
+  <footer class="footer-premium">
+    <div class="footer-grid">
+      <div class="footer-col footer-about">
+        <h4>Aivora AI</h4>
+        <p>Empowering freelancers with honest AI tool reviews, workflow strategies, and actionable resources to scale their businesses and increase their income in 2026.</p>
+        <div class="footer-socials">
+          <a href="https://www.facebook.com/profile.php?id=61569221487849" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/aivoraai.co/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@AivoraAITools" target="_blank" rel="noopener" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          </a>
+          <a href="https://x.com/aivoraai_co" target="_blank" rel="noopener" aria-label="X (Twitter)">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@varunaivoraai" target="_blank" rel="noopener" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="/index.html">Home</a></li>
+          <li><a href="/blog.html">Blog</a></li>
+          <li><a href="/product.html">AI Tools &amp; Freelance</a></li>
+          <li><a href="/about.html">About Us</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+          <li><a href="/sitemap.html">Sitemap</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Top Guides</h4>
+        <ul>
+          <li><a href="https://aivoraai.github.io/blog/ai-tools-for-selling-digital-products-2026.html">Sell Digital Products</a></li>
+          <li><a href="https://aivoraai.github.io/blog/ai-tools-for-travel-bloggers-2026.html">AI for Travel Bloggers</a></li>
+          <li><a href="https://aivoraai.github.io/blog/ai-tools-for-video-shorts-2026.html">AI Video Shorts</a></li>
+          <li><a href="https://aivoraai.github.io/blog/ai-tools-going-viral-2026.html">AI Going Viral</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="/privacy.html">Privacy Policy</a></li>
+          <li><a href="/terms.html">Terms of Service</a></li>
+          <li><a href="/disclosure.html">Affiliate Disclosure</a></li>
+          <li><a href="mailto:Aivoraai@outlook.com">Aivoraai@outlook.com</a></li>
+        </ul>
       </div>
     </div>
 
-    <div class="footer-col">
-      <h4>Quick Links</h4>
-      <ul>
-        <li><a href="/index.html">Home</a></li>
-        <li><a href="/blog.html">Blog</a></li>
-        <li><a href="/product.html">AI Tools &amp; Freelance</a></li>
-        <li><a href="/about.html">About Us</a></li>
-        <li><a href="/contact.html">Contact</a></li>
-        <li><a href="/sitemap.html">Sitemap</a></li>
-      </ul>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Aivora AI | Director: Varun Lalwani | India</p>
+      <p>Independent AI Reviews &amp; Benchmarks</p>
     </div>
+  </footer>
 
-    <div class="footer-col">
-      <h4>Top Guides</h4>
-      <ul>
-        <li><a href="https://aivoraai.github.io/blog/ai-tools-for-selling-digital-products-2026.html">Sell Digital Products</a></li>
-        <li><a href="https://aivoraai.github.io/blog/ai-tools-for-travel-bloggers-2026.html">AI for Travel Bloggers</a></li>
-        <li><a href="https://aivoraai.github.io/blog/ai-tools-for-video-shorts-2026.html">AI Video Shorts</a></li>
-        <li><a href="https://aivoraai.github.io/blog/ai-tools-going-viral-2026.html">AI Going Viral</a></li>
-      </ul>
-    </div>
-
-    <div class="footer-col">
-      <h4>Legal</h4>
-      <ul>
-        <li><a href="/privacy.html">Privacy Policy</a></li>
-        <li><a href="/terms.html">Terms of Service</a></li>
-        <li><a href="/disclosure.html">Affiliate Disclosure</a></li>
-        <li><a href="mailto:Aivoraai@outlook.com">Aivoraai@outlook.com</a></li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="footer-bottom">
-    <p>&copy; 2026 Aivora AI | Director: Varun Lalwani | India 🇮🇳</p>
-    <p>Made with 💼 for freelancers worldwide</p>
-  </div>
-</footer>
-
-  <!-- CHATBOT WIDGET -->
-  <button class="chat-btn" id="chatBtn" type="button" title="Chat with Aivora AI" aria-label="Open Aivora AI Assistant">🤖</button>
+  <!-- CHATBOT -->
+  <button class="chat-btn" id="chatBtn" type="button" title="Chat with Aivora AI" aria-label="Open Aivora AI Assistant">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  </button>
   <div class="chat-window" id="chatWin" role="dialog" aria-label="Aivora AI Assistant">
     <div class="chat-header">
-      <div class="chat-avatar" aria-hidden="true">🤖</div>
-      <div class="chat-header-info">
-        <h4>Aivora AI Assistant</h4>
-        <span class="chat-status">Online · Ask me anything</span>
+      <div class="chat-avatar" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/></svg>
       </div>
+      <div><h4>Aivora AI Assistant</h4><div class="chat-status">● Online</div></div>
       <button class="chat-close" id="chatClose" type="button" aria-label="Close chat">✕</button>
     </div>
     <div class="chat-messages" id="chatMsgs">
-      <div class="msg bot">👋 Hi! I'm Aivora AI. Ask me about our editorial standards, AI writers, voice tools, or agentic AI guides.</div>
+      <div class="msg bot">Hi! Ask me about our editorial standards, AI writers, voice tools, or agentic AI guides.</div>
     </div>
     <div class="chat-quick" id="quickBtns">
       <button class="quick-btn" type="button">Best AI writers</button>
@@ -721,45 +589,75 @@
     </div>
     <div class="chat-input-row">
       <input type="text" id="chatInput" placeholder="Ask about AI tools..." aria-label="Ask about AI tools" autocomplete="off">
-      <button class="chat-send" id="chatSend" type="button" aria-label="Send message">➤</button>
+      <button class="chat-send" id="chatSend" type="button" aria-label="Send message">→</button>
     </div>
   </div>
 
   <script>
+    (function () {
+      const canvas = document.getElementById('starfield');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0, stars = [];
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function init() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        const count = w < 640 ? 60 : 120;
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * w, y: Math.random() * h,
+          r: Math.random() * 1.4 + 0.3, a: Math.random() * 0.7 + 0.2,
+          s: Math.random() * 0.2 + 0.05, t: Math.random() * Math.PI * 2,
+          cyan: Math.random() > 0.78
+        }));
+      }
+      init();
+      window.addEventListener('resize', init);
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (const st of stars) {
+          if (!prefersReduced) { st.y -= st.s; st.t += 0.02; if (st.y < -4) { st.y = h + 4; st.x = Math.random() * w; } }
+          const alpha = st.a * (0.65 + 0.35 * Math.sin(st.t));
+          ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+          ctx.fillStyle = st.cyan ? `rgba(56,189,248,${alpha})` : `rgba(248,250,252,${alpha})`;
+          ctx.fill();
+        }
+        if (!prefersReduced) requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+
     const nav = document.getElementById('navbar');
-    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40), { passive: true });
-
     const ham = document.getElementById('ham');
-    const navLinks = document.getElementById('navLinks');
-    const navBackdrop = document.getElementById('navBackdrop');
-
-    function setNavOpen(open) {
+    const drawer = document.getElementById('mobileDrawer');
+    const backdrop = document.getElementById('navBackdrop');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 50), { passive: true });
+    function setDrawer(open) {
       ham.classList.toggle('active', open);
       ham.setAttribute('aria-expanded', String(open));
-      navLinks.classList.toggle('open', open);
-      navBackdrop.classList.toggle('open', open);
+      drawer.classList.toggle('open', open);
+      backdrop.classList.toggle('open', open);
       document.body.classList.toggle('nav-open', open);
     }
-
     if (ham) {
-      ham.addEventListener('click', () => setNavOpen(!navLinks.classList.contains('open')));
-      navBackdrop.addEventListener('click', () => setNavOpen(false));
-      navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setNavOpen(false)));
+      ham.addEventListener('click', () => setDrawer(!drawer.classList.contains('open')));
+      backdrop.addEventListener('click', () => setDrawer(false));
+      drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setDrawer(false)));
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          setNavOpen(false);
-          if (chatWin) chatWin.classList.remove('open');
-        }
+        if (e.key === 'Escape') { setDrawer(false); if (chatWin) chatWin.classList.remove('open'); }
       });
     }
 
+    const revObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revObserver.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revObserver.observe(el));
+
     const chatBtn = document.getElementById('chatBtn');
     const chatWin = document.getElementById('chatWin');
-    const chatClose = document.getElementById('chatClose');
-    const chatInput = document.getElementById('chatInput');
     const chatMsgs = document.getElementById('chatMsgs');
+    const chatInput = document.getElementById('chatInput');
     const quickBtns = document.getElementById('quickBtns');
-
     const KB = {
       writing: ['writing', 'write', 'jasper', 'claude', 'chatgpt'],
       agentic: ['agent', 'agentic', 'autonomous', 'workflow'],
@@ -768,61 +666,39 @@
       contact: ['contact', 'email', 'reach', 'support']
     };
     const ANSWERS = {
-      writing: "📝 Compare top AI writers in <a href='/blog/best-ai-writing-tools-2026.html' style='color:var(--primary)'>Best AI Writing Tools 2026</a> or <a href='/blog/claude-ai-vs-chatgpt-for-writing.html' style='color:var(--primary)'>Claude vs ChatGPT</a>!",
-      agentic: "⚙️ Read <a href='/blog/what-is-agentic-ai-and-how-does-it-work.html' style='color:var(--primary)'>What Is Agentic AI?</a> for real multi-agent workflows.",
-      voice: "🎙️ Check our <a href='/blog/murf-ai-review-2026.html' style='color:var(--primary)'>Murf AI Review 2026</a> for voice quality and pricing details.",
-      aivora: "👋 Aivora AI was founded by <a href='/author/varun.html' style='color:var(--primary)'>Varun Lalwani</a> to publish honest, hands-on AI software reviews.",
-      contact: "📧 Reach us at <a href='/contact.html' style='color:var(--primary)'>our Contact page</a> or <a href='mailto:Aivoraai@outlook.com' style='color:var(--primary)'>Aivoraai@outlook.com</a>.",
-      default: "💡 Browse our <a href='/blog.html' style='color:var(--primary)'>full blog</a> or <a href='/contact.html' style='color:var(--primary)'>request a tool review</a>!"
+      writing: "Compare top AI writers in <a href='/blog/best-ai-writing-tools-2026.html' style='color:var(--primary)'>Best AI Writing Tools 2026</a> or <a href='/blog/claude-ai-vs-chatgpt-for-writing.html' style='color:var(--primary)'>Claude vs ChatGPT</a>.",
+      agentic: "Read <a href='/blog/what-is-agentic-ai-and-how-does-it-work.html' style='color:var(--primary)'>What Is Agentic AI?</a> for real multi-agent workflows.",
+      voice: "Check our <a href='/blog/murf-ai-review-2026.html' style='color:var(--primary)'>Murf AI Review 2026</a> for voice quality and pricing details.",
+      aivora: "Aivora AI was founded by <a href='/author/varun.html' style='color:var(--primary)'>Varun Lalwani</a> to publish honest, hands-on AI software reviews.",
+      contact: "Reach us at <a href='/contact.html' style='color:var(--primary)'>our Contact page</a> or <a href='mailto:Aivoraai@outlook.com' style='color:var(--primary)'>Aivoraai@outlook.com</a>.",
+      default: "Browse our <a href='/blog.html' style='color:var(--primary)'>full blog</a> or <a href='/contact.html' style='color:var(--primary)'>request a tool review</a>."
     };
-
     function addMsg(html, role) {
       const d = document.createElement('div');
       d.className = `msg ${role}`;
-      if (role === 'user') d.textContent = html;
-      else d.innerHTML = html;
-      chatMsgs.appendChild(d);
-      chatMsgs.scrollTop = chatMsgs.scrollHeight;
+      if (role === 'user') d.textContent = html; else d.innerHTML = html;
+      chatMsgs.appendChild(d); chatMsgs.scrollTop = chatMsgs.scrollHeight;
     }
-
     function botReply(input) {
       const low = input.toLowerCase();
-      for (const [key, terms] of Object.entries(KB)) {
-        if (terms.some(t => low.includes(t))) return ANSWERS[key];
-      }
+      for (const [key, terms] of Object.entries(KB)) { if (terms.some(t => low.includes(t))) return ANSWERS[key]; }
       return ANSWERS.default;
     }
-
     function sendMsg() {
-      const val = chatInput.value.trim();
-      if (!val) return;
-      addMsg(val, 'user');
-      chatInput.value = '';
+      const val = chatInput.value.trim(); if (!val) return;
+      addMsg(val, 'user'); chatInput.value = '';
       if (quickBtns) quickBtns.style.display = 'none';
-      const typing = document.createElement('div');
-      typing.className = 'typing';
-      typing.id = 'typing';
+      const typing = document.createElement('div'); typing.className = 'typing'; typing.id = 'typing';
       typing.innerHTML = '<span></span><span></span><span></span>';
-      chatMsgs.appendChild(typing);
-      chatMsgs.scrollTop = chatMsgs.scrollHeight;
-      setTimeout(() => {
-        const t = document.getElementById('typing');
-        if (t) t.remove();
-        addMsg(botReply(val), 'bot');
-      }, 650);
+      chatMsgs.appendChild(typing); chatMsgs.scrollTop = chatMsgs.scrollHeight;
+      setTimeout(() => { const t = document.getElementById('typing'); if (t) t.remove(); addMsg(botReply(val), 'bot'); }, 600);
     }
-
     if (chatBtn) {
       chatBtn.addEventListener('click', () => chatWin.classList.toggle('open'));
-      chatClose.addEventListener('click', () => chatWin.classList.remove('open'));
+      document.getElementById('chatClose').addEventListener('click', () => chatWin.classList.remove('open'));
       chatInput.addEventListener('keydown', e => { if (e.key === 'Enter') sendMsg(); });
       document.getElementById('chatSend').addEventListener('click', sendMsg);
-      document.querySelectorAll('.quick-btn').forEach(b => {
-        b.addEventListener('click', () => {
-          chatInput.value = b.textContent;
-          sendMsg();
-        });
-      });
+      document.querySelectorAll('.quick-btn').forEach(b => b.addEventListener('click', () => { chatInput.value = b.textContent; sendMsg(); }));
     }
   </script>
 </body>
