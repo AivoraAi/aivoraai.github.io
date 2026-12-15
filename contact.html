@@ -76,16 +76,16 @@
     .hamburger.active span:nth-child(2){opacity:0}
     .hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
-    .nav-backdrop{display:none;position:fixed;inset:0;background:rgba(5,7,11,0.78);backdrop-filter:blur(6px);z-index:998}
+    .nav-backdrop{display:none;position:fixed;inset:0;background:rgba(5,7,11,0.78);backdrop-filter:blur(6px);z-index:10000}
     .nav-backdrop.open{display:block}
-    .mobile-drawer{position:fixed;top:0;right:0;bottom:0;width:min(310px,84vw);height:100dvh;background:#090d16;border-left:1px solid var(--border);padding:5.5rem 2rem 2.5rem;z-index:1001;display:flex;flex-direction:column;justify-content:space-between;transform:translateX(100%);visibility:hidden;pointer-events:none;transition:transform 0.3s cubic-bezier(.4,0,.2,1),visibility 0.3s}
+    .mobile-drawer{position:fixed;top:0;right:0;bottom:0;width:min(310px,84vw);height:100dvh;background:#090d16;border-left:1px solid var(--border);padding:5.5rem 2rem 2.5rem;z-index:10001;display:flex;flex-direction:column;justify-content:space-between;transform:translateX(100%);visibility:hidden;pointer-events:none;transition:transform 0.3s cubic-bezier(.4,0,.2,1),visibility 0.3s}
     .mobile-drawer.open{transform:translateX(0);visibility:visible;pointer-events:auto}
     .mobile-drawer ul{list-style:none;display:flex;flex-direction:column;gap:1.25rem}
     .mobile-drawer a{text-decoration:none;font-size:1.2rem;font-weight:700;color:#e2e8f0;font-family:var(--font)}
     .mobile-drawer a.active{color:var(--primary)}
 
     @media(max-width:860px){.nav-links,.nav-actions .hide-sm{display:none}.hamburger{display:flex}}
-    @media(max-width:480px){.navbar{padding:0.8rem 1rem}.pill-btn{padding:0.46rem 0.85rem;font-size:0.78rem}}
+    @media(max-width:480px){.navbar{padding:0.8rem 1rem}.nav-actions .pill-btn{display:none}.logo-text{font-size:1.05rem;letter-spacing:0.1em}.pill-btn{padding:0.46rem 0.85rem;font-size:0.78rem}}
 
     main{position:relative;z-index:1}
     section{position:relative;z-index:1;padding:3.75rem 0}
@@ -171,7 +171,7 @@
     .chat-btn{position:fixed;bottom:1.15rem;right:1.15rem;z-index:9999;width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#38bdf8,#22c55e);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#05070b;box-shadow:0 6px 24px rgba(56,189,248,0.45);transition:transform 0.25s}
     .chat-btn:hover{transform:scale(1.08)}
     .chat-btn svg{width:22px;height:22px}
-    .chat-window{position:fixed;bottom:4.9rem;right:1.15rem;z-index:9998;width:340px;max-width:calc(100vw - 2rem);background:#090f1c;border:1px solid rgba(56,189,248,0.4);border-radius:18px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.8);transform:translateY(16px) scale(0.96);opacity:0;visibility:hidden;pointer-events:none;transition:transform 0.25s,opacity 0.25s,visibility 0.25s}
+    .chat-window{position:fixed;bottom:4.9rem;right:1.15rem;z-index:9998;width:340px;max-width:calc(100vw - 2rem);background:#090f1c;background-color:#090f1c;isolation:isolate;border:1px solid rgba(56,189,248,0.45);border-radius:18px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.8);transform:translateY(16px) scale(0.96);opacity:0;visibility:hidden;pointer-events:none;transition:transform 0.25s,opacity 0.25s,visibility 0.25s}
     .chat-window.open{transform:translateY(0) scale(1);opacity:1;visibility:visible;pointer-events:auto}
     .chat-header{padding:0.9rem 1.1rem;background:#0f172a;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:0.7rem}
     .chat-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#38bdf8,#22c55e);display:flex;align-items:center;justify-content:center;color:#05070b;flex-shrink:0}
@@ -195,6 +195,7 @@
     .chat-send{background:linear-gradient(135deg,#38bdf8,#22c55e);border:none;border-radius:50%;width:38px;height:38px;flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#05070b;font-size:1rem}
 
     @media(prefers-reduced-motion:reduce){.reveal{opacity:1 !important;transform:none !important}*{animation:none !important;transition:none !important}}
+  .drawer-close{position:absolute;top:1rem;right:1rem;width:40px;height:40px;border-radius:999px;background:rgba(15,23,42,0.9);border:1px solid var(--border);color:#fff;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;}
   </style>
   <style id="aivora-footer-premium-css">
     .footer-premium { background: #020508; border-top: 1px solid rgba(167,139,250,0.2); padding: 50px 16px 36px; position: relative; overflow: hidden; color: #e2f0ff; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; width: 100%; z-index: 1; box-sizing: border-box; text-align: left; }
@@ -226,6 +227,7 @@
       .footer-premium .footer-col h4::after { left: 50%; transform: translateX(-50%); }
       .footer-premium .footer-socials { justify-content: center; }
     }
+  .drawer-close{position:absolute;top:1rem;right:1rem;width:40px;height:40px;border-radius:999px;background:rgba(15,23,42,0.9);border:1px solid var(--border);color:#fff;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;}
   </style>
 </head>
 <body>
@@ -260,6 +262,7 @@
 
   <!-- MOBILE DRAWER -->
   <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile menu">
+    <button class="drawer-close" id="drawerClose" type="button" aria-label="Close menu">✕</button>
     <ul>
       <li><a href="/">Home</a></li>
       <li><a href="/about.html">About Us</a></li>
@@ -664,6 +667,7 @@
     if (ham) {
       ham.addEventListener('click', () => setDrawer(!drawer.classList.contains('open')));
       backdrop.addEventListener('click', () => setDrawer(false));
+      const dClose = document.getElementById('drawerClose'); if (dClose) dClose.addEventListener('click', () => setDrawer(false));
       drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setDrawer(false)));
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') { setDrawer(false); if (chatWin) chatWin.classList.remove('open'); }
