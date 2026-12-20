@@ -393,6 +393,16 @@
     @media(max-width:768px){ .hero-thumbnail{max-height:300px} .footer-grid { grid-template-columns: 1fr 1fr; gap: 24px; } .footer-bottom { flex-direction: column; text-align: center; } .social-links{gap:8px} .social-btn{padding:8px 14px;font-size:.82rem} .tool-grid,.pros-cons{grid-template-columns:1fr} }
     @media(max-width:680px){ .nav-ul,.btn-cta{display:none} .ham{display:flex} .hero{padding:16px 14px 35px} .hero h1{font-size:1.5rem} .hero-desc{font-size:.92rem} .art{padding:0} .art h2{font-size:1.25rem;margin:32px 0 12px} .art h3{font-size:1rem} .art p,.art li{font-size:.92rem} .breadcrumb{padding:80px 14px 0;font-size:.75rem} .article-wrapper{padding:24px 14px 40px;gap:24px} .snippet-box{padding:18px} .callout{padding:16px 18px} .cta-box{padding:24px 16px} .contact-section{padding:40px 14px} .social-section{padding:30px 14px} .footer-grid { grid-template-columns: 1fr; text-align: center; } .footer-col h4::after { left: 50%; transform: translateX(-50%); } .footer-socials { justify-content: center; } }
     @media(max-width:480px){ .hero h1{font-size:1.4rem} .hero-thumbnail{max-height:250px} .thumbnail-overlay{padding:16px 14px} .thumbnail-title{font-size:1.1rem} .thumbnail-meta{font-size:.78rem;gap:10px} .cta-box{padding:20px 14px} .cta-box h3{font-size:1.2rem} #sidePopup{bottom:14px;right:14px;left:14px;max-width:none} .social-btn{width:100%;justify-content:center} }
+
+    /* Mobile overflow & TOC fix */
+    .article-wrapper, article.art { min-width: 0; max-width: 100%; }
+    .art table { min-width: 520px; }
+    .mobile-toc { display: none; margin-bottom: 1.5rem; background: rgba(15,23,42,0.7); border: 1px solid var(--border); border-radius: var(--r2); padding: 14px 16px; }
+    .mobile-toc summary { font-family: var(--fh); font-weight: 700; color: var(--cyan); cursor: pointer; }
+    .mobile-toc ul { list-style: none; margin: 10px 0 0 0; padding: 0; }
+    .mobile-toc li { margin: 6px 0; }
+    .mobile-toc a { color: var(--text2); font-size: 0.9rem; text-decoration: none; }
+    @media (max-width: 960px) { .mobile-toc { display: block; } }
   </style>
 </head>
 <body>
@@ -496,6 +506,33 @@
 <!-- MAIN CONTENT -->
 <div class="article-wrapper">
   <article class="art">
+  <details class="mobile-toc">
+    <summary>📑 Table of Contents</summary>
+    <ul>
+      <li><a href="#sec-1">Why How To Make Money With Ai In 2027 Matter More Than Ever</a></li>
+        <li><a href="#sec-2">How We Tested &amp; Ranked These Tools</a></li>
+        <li><a href="#sec-3">Quick Comparison Table</a></li>
+        <li><a href="#sec-4">1. AI Automation Agency: Best for B2B workflow setup</a></li>
+        <li><a href="#sec-5">2. AI SEO & Content Studio: Best for Organic growth retainers</a></li>
+        <li><a href="#sec-6">3. CustomGPT / Prompt Packs: Best for Digital products</a></li>
+        <li><a href="#sec-7">4. AI Video Repurposing: Best for Creator & podcast agencies</a></li>
+        <li><a href="#sec-8">5. AI Customer Support Setup: Best for E-commerce stores</a></li>
+        <li><a href="#sec-9">6. Micro-SaaS Tools: Best for Niche software</a></li>
+        <li><a href="#sec-10">7. AI-Powered Newsletter: Best for Sponsorships & affiliates</a></li>
+        <li><a href="#sec-11">8. AI Training & Workshops: Best for Corporate consulting</a></li>
+        <li><a href="#sec-12">How to Choose the Right Tool Without Overspending</a></li>
+        <li><a href="#sec-13">5 Common Mistakes to Avoid in 2027</a></li>
+        <li><a href="#sec-14">90-Day Implementation Roadmap</a></li>
+        <li><a href="#sec-15">Real-World ROI: How to Measure Success in 30 Days</a></li>
+        <li><a href="#sec-16">2027 Security, Privacy &amp; Compliance Checklist</a></li>
+        <li><a href="#sec-17">Team Training &amp; Adoption Playbook</a></li>
+        <li><a href="#sec-18">Buyer's Checklist: Questions to Ask Before You Subscribe</a></li>
+        <li><a href="#sec-19">Frequently Asked Questions</a></li>
+        <li><a href="#sec-20">What's Changing in 2027: Key Trends to Watch</a></li>
+        <li><a href="#sec-21">Related 2027 Guides</a></li>
+        <li><a href="#sec-22">Final Verdict</a></li>
+    </ul>
+  </details>
 
   <!-- Blog banner image will be uploaded later -->
 
