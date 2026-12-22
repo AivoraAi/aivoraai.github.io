@@ -98,8 +98,12 @@ def verify_key_live(retries: int = 3, delay: int = 5) -> bool:
 
 
 def submit_indexnow(url_list):
-    """Submit URL list to api.indexnow.org in batches up to 10,000 URLs."""
+    """Submit URL list via IndexNow (Bing & Yandex) in batches up to 10,000 URLs."""
     results = []
+    endpoints = [
+        ("Bing IndexNow", "https://www.bing.com/indexnow"),
+        ("Yandex IndexNow", "https://yandex.com/indexnow"),
+    ]
     chunk_size = 9500
     for start in range(0, len(url_list), chunk_size):
         chunk = url_list[start:start + chunk_size]
@@ -109,26 +113,27 @@ def submit_indexnow(url_list):
             "keyLocation": KEY_LOCATION,
             "urlList": chunk,
         }).encode("utf-8")
-        req = urllib.request.Request(
-            "https://api.indexnow.org/indexnow",
-            data=payload,
-            method="POST",
-            headers={
-                "Content-Type": "application/json; charset=utf-8",
-                "User-Agent": UA,
-            },
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=25) as resp:
-                print(f"[IndexNow] Submitted {len(chunk)} URLs -> HTTP {resp.status}")
-                results.append(("IndexNow", resp.status, len(chunk)))
-        except urllib.error.HTTPError as err:
-            body = err.read().decode("utf-8", errors="replace")
-            print(f"[IndexNow] HTTP {err.code} for {len(chunk)} URLs: {body}")
-            results.append(("IndexNow", err.code, len(chunk)))
-        except Exception as exc:
-            print(f"[IndexNow] Error submitting {len(chunk)} URLs: {exc}")
-            results.append(("IndexNow", 0, len(chunk)))
+        for label, ep in endpoints:
+            req = urllib.request.Request(
+                ep,
+                data=payload,
+                method="POST",
+                headers={
+                    "Content-Type": "application/json; charset=utf-8",
+                    "User-Agent": UA,
+                },
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=25) as resp:
+                    print(f"[{label}] Submitted {len(chunk)} URLs -> HTTP {resp.status}")
+                    results.append((label, resp.status, len(chunk)))
+            except urllib.error.HTTPError as err:
+                body = err.read().decode("utf-8", errors="replace")
+                print(f"[{label}] HTTP {err.code} for {len(chunk)} URLs: {body}")
+                results.append((label, err.code, len(chunk)))
+            except Exception as exc:
+                print(f"[{label}] Error submitting {len(chunk)} URLs: {exc}")
+                results.append((label, 0, len(chunk)))
     return results
 
 
