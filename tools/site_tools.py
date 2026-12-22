@@ -213,6 +213,8 @@ def collect():
             "url": page_url(rel, p),
             "title": title,
             "desc": re.sub(r"\s+", " ", p.meta.get("description", "")).strip(),
+            "image": p.meta.get("og:image", "").strip(),
+            "image_alt": p.meta.get("og:image:alt", "").strip(),
             "lastmod": last_modified(rel),
             "is_blog": rel.parts[0] == "blog" and len(rel.parts) > 1,
         })
@@ -249,17 +251,30 @@ def gen_sitemap_xml(items):
     rows = []
     for it in sorted(items, key=lambda i: (-float(priority(i)[0]), i["url"])):
         prio, freq = priority(it)
+        img_block = ""
+        img_url = it.get("image", "")
+        if img_url.startswith(BASE_URL) and not img_url.endswith("aivora-logo.png"):
+            img_title = it.get("image_alt") or it["title"]
+            img_block = (
+                "    <image:image>\n"
+                f"      <image:loc>{esc(img_url)}</image:loc>\n"
+                f"      <image:title>{esc(it['title'])}</image:title>\n"
+                f"      <image:caption>{esc(img_title)}</image:caption>\n"
+                "    </image:image>\n"
+            )
         rows.append(
             "  <url>\n"
             f"    <loc>{esc(it['url'])}</loc>\n"
             f"    <lastmod>{it['lastmod']}</lastmod>\n"
             f"    <changefreq>{freq}</changefreq>\n"
             f"    <priority>{prio}</priority>\n"
+            f"{img_block}"
             "  </url>"
         )
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
            f"<!-- {AUTO_XML_NOTE} -->\n"
-           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
+           '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
            + "\n".join(rows) + "\n</urlset>\n")
     write_if_changed(ROOT / "sitemap.xml", xml)
 
