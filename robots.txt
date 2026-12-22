@@ -1,27 +1,50 @@
-# robots.txt — Aivora AI
-# Auto-generated: 2026-06-10
+# robots.txt - Aivora AI
+# Updated: 2026-12-22
 
 User-agent: *
 Allow: /
 Disallow: /assets/private/
 Disallow: /_seo_backups/
+Disallow: /tools/
+Disallow: /scripts/
 
 User-agent: Googlebot
 Allow: /
 Disallow: /assets/private/
 
+User-agent: Bingbot
+Allow: /
+Disallow: /assets/private/
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
 User-agent: GPTBot
-Allow: /blog/
-Allow: /about.html
-Allow: /contact.html
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
 
 User-agent: Google-Extended
-Allow: /blog/
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
 
 User-agent: ClaudeBot
-Allow: /blog/
+Allow: /
 
 User-agent: CCBot
 Disallow: /
 
 Sitemap: https://aivoraai.github.io/sitemap.xml
+Sitemap: https://aivoraai.github.io/rss.xml

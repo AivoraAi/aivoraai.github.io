@@ -15,7 +15,7 @@ import os
 import re
 import subprocess
 import sys
-from datetime import date
+from datetime import date, datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse, unquote
@@ -337,12 +337,56 @@ def gen_llms_txt(items):
     write_if_changed(path, text)
 
 
+def gen_rss_xml(items):
+    esc = html.escape
+    blog_items = sorted(
+        [i for i in items if i["is_blog"]],
+        key=lambda i: (i["lastmod"], i["url"]),
+        reverse=True,
+    )[:50]
+    now_rfc = datetime.now(timezone.utc).strftime("%a, %d %b %Y %H:%M:%S +0000")
+    entries = []
+    for it in blog_items:
+        try:
+            dt = datetime.strptime(it["lastmod"], "%Y-%m-%d").replace(tzinfo=timezone.utc)
+            pub_rfc = dt.strftime("%a, %d %b %Y 00:00:00 +0000")
+        except Exception:
+            pub_rfc = now_rfc
+        desc = it["desc"] or it["title"]
+        entries.append(
+            "    <item>\n"
+            f"      <title>{esc(it['title'])}</title>\n"
+            f"      <link>{esc(it['url'])}</link>\n"
+            f"      <guid isPermaLink=\"true\">{esc(it['url'])}</guid>\n"
+            f"      <pubDate>{pub_rfc}</pubDate>\n"
+            f"      <description>{esc(desc)}</description>\n"
+            "    </item>"
+        )
+    rss = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        f"<!-- {AUTO_XML_NOTE} -->\n"
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
+        "  <channel>\n"
+        f"    <title>{esc(SITE_NAME)} - Latest AI Guides &amp; Reviews</title>\n"
+        f"    <link>{BASE_URL}/</link>\n"
+        f"    <description>Independent AI tool reviews, benchmarks, and guides by {esc(SITE_NAME)}.</description>\n"
+        "    <language>en-us</language>\n"
+        f"    <lastBuildDate>{now_rfc}</lastBuildDate>\n"
+        f'    <atom:link href="{BASE_URL}/rss.xml" rel="self" type="application/rss+xml"/>\n'
+        '    <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>\n'
+        + "\n".join(entries)
+        + "\n  </channel>\n</rss>\n"
+    )
+    write_if_changed(ROOT / "rss.xml", rss)
+
+
 def generate():
     items = collect()
     print(f"{len(items)} indexable pages found")
     gen_sitemap_xml(items)
     gen_sitemap_html(items)
     gen_llms_txt(items)
+    gen_rss_xml(items)
 
 
 # --------------------------------------------------------------------------- #
