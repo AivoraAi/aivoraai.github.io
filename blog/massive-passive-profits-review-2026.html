@@ -961,80 +961,63 @@
     mouseY = e.clientY;
   });
 
-  const particleCount = window.innerWidth < 768 ? 50 : 100;
-  const colors = ['#06b6d4', '#a78bfa', '#f43f5e', '#00c896', '#f0b429'];
+  const particleCount = window.innerWidth < 768 ? 18 : 36;
+  const colors = ['#06b6d4', '#a78bfa', '#f43f5e', '#f0b429'];
+  let lastFrame = 0;
 
   for (let i = 0; i < particleCount; i++) {
     particles.push({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
-      vx: (Math.random() - 0.5) * 0.3,
-      vy: (Math.random() - 0.5) * 0.3,
-      radius: Math.random() * 2 + 0.8,
-      color: colors[Math.floor(Math.random() * colors.length)],
-      pulse: Math.random() * Math.PI * 2
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: (Math.random() - 0.5) * 0.35,
+      radius: Math.random() * 1.8 + 1.1,
+      color: colors[i % colors.length]
     });
   }
 
-  function animate() {
+  function animate(ts) {
+    requestAnimationFrame(animate);
+    if (document.hidden || ts - lastFrame < 32) return;
+    lastFrame = ts;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    particles.forEach((p, i) => {
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
       p.x += p.vx;
       p.y += p.vy;
-      p.pulse += 0.015;
-
       if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
       if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-
-      // Gentle mouse interaction
       const dx = mouseX - p.x;
       const dy = mouseY - p.y;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist < 120) {
-        p.x -= dx * 0.005;
-        p.y -= dy * 0.005;
+      const dist = dx * dx + dy * dy;
+      if (dist < 14400) {
+        p.x -= dx * 0.004;
+        p.y -= dy * 0.004;
       }
-
-      // Pulsing radius
-      const currentRadius = p.radius + Math.sin(p.pulse) * 0.4;
-
-      // Draw particle (Vibrant)
       ctx.beginPath();
-      ctx.arc(p.x, p.y, currentRadius, 0, Math.PI * 2);
+      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
       ctx.fillStyle = p.color;
-      ctx.globalAlpha = 0.8;
-      ctx.shadowBlur = 12;
-      ctx.shadowColor = p.color;
+      ctx.globalAlpha = 0.72;
       ctx.fill();
-      ctx.shadowBlur = 0;
-
-      // Draw connections (Spider Web)
       for (let j = i + 1; j < particles.length; j++) {
         const p2 = particles[j];
         const dx2 = p.x - p2.x;
         const dy2 = p.y - p2.y;
-        const dist2 = Math.sqrt(dx2 * dx2 + dy2 * dy2);
-
-        if (dist2 < 140) {
-          const gradient = ctx.createLinearGradient(p.x, p.y, p2.x, p2.y);
-          gradient.addColorStop(0, p.color);
-          gradient.addColorStop(1, p2.color);
-          
+        const d2 = dx2 * dx2 + dy2 * dy2;
+        if (d2 < 19600) {
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(p2.x, p2.y);
-          ctx.strokeStyle = gradient;
-          ctx.globalAlpha = (1 - dist2 / 140) * 0.5;
+          ctx.strokeStyle = p.color;
+          ctx.globalAlpha = (1 - d2 / 19600) * 0.36;
           ctx.lineWidth = 1;
           ctx.stroke();
         }
       }
-    });
+    }
     ctx.globalAlpha = 1;
-    requestAnimationFrame(animate);
   }
-  animate();
+  requestAnimationFrame(animate);
   
   // Scroll progress bar
   window.addEventListener('scroll',function(){var h=document.documentElement;var pct=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100;document.getElementById('progressBar').style.width=pct+'%';},{passive:true});
